@@ -1,0 +1,21 @@
+﻿#pragma once
+
+class InputManager {
+
+public:
+
+	void Update();
+	bool IsDown(int keyCode) const;
+	bool IsPressed(int keyCode) const;
+
+private:
+
+	// キーの総数
+	static constexpr int KEY_COUNT = 256;
+
+	// 前フレームと比較して押した瞬間を判定する
+	char prevKey[KEY_COUNT]{};
+	char currentKey[KEY_COUNT]{};
+
+};
+
