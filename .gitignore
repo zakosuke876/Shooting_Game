@@ -1,0 +1,28 @@
+# ---- ビルド生成物 ----
+[Dd]ebug/
+[Rr]elease/
+x64/
+x86/
+*.exe
+*.pdb
+*.ilk
+*.obj
+*.iobj
+*.ipdb
+*.tlog
+*.log
+*.idb
+
+# ---- Visual Studio 個人設定・キャッシュ ----
+.vs/
+*.user
+*.suo
+
+# ---- セーブデータ(実行時に自動生成) ----
+save/
+
+# ---- DxLib が実行時に吐くログ ----
+Log.txt
+
+# ---- 補足 ----
+# lib/DxLib/ はビルドに必要なので追跡対象(除外しない)
