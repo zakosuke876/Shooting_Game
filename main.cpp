@@ -1,18 +1,18 @@
-#include "DxLib.h"
+ï»¿#include "DxLib.h"
 
-// ƒvƒƒOƒ‰ƒ€‚Í WinMain ‚©‚çn‚Ü‚è‚Ü‚·
+// ãƒ—ãƒ­ã‚°ãƒ©ãƒ ã¯ WinMain ã‹ã‚‰å§‹ã¾ã‚Šã¾ã™
 int WINAPI WinMain( HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLine, int nCmdShow )
 {
-	if( DxLib_Init() == -1 )		// ‚c‚wƒ‰ƒCƒuƒ‰ƒŠ‰Šú‰»ˆ—
+	if( DxLib_Init() == -1 )		// ï¼¤ï¼¸ãƒ©ã‚¤ãƒ–ãƒ©ãƒªåˆæœŸåŒ–å‡¦ç†
 	{
-		return -1 ;			// ƒGƒ‰[‚ª‹N‚«‚½‚ç’¼‚¿‚ÉI—¹
+		return -1 ;			// ã‚¨ãƒ©ãƒ¼ãŒèµ·ããŸã‚‰ç›´ã¡ã«çµ‚äº†
 	}
 
-	DrawPixel( 320 , 240 , GetColor( 255,255,255 ) ) ;	// “_‚ğ‘Å‚Â
+	DrawPixel( 320 , 240 , GetColor( 255,255,255 ) ) ;	// ç‚¹ã‚’æ‰“ã¤
 
-	WaitKey() ;				// ƒL[“ü—Í‘Ò‚¿
+	WaitKey() ;				// ã‚­ãƒ¼å…¥åŠ›å¾…ã¡
 
-	DxLib_End() ;				// ‚c‚wƒ‰ƒCƒuƒ‰ƒŠg—p‚ÌI—¹ˆ—
+	DxLib_End() ;				// ï¼¤ï¼¸ãƒ©ã‚¤ãƒ–ãƒ©ãƒªä½¿ç”¨ã®çµ‚äº†å‡¦ç†
 
-	return 0 ;				// ƒ\ƒtƒg‚ÌI—¹ 
+	return 0 ;				// ã‚½ãƒ•ãƒˆã®çµ‚äº† 
 }
