@@ -12,5 +12,5 @@ void ResultScene::Draw() const {
 
 	DrawString(600, 300, "Result", GetColor(255, 255, 255));
 
-	DrawString(1000, 650, "Press SPACE", GetColor(255, 255, 255));
+	DrawString(600, 650, "Press SPACE", GetColor(255, 255, 255));
 }

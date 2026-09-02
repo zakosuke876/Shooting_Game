@@ -12,5 +12,5 @@ void ShopScene::Draw() const {
 
 	DrawString(600, 300, "Shop", GetColor(255, 255, 255));
 
-	DrawString(1000, 650, "Press SPACE", GetColor(255, 255, 255));
+	DrawString(600, 650, "Press SPACE", GetColor(255, 255, 255));
 }

@@ -1,75 +1,68 @@
 ﻿#include "SceneManager.h"
 #include "InputManager.h"
+#include "TitleScene.h"
+#include "BattleScene.h"
+#include "ResultScene.h"
+#include "ShopScene.h"
 #include "DxLib.h"
+
+SceneManager::SceneManager() {
+
+	// 初期シーン(タイトル)を生成
+	SceneChange(Scene::Title);
+}
+
+SceneManager::~SceneManager() = default;
 
 void SceneManager::Update(const InputManager& inputManager) {
 
-	switch (currentScene)
-	{
-		case Scene::Title:
-			
-			// スペースキーを押すと次のシーンへ移動(長押しで連続遷移させないためIsPressedを使う)
-			if (inputManager.IsPressed(KEY_INPUT_SPACE)) SceneChange(Scene::Battle);
+	Scene next = activeScene->Update(inputManager);
 
-			break;
+	// ESCキーが押されたら遷移先をタイトルにする
+	if (inputManager.IsPressed(KEY_INPUT_ESCAPE)) next = Scene::Title;
 
-		case Scene::Battle:
-
-			if (inputManager.IsPressed(KEY_INPUT_SPACE)) SceneChange(Scene::Result);
-
-			break;
-
-		case Scene::Result:
-
-			if (inputManager.IsPressed(KEY_INPUT_SPACE)) SceneChange(Scene::Shop);
-
-			break;
-
-		case Scene::Shop:
-
-		    if (inputManager.IsPressed(KEY_INPUT_SPACE)) SceneChange(Scene::Title);
-
-
-			break;
-	}
-
-	// どのシーンでもESCキーを押すとタイトルシーンへ遷移させるためSwitch分の外に出している
-	if (inputManager.IsPressed(KEY_INPUT_ESCAPE)) SceneChange(Scene::Title);
+	// 行き先が現在と違う時だけ遷移
+	if (currentScene != next) SceneChange(next);
 }
 
 void SceneManager::Draw() const {
 
-	switch (currentScene)
-	{
-		// 現在のシーン名を描画
-		case Scene::Title:
-
-			DrawFormatString(100, 100, GetColor(255, 255, 255), "Title");
-
-			break;
-
-		case Scene::Battle:
-
-			DrawFormatString(100, 100, GetColor(255, 255, 255), "Battle");
-
-			break;
-
-		case Scene::Result:
-
-			DrawFormatString(100, 100, GetColor(255, 255, 255), "Result");
-
-			break;
-
-		case Scene::Shop:
-
-			DrawFormatString(100, 100, GetColor(255, 255, 255), "Shop");
-
-		break;
-	}
+	activeScene->Draw();
 }
 
 void SceneManager::SceneChange(Scene nextScene) {
 
 	// 他のシーンへ遷移
 	currentScene = nextScene;
+
+	// 次のシーンの実体を生成して差し替える(古い実体は自動で破棄される)
+	activeScene = CreateScene(nextScene);
+}
+
+std::unique_ptr<SceneBase> SceneManager::CreateScene(Scene scene) {
+
+	switch (scene)
+	{
+		case Scene::Title:
+
+			return std::make_unique<TitleScene>();
+
+
+		case Scene::Battle:
+
+			return std::make_unique<BattleScene>();
+
+
+		case Scene::Result:
+
+			return std::make_unique<ResultScene>();
+
+
+		case Scene::Shop:
+
+			return std::make_unique<ShopScene>();
+	}
+
+	// 未対応のSceneが来た時の保険
+	return std::make_unique<TitleScene>();
 }
