@@ -1,6 +1,6 @@
 ﻿#include "TitleScene.h"
-#include "DxLib.h"
 #include "InputManager.h"
+#include "DxLib.h"
 
 Scene TitleScene::Update(const InputManager& inputManager) {
 
