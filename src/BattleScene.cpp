@@ -1,0 +1,16 @@
+﻿#include "BattleScene.h"
+#include "InputManager.h"
+#include "DxLib.h"
+
+Scene BattleScene::Update(const InputManager& inputManager) {
+
+	if (inputManager.IsPressed(KEY_INPUT_SPACE)) return Scene::Result;
+	return Scene::Battle;
+}
+
+void BattleScene::Draw() const {
+
+	DrawString(600, 300, "Battle", GetColor(255, 255, 255));
+
+	DrawString(1000, 650, "Press SPACE", GetColor(255, 255, 255));
+}
