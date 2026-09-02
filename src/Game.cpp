@@ -4,6 +4,7 @@
 
 bool Game::Initialize() {
 	
+	//DxLib_Init の前に設定
 	SetOutApplicationLogValidFlag(FALSE);
 	ChangeWindowMode(TRUE);
 	SetMainWindowText(GameConfig::WINDOW_TITLE);
@@ -19,6 +20,7 @@ bool Game::Initialize() {
 
 void Game::Run() {
 
+	// ゲームループ
 	while (ProcessMessage() == 0)
 	{
 		inputManager.Update();

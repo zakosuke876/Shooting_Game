@@ -9,8 +9,6 @@ void InputManager::Update() {
 
 	// 今のフレームの状態で上書き
 	GetHitKeyStateAll(currentKey);
-
-	printfDx(currentKey);
 }
 
 bool InputManager::IsDown(int keyCode) const {

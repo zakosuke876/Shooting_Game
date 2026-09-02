@@ -8,7 +8,7 @@ void SceneManager::Update(const InputManager& inputManager) {
 	{
 		case Scene::Title:
 			
-			// スペースキーを押すと次のシーンへ移動
+			// スペースキーを押すと次のシーンへ移動(長押しで連続遷移させないためIsPressedを使う)
 			if (inputManager.IsPressed(KEY_INPUT_SPACE)) SceneChange(Scene::Battle);
 
 			break;
@@ -33,6 +33,7 @@ void SceneManager::Update(const InputManager& inputManager) {
 			break;
 	}
 
+	// どのシーンでもESCキーを押すとタイトルシーンへ遷移させるためSwitch分の外に出している
 	if (inputManager.IsPressed(KEY_INPUT_ESCAPE)) SceneChange(Scene::Title);
 }
 

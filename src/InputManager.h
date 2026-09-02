@@ -5,8 +5,8 @@ class InputManager {
 public:
 
 	void Update();
-	bool IsDown(int keyCode) const;
-	bool IsPressed(int keyCode) const;
+	bool IsDown(int keyCode) const;    // 押されている間 true
+	bool IsPressed(int keyCode) const; // 押した瞬間だけ true
 
 private:
 
