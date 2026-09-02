@@ -1,5 +1,6 @@
 ﻿#pragma once
 #include "SceneBase.h"
+#include "Player.h"
 
 // 前方宣言
 class InputManager;
@@ -13,6 +14,6 @@ public:
 
 private:
 
-
+	Player player;
 
 };

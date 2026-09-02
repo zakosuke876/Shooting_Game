@@ -1,0 +1,28 @@
+﻿#include "Player.h"
+#include "InputManager.h"
+#include "Dxlib.h"
+#include <algorithm>
+
+void Player::Update(const InputManager& inputManager) {
+	
+	// WASDキーで自機の移動
+	if (inputManager.IsDown(KEY_INPUT_W)) y -= SPEED; // 上移動。DxLibはY軸が下向き
+	if (inputManager.IsDown(KEY_INPUT_S)) y += SPEED; // 下移動
+	if (inputManager.IsDown(KEY_INPUT_A)) x -= SPEED;
+	if (inputManager.IsDown(KEY_INPUT_D)) x += SPEED;
+
+	ClampPosition();
+}
+
+void Player::Draw() const {
+
+	// 自機の描画
+	DrawCircle(static_cast<int>(x), static_cast<int>(y), static_cast<int>(HALF_BODY), GetColor(255, 0, 0), TRUE);
+}
+
+void Player::ClampPosition() {
+
+	// 半径分だけ内側に制限し、自機が画面外へはみ出さないようにする
+	x = std::clamp(x, HALF_BODY, GameConfig::SCREEN_WIDTH - HALF_BODY);
+	y = std::clamp(y, HALF_BODY, GameConfig::SCREEN_HEIGHT - HALF_BODY);
+}

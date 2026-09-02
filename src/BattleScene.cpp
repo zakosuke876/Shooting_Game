@@ -4,11 +4,15 @@
 
 Scene BattleScene::Update(const InputManager& inputManager) {
 
+	player.Update(inputManager);
+
 	if (inputManager.IsPressed(KEY_INPUT_SPACE)) return Scene::Result;
 	return Scene::Battle;
 }
 
 void BattleScene::Draw() const {
+
+	player.Draw();
 
 	DrawString(600, 300, "Battle", GetColor(255, 255, 255));
 
