@@ -5,7 +5,7 @@
 Scene TitleScene::Update(const InputManager& inputManager) {
 
 	if (inputManager.IsPressed(KEY_INPUT_SPACE)) return Scene::Battle;
-	Scene::Title;
+	return Scene::Title;
 }
 
 void TitleScene::Draw() const {
