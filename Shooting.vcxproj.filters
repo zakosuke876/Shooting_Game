@@ -33,6 +33,15 @@
     <ClCompile Include="src\TitleScene.cpp">
       <Filter>src</Filter>
     </ClCompile>
+    <ClCompile Include="src\BattleScene.cpp">
+      <Filter>src</Filter>
+    </ClCompile>
+    <ClCompile Include="src\ResultScene.cpp">
+      <Filter>src</Filter>
+    </ClCompile>
+    <ClCompile Include="src\ShopScene.cpp">
+      <Filter>src</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="src\GameConfig.h">
@@ -54,6 +63,15 @@
       <Filter>src</Filter>
     </ClInclude>
     <ClInclude Include="src\TitleScene.h">
+      <Filter>src</Filter>
+    </ClInclude>
+    <ClInclude Include="src\BattleScene.h">
+      <Filter>src</Filter>
+    </ClInclude>
+    <ClInclude Include="src\ResultScene.h">
+      <Filter>src</Filter>
+    </ClInclude>
+    <ClInclude Include="src\ShopScene.h">
       <Filter>src</Filter>
     </ClInclude>
   </ItemGroup>
