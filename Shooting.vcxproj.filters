@@ -30,6 +30,9 @@
     <ClCompile Include="src\Game.cpp">
       <Filter>src</Filter>
     </ClCompile>
+    <ClCompile Include="src\TitleScene.cpp">
+      <Filter>src</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="src\GameConfig.h">
@@ -45,6 +48,12 @@
       <Filter>src</Filter>
     </ClInclude>
     <ClInclude Include="src\Game.h">
+      <Filter>src</Filter>
+    </ClInclude>
+    <ClInclude Include="src\SceneBase.h">
+      <Filter>src</Filter>
+    </ClInclude>
+    <ClInclude Include="src\TitleScene.h">
       <Filter>src</Filter>
     </ClInclude>
   </ItemGroup>

@@ -15,13 +15,16 @@
     <ClCompile Include="src\InputManager.cpp" />
     <ClCompile Include="src\main.cpp" />
     <ClCompile Include="src\SceneManager.cpp" />
+    <ClCompile Include="src\TitleScene.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="src\Game.h" />
     <ClInclude Include="src\GameConfig.h" />
     <ClInclude Include="src\InputManager.h" />
     <ClInclude Include="src\Scene.h" />
+    <ClInclude Include="src\SceneBase.h" />
     <ClInclude Include="src\SceneManager.h" />
+    <ClInclude Include="src\TitleScene.h" />
   </ItemGroup>
   <PropertyGroup Label="Globals">
     <VCProjectVersion>17.0</VCProjectVersion>
