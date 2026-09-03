@@ -1,0 +1,28 @@
+﻿#pragma once
+
+class Bullet {
+public:
+
+	void Shoot(float startX, float startY);
+	void Update();
+	void Draw() const;
+	bool IsActive() const { return isActive; }
+
+
+private:
+
+	// 弾が画面外に出たかどうかを判定する
+	bool IsOutOfScreen() const;
+
+	float x = 0.0f;
+	float y = 0.0f;
+
+	float vX = 0.0f;
+	float vY = -8.0f; // DxLibはY軸が下向き。負で上に飛ぶ
+
+	// false = 未使用の弾
+	bool isActive = false;
+
+	static constexpr float RADIUS = 5.0f;
+};
+
