@@ -3,9 +3,11 @@
 #include "Bullet.h"
 #include "EnemyManager.h"
 #include "Enemy.h"
+#include "Player.h"
 
-void CollisionSystem::Update(BulletManager& bulletManager, EnemyManager& enemyManager) {
+void CollisionSystem::Update(BulletManager& bulletManager, EnemyManager& enemyManager, Player& player) {
 
+	// 弾と敵との当たり判定
 	for (auto& b : bulletManager.GetBullets())
 	{
 		if (!b.IsActive()) continue;
@@ -14,7 +16,7 @@ void CollisionSystem::Update(BulletManager& bulletManager, EnemyManager& enemyMa
 		{
 			if (!e.IsActive()) continue;
 
-			if (CheckBulletHit(b, e))
+			if (IsCircleHit(b.GetX(), b.GetY(), b.GetRadius(), e.GetX(), e.GetY(), e.GetRadius()))
 			{
 				b.Deactivate();
 				e.Deactivate();
@@ -24,17 +26,32 @@ void CollisionSystem::Update(BulletManager& bulletManager, EnemyManager& enemyMa
 			}
 		}
 	}
+
+	// 自機と敵との当たり判定
+	for (auto& e : enemyManager.GetEnemies())
+	{
+		if (!e.IsActive()) continue;
+
+		if (IsCircleHit(player.GetX(), player.GetY(), player.GetRadius(), e.GetX(), e.GetY(), e.GetRadius()))
+		{
+			// 敵の攻撃力分ダメージ
+			player.TakeDamage(e.GetAttack());
+			
+			// 触れた敵は消える
+			e.Deactivate();
+		}
+	}
 }
 
-bool CollisionSystem::CheckBulletHit(const Bullet& bullet, const Enemy& enemy) const {
+bool CollisionSystem::IsCircleHit(float x1, float y1, float r1, float x2, float y2, float r2) const {
 
-	float dx = enemy.GetX() - bullet.GetX();
-	float dy = enemy.GetY() - bullet.GetY();
+	float dx = x2 - x1;
+	float dy = y2 - y1;
 
 	float distanceSq = dx * dx + dy * dy;
 
-	// sqrtは重いので、距離・半径和も2乗のまま比較して回避する
-	float totalRadius = bullet.GetRadius() + enemy.GetRadius();
+	// sqrtは重いので2乗のまま比較して回避する
+	float totalRadius = r1 + r2;
 
 	return (distanceSq < totalRadius * totalRadius);
 }

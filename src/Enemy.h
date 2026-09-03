@@ -10,6 +10,7 @@ public:
 	float GetX() const { return x; }
 	float GetY() const { return y; }
 	float GetRadius() const { return RADIUS; }
+	int GetAttack() const { return ATTACK; }
 	void Deactivate() { isActive = false; }
 
 private:
@@ -25,6 +26,8 @@ private:
 
 	// false = 死亡
 	bool isActive = false;
+
+	static constexpr int ATTACK = 1;
 
 	static constexpr float RADIUS = 16.0f;
 };

@@ -12,7 +12,10 @@ Scene BattleScene::Update(const InputManager& inputManager) {
 
 	enemyManager.Update();
 
-	collisionSystem.Update(bulletManager, enemyManager);
+	collisionSystem.Update(bulletManager, enemyManager, player);
+
+	// HPが0以下になったらリザルトへ遷移
+	if (player.IsDead()) return Scene::Result;
 
 	return Scene::Battle;
 }

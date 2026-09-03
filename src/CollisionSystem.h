@@ -2,16 +2,15 @@
 
 // 前方宣言
 class BulletManager;
-class Bullet;
 class EnemyManager;
-class Enemy;
+class Player;
 
 class CollisionSystem {
 public:
 
-	void Update(BulletManager& bulletManager, EnemyManager& enemyManager);
+	void Update(BulletManager& bulletManager, EnemyManager& enemyManager, Player& player);
 
 private:
 
-	bool CheckBulletHit(const Bullet& bullet, const Enemy& enemy) const;
+	bool IsCircleHit(float x1, float y1, float r1, float x2, float y2, float r2) const;
 };
