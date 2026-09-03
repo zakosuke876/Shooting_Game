@@ -6,8 +6,12 @@ public:
 	void Shoot(float startX, float startY);
 	void Update();
 	void Draw() const;
-	bool IsActive() const { return isActive; }
 
+	bool IsActive() const { return isActive; }
+	float GetX() const { return x; }
+	float GetY() const { return y; }
+	float GetRadius() const { return RADIUS; }
+	void Deactivate() { isActive = false; }
 
 private:
 

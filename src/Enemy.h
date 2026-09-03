@@ -9,6 +9,8 @@ public:
 	bool IsActive() const { return isActive; }
 	float GetX() const { return x; }
 	float GetY() const { return y; }
+	float GetRadius() const { return RADIUS; }
+	void Deactivate() { isActive = false; }
 
 private:
 

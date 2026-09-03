@@ -3,6 +3,7 @@
 #include "Player.h"
 #include "BulletManager.h"
 #include "EnemyManager.h"
+#include "CollisionSystem.h"
 
 // 前方宣言
 class InputManager;
@@ -19,4 +20,5 @@ private:
 	Player player;
 	BulletManager bulletManager;
 	EnemyManager enemyManager;
+	CollisionSystem collisionSystem;
 };

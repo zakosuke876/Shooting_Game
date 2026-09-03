@@ -8,6 +8,9 @@ public:
 	void Update();
 	void Draw() const;
 
+	// 衝突判定用にプール配列を参照で渡す
+	auto& GetEnemies() { return enemies; }
+
 private:
 
 	void SpawnEnemy(float startX, float startY);

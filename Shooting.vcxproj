@@ -14,6 +14,7 @@
     <ClCompile Include="src\BattleScene.cpp" />
     <ClCompile Include="src\Bullet.cpp" />
     <ClCompile Include="src\BulletManager.cpp" />
+    <ClCompile Include="src\CollisionSystem.cpp" />
     <ClCompile Include="src\Enemy.cpp" />
     <ClCompile Include="src\EnemyManager.cpp" />
     <ClCompile Include="src\Game.cpp" />
@@ -29,6 +30,7 @@
     <ClInclude Include="src\BattleScene.h" />
     <ClInclude Include="src\Bullet.h" />
     <ClInclude Include="src\BulletManager.h" />
+    <ClInclude Include="src\CollisionSystem.h" />
     <ClInclude Include="src\Enemy.h" />
     <ClInclude Include="src\EnemyManager.h" />
     <ClInclude Include="src\Game.h" />

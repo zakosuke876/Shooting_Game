@@ -12,6 +12,8 @@ Scene BattleScene::Update(const InputManager& inputManager) {
 
 	enemyManager.Update();
 
+	collisionSystem.Update(bulletManager, enemyManager);
+
 	return Scene::Battle;
 }
 

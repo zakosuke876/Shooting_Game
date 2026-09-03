@@ -57,6 +57,9 @@
     <ClCompile Include="src\EnemyManager.cpp">
       <Filter>src</Filter>
     </ClCompile>
+    <ClCompile Include="src\CollisionSystem.cpp">
+      <Filter>src</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="src\GameConfig.h">
@@ -102,6 +105,9 @@
       <Filter>src</Filter>
     </ClInclude>
     <ClInclude Include="src\EnemyManager.h">
+      <Filter>src</Filter>
+    </ClInclude>
+    <ClInclude Include="src\CollisionSystem.h">
       <Filter>src</Filter>
     </ClInclude>
   </ItemGroup>
