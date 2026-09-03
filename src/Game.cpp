@@ -1,6 +1,6 @@
 ﻿#include "Game.h"
-#include "DxLib.h"
 #include "GameConfig.h"
+#include "DxLib.h"
 
 bool Game::Initialize() {
 	

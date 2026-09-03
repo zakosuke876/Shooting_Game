@@ -1,6 +1,6 @@
-﻿#include "InputManager.h"
+﻿#include <cstring>
+#include "InputManager.h"
 #include "DxLib.h"
-#include <cstring>
 
 void InputManager::Update() {
 

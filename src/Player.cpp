@@ -1,7 +1,7 @@
-﻿#include "Player.h"
+﻿#include <algorithm>
+#include "Player.h"
 #include "InputManager.h"
 #include "Dxlib.h"
-#include <algorithm>
 
 void Player::Update(const InputManager& inputManager) {
 	
