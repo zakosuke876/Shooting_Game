@@ -10,6 +10,8 @@ Scene BattleScene::Update(const InputManager& inputManager) {
 
 	bulletManager.Update();
 
+	enemyManager.Update();
+
 	return Scene::Battle;
 }
 
@@ -18,6 +20,8 @@ void BattleScene::Draw() const {
 	player.Draw();
 
 	bulletManager.Draw();
+
+	enemyManager.Draw();
 
 	DrawString(600, 300, "Battle", GetColor(255, 255, 255));
 

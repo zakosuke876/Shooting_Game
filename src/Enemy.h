@@ -1,0 +1,28 @@
+﻿#pragma once
+
+class Enemy {
+public:
+
+	void Spawn(float startX, float startY);
+	void Update();
+	void Draw() const;
+	bool IsActive() const { return isActive; }
+	float GetX() const { return x; }
+	float GetY() const { return y; }
+
+private:
+
+	// 敵が画面外に出たかどうかを判定する
+	bool IsOutOfScreen() const;
+
+	float x = 0.0f;
+	float y = 0.0f;
+
+	float vX = 0.0f;
+	float vY = 3.0f;  // 敵は上から下に動くため正で動かす
+
+	// false = 死亡
+	bool isActive = false;
+
+	static constexpr float RADIUS = 16.0f;
+};

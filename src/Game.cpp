@@ -9,6 +9,9 @@ bool Game::Initialize() {
 	ChangeWindowMode(TRUE);
 	SetMainWindowText(GameConfig::WINDOW_TITLE);
 	SetGraphMode(GameConfig::SCREEN_WIDTH, GameConfig::SCREEN_HEIGHT, GameConfig::COLOR_BIT);
+	
+	// 垂直同期待ちを切る(自前でfpsを制御するため)
+	SetWaitVSyncFlag(FALSE);
 
 	// 失敗したら中断
 	if (DxLib_Init() == -1) return false;
@@ -20,14 +23,32 @@ bool Game::Initialize() {
 
 void Game::Run() {
 
+	// 1フレームの目標時間(16,667μs)
+	constexpr LONGLONG FRAME_MICRO_SEC = 1000000 / 60;
+
 	// ゲームループ
 	while (ProcessMessage() == 0)
 	{
+		// このフレームの開始時刻㎲で記録
+		LONGLONG frameStart = GetNowHiPerformanceCount();
+
 		inputManager.Update();
 		ClearDrawScreen();
 		sceneManager.Update(inputManager);
 		sceneManager.Draw();
 		ScreenFlip();
+
+		// 目標時間まで待つ
+		LONGLONG wait = FRAME_MICRO_SEC - (GetNowHiPerformanceCount() - frameStart);
+
+		if (wait > 0)
+		{
+			// 1ms残してスリープ
+			int sleepMs = static_cast<int>((wait - 1000) / 1000);
+			if (sleepMs > 0) WaitTimer(sleepMs);
+
+			while (GetNowHiPerformanceCount() - frameStart < FRAME_MICRO_SEC) {}
+		}
 	}
 }
 

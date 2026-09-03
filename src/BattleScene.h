@@ -2,6 +2,7 @@
 #include "SceneBase.h"
 #include "Player.h"
 #include "BulletManager.h"
+#include "EnemyManager.h"
 
 // 前方宣言
 class InputManager;
@@ -17,5 +18,5 @@ private:
 
 	Player player;
 	BulletManager bulletManager;
-
+	EnemyManager enemyManager;
 };
