@@ -10,6 +10,9 @@ public:
 	void Update(const InputManager& inputManager);
 	void Draw() const;
 
+	float GetX() const { return x; }
+	float GetY() const { return y; }
+
 private:
 
 	// 移動範囲を制限

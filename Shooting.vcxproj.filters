@@ -48,6 +48,9 @@
     <ClCompile Include="src\Bullet.cpp">
       <Filter>src</Filter>
     </ClCompile>
+    <ClCompile Include="src\BulletManager.cpp">
+      <Filter>src</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="src\GameConfig.h">
@@ -84,6 +87,9 @@
       <Filter>src</Filter>
     </ClInclude>
     <ClInclude Include="src\Bullet.h">
+      <Filter>src</Filter>
+    </ClInclude>
+    <ClInclude Include="src\BulletManager.h">
       <Filter>src</Filter>
     </ClInclude>
   </ItemGroup>

@@ -6,13 +6,18 @@ Scene BattleScene::Update(const InputManager& inputManager) {
 
 	player.Update(inputManager);
 
-	if (inputManager.IsPressed(KEY_INPUT_SPACE)) return Scene::Result;
+	if (inputManager.IsPressed(KEY_INPUT_SPACE)) bulletManager.ShootRequest(player.GetX(), player.GetY());
+
+	bulletManager.Update();
+
 	return Scene::Battle;
 }
 
 void BattleScene::Draw() const {
 
 	player.Draw();
+
+	bulletManager.Draw();
 
 	DrawString(600, 300, "Battle", GetColor(255, 255, 255));
 

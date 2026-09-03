@@ -1,6 +1,7 @@
 ﻿#pragma once
 #include "SceneBase.h"
 #include "Player.h"
+#include "BulletManager.h"
 
 // 前方宣言
 class InputManager;
@@ -15,5 +16,6 @@ public:
 private:
 
 	Player player;
+	BulletManager bulletManager;
 
 };
