@@ -1,6 +1,7 @@
 ﻿#pragma once
 #include "InputManager.h"
 #include "SceneManager.h"
+#include "GameData.h"
 
 class Game {
 public:
@@ -13,5 +14,6 @@ private:
 
 	InputManager inputManager;
 	SceneManager sceneManager;
+	GameData gameData;
 };
 

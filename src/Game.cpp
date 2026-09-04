@@ -34,8 +34,8 @@ void Game::Run() {
 
 		inputManager.Update();
 		ClearDrawScreen();
-		sceneManager.Update(inputManager);
-		sceneManager.Draw();
+		sceneManager.Update(inputManager, gameData);
+		sceneManager.Draw(gameData);
 		ScreenFlip();
 
 		// 目標時間まで待つ

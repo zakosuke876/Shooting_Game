@@ -8,7 +8,7 @@ class Player;
 class CollisionSystem {
 public:
 
-	void Update(BulletManager& bulletManager, EnemyManager& enemyManager, Player& player);
+	int Update(BulletManager& bulletManager, EnemyManager& enemyManager, Player& player);
 
 private:
 

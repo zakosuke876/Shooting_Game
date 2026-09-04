@@ -35,6 +35,7 @@
     <ClInclude Include="src\EnemyManager.h" />
     <ClInclude Include="src\Game.h" />
     <ClInclude Include="src\GameConfig.h" />
+    <ClInclude Include="src\GameData.h" />
     <ClInclude Include="src\InputManager.h" />
     <ClInclude Include="src\Player.h" />
     <ClInclude Include="src\ResultScene.h" />

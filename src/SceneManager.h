@@ -5,14 +5,15 @@
 // 前方宣言
 class InputManager;
 class SceneBase;
+class GameData;
 
 class SceneManager {
 public:
 
 	SceneManager();
 	~SceneManager();
-	void Update(const InputManager& inputManager);
-	void Draw() const;
+	void Update(const InputManager& inputManager, GameData& gameData);
+	void Draw(const GameData& gameData) const;
 	
 private:
 

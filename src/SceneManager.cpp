@@ -14,9 +14,9 @@ SceneManager::SceneManager() {
 
 SceneManager::~SceneManager() = default;
 
-void SceneManager::Update(const InputManager& inputManager) {
+void SceneManager::Update(const InputManager& inputManager, GameData& gameData) {
 
-	Scene next = activeScene->Update(inputManager);
+	Scene next = activeScene->Update(inputManager, gameData);
 
 	// ESCキーが押されたら遷移先をタイトルにする
 	if (inputManager.IsPressed(KEY_INPUT_ESCAPE)) next = Scene::Title;
@@ -25,9 +25,9 @@ void SceneManager::Update(const InputManager& inputManager) {
 	if (currentScene != next) SceneChange(next);
 }
 
-void SceneManager::Draw() const {
+void SceneManager::Draw(const GameData& gameData) const {
 
-	activeScene->Draw();
+	activeScene->Draw(gameData);
 }
 
 void SceneManager::SceneChange(Scene nextScene) {

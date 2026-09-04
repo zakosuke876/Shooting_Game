@@ -3,13 +3,14 @@
 
 // 前方宣言
 class InputManager;
+class GameData;
 
 class ShopScene : public SceneBase {
 public:
 
 	~ShopScene() override = default;
-	Scene Update(const InputManager& inputManager) override;
-	void Draw() const override;
+	Scene Update(const InputManager& inputManager, GameData& gameData) override;
+	void Draw(const GameData& gameData) const override;
 
 private:
 

@@ -5,8 +5,10 @@
 #include "Enemy.h"
 #include "Player.h"
 
-void CollisionSystem::Update(BulletManager& bulletManager, EnemyManager& enemyManager, Player& player) {
+int CollisionSystem::Update(BulletManager& bulletManager, EnemyManager& enemyManager, Player& player) {
 
+	// 敵を倒した数を保持するための変数
+	int destroyedCount = 0;
 	// 弾と敵との当たり判定
 	for (auto& b : bulletManager.GetBullets())
 	{
@@ -20,6 +22,9 @@ void CollisionSystem::Update(BulletManager& bulletManager, EnemyManager& enemyMa
 			{
 				b.Deactivate();
 				e.Deactivate();
+				
+				// 倒した数を加算
+				destroyedCount++;
 
 				// 弾は1体倒したら消える。残りの敵とは判定しない
 				break;
@@ -41,6 +46,8 @@ void CollisionSystem::Update(BulletManager& bulletManager, EnemyManager& enemyMa
 			e.Deactivate();
 		}
 	}
+
+	return destroyedCount;
 }
 
 bool CollisionSystem::IsCircleHit(float x1, float y1, float r1, float x2, float y2, float r2) const {
