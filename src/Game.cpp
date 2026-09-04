@@ -23,6 +23,7 @@ bool Game::Initialize() {
 
 void Game::Run() {
 
+	// 60fps固定
 	// 1フレームの目標時間(16,667μs)
 	constexpr LONGLONG FRAME_MICRO_SEC = 1000000 / 60;
 
@@ -38,12 +39,12 @@ void Game::Run() {
 		sceneManager.Draw(gameData);
 		ScreenFlip();
 
-		// 目標時間まで待つ
+		// 目標時間まで待って1フレームを一定長に保つ
 		LONGLONG wait = FRAME_MICRO_SEC - (GetNowHiPerformanceCount() - frameStart);
 
 		if (wait > 0)
 		{
-			// 1ms残してスリープ
+			// 大半はスリープ、最後の1msだけ空ループで精度を出す
 			int sleepMs = static_cast<int>((wait - 1000) / 1000);
 			if (sleepMs > 0) WaitTimer(sleepMs);
 

@@ -1,6 +1,7 @@
 ﻿#pragma once
 
 // シーンを跨いで保持するゲームデータ
+// currency/highScoreは永続、scoreは1プレイ限り
 class GameData {
 public:
 
@@ -21,10 +22,13 @@ public:
 
 private:
 
+	// 今回のプレイのスコア（保存しない）
 	int score = 0;
 
-	// 強化に使う通貨残高
+	// 強化に使う通貨残高（永続・保存対象）
 	int currency = 0;
+
+	// 最高記録（永続・保存対象）
 	int highScore = 0;
 
 	static constexpr int SCORE_TO_CURRENCY = 10;

@@ -4,6 +4,7 @@
 // 前方宣言
 class InputManager;
 
+// 自機。WASDで移動し画面内に制限される。HPを持ち0で死亡する
 class Player {
 public:
 
@@ -30,5 +31,6 @@ private:
 
 	static constexpr float SPEED = 5.0f;
 
+	// 自機の半径（描画・当たり判定に使用）
 	static constexpr float HALF_BODY = 16.0f;
 };

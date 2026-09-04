@@ -12,6 +12,7 @@ SceneManager::SceneManager() {
 	SceneChange(Scene::Title);
 }
 
+// 実体の見えるcpp側でデストラクタを定義する
 SceneManager::~SceneManager() = default;
 
 void SceneManager::Update(const InputManager& inputManager, GameData& gameData) {
@@ -39,6 +40,7 @@ void SceneManager::SceneChange(Scene nextScene) {
 	activeScene = CreateScene(nextScene);
 }
 
+// Scene enum から対応する具体シーンの実体を生成するファクトリ
 std::unique_ptr<SceneBase> SceneManager::CreateScene(Scene scene) {
 
 	switch (scene)

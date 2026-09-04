@@ -5,6 +5,7 @@
 class InputManager;
 class GameData;
 
+// リザルト画面。今回のスコア・通貨・ハイスコアを表示する
 class ResultScene : public SceneBase {
 public:
 

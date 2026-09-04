@@ -7,6 +7,7 @@ class InputManager;
 class SceneBase;
 class GameData;
 
+// シーンの生成・切り替え・更新/描画の委譲を担う
 class SceneManager {
 public:
 
@@ -23,5 +24,6 @@ private:
 	// 最初はTitle
 	Scene currentScene = Scene::Title;
 
+	// 現在のシーンをunique_ptrで所有。切り替え時に古い実体は自動破棄される
 	std::unique_ptr<SceneBase> activeScene;
 };

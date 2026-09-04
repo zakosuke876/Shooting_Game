@@ -2,6 +2,7 @@
 #include <array>
 #include "Enemy.h"
 
+// 敵のオブジェクトプール。起動時に固定数を確保し、一定間隔で出現させる
 class EnemyManager {
 public:
 
@@ -15,6 +16,7 @@ private:
 
 	void SpawnEnemy(float startX, float startY);
 
+	// プールの最大同時出現数
 	static constexpr int ENEMY_MAX = 16;
 
 	std::array<Enemy, ENEMY_MAX> enemies;

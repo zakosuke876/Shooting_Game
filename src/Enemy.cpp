@@ -4,6 +4,7 @@
 
 void Enemy::Spawn(float startX, float startY) {
 	
+	// プールの使用されていない敵を、出現位置にセットして起動する
 	isActive = true;
 	x = startX;
 	y = startY;
@@ -16,6 +17,7 @@ void Enemy::Update() {
 	x += vX;
 	y += vY;
 
+	// 画面外に出たら非アクティブ化
 	if (IsOutOfScreen()) isActive = false;
 }
 

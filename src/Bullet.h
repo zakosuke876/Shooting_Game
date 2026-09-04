@@ -1,5 +1,6 @@
 ﻿#pragma once
 
+// 1発の弾。BulletManagerのプールで生成。再利用される
 class Bullet {
 public:
 

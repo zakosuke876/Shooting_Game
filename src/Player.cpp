@@ -16,9 +16,9 @@ void Player::Update(const InputManager& inputManager) {
 
 void Player::Draw() const {
 
-	// 自機の描画
 	DrawCircle(static_cast<int>(x), static_cast<int>(y), static_cast<int>(HALF_BODY), GetColor(255, 0, 0), TRUE);
 
+	// 画面下に残HP表示
 	DrawFormatString(300, 700, GetColor(255, 255, 255), "残HP : %d", hp);
 }
 

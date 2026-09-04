@@ -4,6 +4,7 @@
 
 void Bullet::Shoot(float startX, float startY) {
 
+	// プールの使用されていない弾を、発射位置にセットして起動する
 	isActive = true;
 	x = startX;
 	y = startY;
@@ -16,6 +17,7 @@ void Bullet::Update() {
 	x += vX;
 	y += vY;
 
+	// 画面外に出たら非アクティブ化
 	if (IsOutOfScreen()) isActive = false;
 }
 

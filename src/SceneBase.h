@@ -5,6 +5,8 @@
 class InputManager;
 class GameData;
 
+// 全シーン共通の抽象基底。各シーンがUpdate/Drawを実装し、
+// Updateの戻り値で次のシーンを返す。遷移をポリモーフィズムで表現
 class SceneBase {
 public:
 

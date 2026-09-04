@@ -1,5 +1,6 @@
 ﻿#pragma once
 
+// 1体の敵。EnemyManagerのプールで管理される
 class Enemy {
 public:
 
@@ -27,6 +28,7 @@ private:
 	// false = 死亡
 	bool isActive = false;
 
+	// 自機に接触した時に与えるダメージ
 	static constexpr int ATTACK = 1;
 
 	static constexpr float RADIUS = 16.0f;
