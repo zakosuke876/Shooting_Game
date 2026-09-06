@@ -14,6 +14,8 @@ Scene BattleScene::Update(const InputManager& inputManager, GameData& gameData, 
 		isInitialized = true;
 	}
 
+	if (stageTimer < STAGE_DURATION) stageTimer++;
+
 	player.Update(inputManager);
 
 	if (inputManager.IsPressed(KEY_INPUT_SPACE)) bulletManager.ShootRequest(player.GetX(), player.GetY());
@@ -37,6 +39,20 @@ Scene BattleScene::Update(const InputManager& inputManager, GameData& gameData, 
 }
 
 void BattleScene::Draw(const GameData& gameData, const MasterData& masterData) const {
+
+	// ステージ進行度バー全体の描画
+	DrawBox(BAR_X, BAR_TOP, BAR_X + BAR_WIDTH, BAR_BOTTOM, GetColor(50, 50, 50), TRUE);
+
+	// ステージ進行度を、レール上を上昇する正方形マーカーで表示
+	float progress = static_cast<float>(stageTimer) / STAGE_DURATION;
+
+	// マーカー上端が動ける範囲
+	int moveRange = (BAR_BOTTOM - BAR_TOP) - MARKER_H;
+
+	// progressが上がるほど上端yを小さく＝下から上へ移動
+	int markerTop = (BAR_BOTTOM - MARKER_H) - static_cast<int>(moveRange * progress);
+
+	DrawBox(BAR_X, markerTop, BAR_X + BAR_WIDTH, markerTop + MARKER_H, GetColor(0, 255, 0), TRUE);
 
 	player.Draw();
 

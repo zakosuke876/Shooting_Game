@@ -20,10 +20,32 @@ public:
 
 private:
 
+	// 敵を倒した際に加算するスコア
 	static constexpr int SCORE_PER_ENEMY = 10;
 
 	// 初期化処理をしたかどうか
 	bool isInitialized = false;
+
+	// ステージの進行度を表すのに使う
+	int stageTimer = 0;
+
+	// ボス出現までの時間
+	// 60fps × 10秒 = ボスまで10秒
+	static constexpr int STAGE_DURATION = 60 * 10;
+
+	// 進行度を表すバーの定数
+	// 描画X座標
+	static constexpr int BAR_X = 1200;
+
+	// バーの横幅
+	static constexpr int BAR_WIDTH = 20;
+
+	// マーカーを正方形にするため、横幅と同値
+	static constexpr int MARKER_H = BAR_WIDTH;
+
+	// バーの縦幅
+	static constexpr int BAR_TOP = 120;
+	static constexpr int BAR_BOTTOM = 600;
 
 	Player player;
 	BulletManager bulletManager;
