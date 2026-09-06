@@ -12,6 +12,9 @@ public:
 	void Draw() const;
 	void TakeDamage(int damage);
 
+	// 強化レベルに応じて、最大HPを設定し、満タンにする
+	void ApplyHpLevel(int level);
+
 	float GetX() const { return x; }
 	float GetY() const { return y; }
 	float GetRadius() const { return HALF_BODY; }
@@ -26,8 +29,13 @@ private:
 	float x = GameConfig::SCREEN_WIDTH / 2.0f;
 	float y = GameConfig::SCREEN_HEIGHT / 2.0f;
 
-	static constexpr int MAX_HP = 3;
-	int hp = MAX_HP;
+	// 強化無しの初期HP
+	static constexpr int BASE_HP = 3;
+
+	// 1レベルごとの増加量
+	static constexpr int HP_PER_LEVEL = 2;
+
+	int hp = BASE_HP;
 
 	static constexpr float SPEED = 5.0f;
 

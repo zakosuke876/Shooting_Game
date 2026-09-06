@@ -27,6 +27,11 @@ void Player::TakeDamage(int damage) {
 	hp -= damage;
 }
 
+void Player::ApplyHpLevel(int level) {
+
+	hp = BASE_HP + (level * HP_PER_LEVEL);
+}
+
 void Player::ClampPosition() {
 
 	// 半径分だけ内側に制限し、自機が画面外へはみ出さないようにする

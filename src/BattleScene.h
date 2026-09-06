@@ -9,7 +9,7 @@
 class InputManager;
 class GameData;
 
-// 戦闘シーン。自機・弾・敵・当たり判定を統括し、スコアを管理する
+// 戦闘シーン。プレイ中の各要素を統括し、進行とスコアを管理する
 class BattleScene : public SceneBase {
 public:
 

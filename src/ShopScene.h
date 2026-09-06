@@ -14,5 +14,6 @@ public:
 
 private:
 
-
+	// HPレベルアップにかかるコスト
+	static constexpr int HP_UPGRADE_COST = 5;
 };

@@ -5,10 +5,11 @@
 
 Scene BattleScene::Update(const InputManager& inputManager, GameData& gameData) {
 
-	// プレイ開始時に1度だけスコアを0にする
+	// プレイ開始時に1度だけ行う初期化（Updateは毎フレーム走るためフラグで1回に限定）
 	if (!isInitialized)
 	{
 		gameData.ResetScore();
+		player.ApplyHpLevel(gameData.GetHpLevel());
 		isInitialized = true;
 	}
 
