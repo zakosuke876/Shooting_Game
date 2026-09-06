@@ -40,6 +40,12 @@ Scene BattleScene::Update(const InputManager& inputManager, GameData& gameData, 
 
 void BattleScene::Draw(const GameData& gameData, const MasterData& masterData) const {
 
+	bulletManager.Draw();
+
+	enemyManager.Draw();
+
+	player.Draw();
+
 	// ステージ進行度バー全体の描画
 	DrawBox(BAR_X, BAR_TOP, BAR_X + BAR_WIDTH, BAR_BOTTOM, GetColor(50, 50, 50), TRUE);
 
@@ -54,15 +60,14 @@ void BattleScene::Draw(const GameData& gameData, const MasterData& masterData) c
 
 	DrawBox(BAR_X, markerTop, BAR_X + BAR_WIDTH, markerTop + MARKER_H, GetColor(0, 255, 0), TRUE);
 
-	player.Draw();
-
-	bulletManager.Draw();
-
-	enemyManager.Draw();
-
 	DrawString(600, 300, "Battle", GetColor(255, 255, 255));
 
 	DrawString(600, 650, "Press SPACE", GetColor(255, 255, 255));
 
 	DrawFormatString(10, 30, GetColor(255, 255, 255), "SCORE:%d", gameData.GetScore());
+
+	if (progress == 1)
+	{
+		DrawString(1000, 700, "ボスデール", GetColor(255, 255, 255));
+	}
 }
