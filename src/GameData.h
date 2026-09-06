@@ -16,6 +16,13 @@ public:
 		currency += score / SCORE_TO_CURRENCY;
 	}
 
+	// セーブデータからハイスコア・通貨残高を復元する
+	void RestoreSaveData(int savedHighScore, int savedCurrency) {
+
+		highScore = savedHighScore;
+		currency = savedCurrency;
+	}
+
 	int GetScore() const { return score; }
 	int GetCurrency() const { return currency; }
 	int GetHighScore() const { return highScore; }
@@ -25,10 +32,10 @@ private:
 	// 今回のプレイのスコア（保存しない）
 	int score = 0;
 
-	// 強化に使う通貨残高（永続・保存対象）
+	// 強化に使う通貨残高（永続・JSONに保存）
 	int currency = 0;
 
-	// 最高記録（永続・保存対象）
+	// 最高記録（永続・JSONにs保存）
 	int highScore = 0;
 
 	static constexpr int SCORE_TO_CURRENCY = 10;

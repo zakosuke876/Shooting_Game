@@ -23,6 +23,9 @@ bool Game::Initialize() {
 
 void Game::Run() {
 
+	// 起動時にセーブデータを読み込む(無ければ初期値)
+	saveSystem.Load(gameData);
+
 	// 60fps固定
 	// 1フレームの目標時間(16,667μs)
 	constexpr LONGLONG FRAME_MICRO_SEC = 1000000 / 60;
@@ -51,6 +54,9 @@ void Game::Run() {
 			while (GetNowHiPerformanceCount() - frameStart < FRAME_MICRO_SEC) {}
 		}
 	}
+
+	// 終了時に保存する
+	saveSystem.Save(gameData);
 }
 
 Game::~Game() {
