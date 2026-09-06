@@ -3,6 +3,7 @@
 #include "SceneManager.h"
 #include "GameData.h"
 #include "SaveSystem.h"
+#include "MasterData.h"
 
 class Game {
 public:
@@ -17,5 +18,6 @@ private:
 	SceneManager sceneManager;
 	GameData gameData;
 	SaveSystem saveSystem;
+	MasterData masterData;
 };
 

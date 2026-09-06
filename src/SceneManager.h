@@ -6,6 +6,7 @@
 class InputManager;
 class SceneBase;
 class GameData;
+class MasterData;
 
 // シーンの生成・切り替え・更新/描画の委譲を担う
 class SceneManager {
@@ -13,8 +14,8 @@ public:
 
 	SceneManager();
 	~SceneManager();
-	void Update(const InputManager& inputManager, GameData& gameData);
-	void Draw(const GameData& gameData) const;
+	void Update(const InputManager& inputManager, GameData& gameData, const MasterData& masterData);
+	void Draw(const GameData& gameData, const MasterData& masterData) const;
 	
 private:
 

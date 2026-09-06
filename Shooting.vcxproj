@@ -20,6 +20,7 @@
     <ClCompile Include="src\Game.cpp" />
     <ClCompile Include="src\InputManager.cpp" />
     <ClCompile Include="src\main.cpp" />
+    <ClCompile Include="src\MasterData.cpp" />
     <ClCompile Include="src\Player.cpp" />
     <ClCompile Include="src\ResultScene.cpp" />
     <ClCompile Include="src\SaveSystem.cpp" />
@@ -38,6 +39,7 @@
     <ClInclude Include="src\GameConfig.h" />
     <ClInclude Include="src\GameData.h" />
     <ClInclude Include="src\InputManager.h" />
+    <ClInclude Include="src\MasterData.h" />
     <ClInclude Include="src\Player.h" />
     <ClInclude Include="src\ResultScene.h" />
     <ClInclude Include="src\SaveSystem.h" />

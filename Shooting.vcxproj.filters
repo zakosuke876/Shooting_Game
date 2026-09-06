@@ -63,6 +63,9 @@
     <ClCompile Include="src\SaveSystem.cpp">
       <Filter>src</Filter>
     </ClCompile>
+    <ClCompile Include="src\MasterData.cpp">
+      <Filter>src</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="src\GameConfig.h">
@@ -117,6 +120,9 @@
       <Filter>src</Filter>
     </ClInclude>
     <ClInclude Include="src\SaveSystem.h">
+      <Filter>src</Filter>
+    </ClInclude>
+    <ClInclude Include="src\MasterData.h">
       <Filter>src</Filter>
     </ClInclude>
   </ItemGroup>

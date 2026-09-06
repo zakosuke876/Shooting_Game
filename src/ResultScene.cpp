@@ -1,15 +1,16 @@
 ﻿#include "ResultScene.h"
 #include "InputManager.h"
 #include "GameData.h"
+#include "MasterData.h"
 #include "DxLib.h"
 
-Scene ResultScene::Update(const InputManager& inputManager, GameData& gameData) {
+Scene ResultScene::Update(const InputManager& inputManager, GameData& gameData, const MasterData& masterData) {
 
 	if (inputManager.IsPressed(KEY_INPUT_SPACE)) return Scene::Shop;
 	return Scene::Result;
 }
 
-void ResultScene::Draw(const GameData& gameData) const {
+void ResultScene::Draw(const GameData& gameData, const MasterData& masterData) const {
 
 	DrawString(600, 300, "Result", GetColor(255, 255, 255));
 

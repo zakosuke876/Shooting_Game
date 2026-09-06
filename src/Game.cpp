@@ -26,6 +26,9 @@ void Game::Run() {
 	// 起動時にセーブデータを読み込む(無ければ初期値)
 	saveSystem.Load(gameData);
 
+	// 起動時にマスタデータを読み込む
+	masterData.Load();
+
 	// 60fps固定
 	// 1フレームの目標時間(16,667μs)
 	constexpr LONGLONG FRAME_MICRO_SEC = 1000000 / 60;
@@ -38,8 +41,8 @@ void Game::Run() {
 
 		inputManager.Update();
 		ClearDrawScreen();
-		sceneManager.Update(inputManager, gameData);
-		sceneManager.Draw(gameData);
+		sceneManager.Update(inputManager, gameData, masterData);
+		sceneManager.Draw(gameData, masterData);
 		ScreenFlip();
 
 		// 目標時間まで待って1フレームを一定長に保つ

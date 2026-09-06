@@ -15,9 +15,9 @@ SceneManager::SceneManager() {
 // 実体の見えるcpp側でデストラクタを定義する
 SceneManager::~SceneManager() = default;
 
-void SceneManager::Update(const InputManager& inputManager, GameData& gameData) {
+void SceneManager::Update(const InputManager& inputManager, GameData& gameData, const MasterData& masterData) {
 
-	Scene next = activeScene->Update(inputManager, gameData);
+	Scene next = activeScene->Update(inputManager, gameData, masterData);
 
 	// ESCキーが押されたら遷移先をタイトルにする
 	if (inputManager.IsPressed(KEY_INPUT_ESCAPE)) next = Scene::Title;
@@ -26,9 +26,9 @@ void SceneManager::Update(const InputManager& inputManager, GameData& gameData) 
 	if (currentScene != next) SceneChange(next);
 }
 
-void SceneManager::Draw(const GameData& gameData) const {
+void SceneManager::Draw(const GameData& gameData, const MasterData& masterData) const {
 
-	activeScene->Draw(gameData);
+	activeScene->Draw(gameData, masterData);
 }
 
 void SceneManager::SceneChange(Scene nextScene) {

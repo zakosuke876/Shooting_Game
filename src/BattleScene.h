@@ -8,14 +8,15 @@
 // 前方宣言
 class InputManager;
 class GameData;
+class MasterData;
 
 // 戦闘シーン。プレイ中の各要素を統括し、進行とスコアを管理する
 class BattleScene : public SceneBase {
 public:
 
 	~BattleScene() override = default;
-	Scene Update(const InputManager& inputManager, GameData& gameData) override;
-	void Draw(const GameData& gameData) const override;
+	Scene Update(const InputManager& inputManager, GameData& gameData, const MasterData& masterData) override;
+	void Draw(const GameData& gameData, const MasterData& masterData) const override;
 
 private:
 

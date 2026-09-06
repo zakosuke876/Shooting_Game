@@ -1,9 +1,10 @@
 ﻿#include "BattleScene.h"
 #include "InputManager.h"
 #include "GameData.h"
+#include "MasterData.h"
 #include "DxLib.h"
 
-Scene BattleScene::Update(const InputManager& inputManager, GameData& gameData) {
+Scene BattleScene::Update(const InputManager& inputManager, GameData& gameData, const MasterData& masterData) {
 
 	// プレイ開始時に1度だけ行う初期化（Updateは毎フレーム走るためフラグで1回に限定）
 	if (!isInitialized)
@@ -35,7 +36,7 @@ Scene BattleScene::Update(const InputManager& inputManager, GameData& gameData) 
 	return Scene::Battle;
 }
 
-void BattleScene::Draw(const GameData& gameData) const {
+void BattleScene::Draw(const GameData& gameData, const MasterData& masterData) const {
 
 	player.Draw();
 
