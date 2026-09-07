@@ -9,12 +9,18 @@ public:
 	void Update();
 	void Draw() const;
 
+	// 新規スポーンを停止する。移行は敵が増えないが、既存の敵は動く
+	void StopSpawn() { spawnStopped = true; }
+
 	// 衝突判定用にプール配列を参照で渡す
 	auto& GetEnemies() { return enemies; }
 
 private:
 
 	void SpawnEnemy(float startX, float startY);
+
+	// スポーン停止フラグ
+	bool spawnStopped = false;
 
 	// プールの最大同時出現数
 	static constexpr int ENEMY_MAX = 16;

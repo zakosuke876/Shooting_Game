@@ -11,6 +11,7 @@ public:
 	bool IsActive() const { return isActive; }
 	float GetX() const { return x; }
 	float GetY() const { return y; }
+	int GetAttack() const { return ATTACK; }
 	float GetRadius() const { return RADIUS; }
 	void Deactivate() { isActive = false; }
 
@@ -27,6 +28,8 @@ private:
 
 	// false = 未使用の弾
 	bool isActive = false;
+
+	static constexpr int ATTACK = 1;
 
 	static constexpr float RADIUS = 5.0f;
 };

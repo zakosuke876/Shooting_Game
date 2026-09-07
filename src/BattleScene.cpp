@@ -16,6 +16,15 @@ Scene BattleScene::Update(const InputManager& inputManager, GameData& gameData, 
 
 	if (stageTimer < STAGE_DURATION) stageTimer++;
 
+	// ステージ終了で一度だけボス戦へ移行する
+	// currentPhase判定で[LowEnemy]の時だけ実行し、再実行を防ぐ
+	if (stageTimer >= STAGE_DURATION && currentPhase == BattlePhase::LowEnemy)
+	{
+		currentPhase = BattlePhase::Boss;
+		boss.Spawn(640, 150);
+		enemyManager.StopSpawn();
+	}
+
 	player.Update(inputManager);
 
 	if (inputManager.IsPressed(KEY_INPUT_SPACE)) bulletManager.ShootRequest(player.GetX(), player.GetY());
@@ -24,9 +33,23 @@ Scene BattleScene::Update(const InputManager& inputManager, GameData& gameData, 
 
 	enemyManager.Update();
 
+	// ボス戦の間だけ更新する
+	if (currentPhase == BattlePhase::Boss) boss.Update();
+
 	// 戻り値は弾で倒した敵数。1体SCORE_PER_ENEMY点に換算して加算
 	int destroyed = collisionSystem.Update(bulletManager, enemyManager, player);
 	gameData.AddScore(destroyed * SCORE_PER_ENEMY);
+
+	// ボス戦の間だけボスの当たり判定を処理する
+	if (currentPhase == BattlePhase::Boss) collisionSystem.CheckBossCollision(bulletManager, player, boss);
+
+	if (currentPhase == BattlePhase::Boss && boss.IsDead())
+	{
+		currentPhase = BattlePhase::Clear;
+		gameData.AddScore(BOSS_CLEAR_BONUS);
+		gameData.SettleScore();
+		return Scene::Result;
+	}
 
 	// HPが0以下になったらリザルトへ遷移
 	if (player.IsDead()) 
@@ -43,6 +66,9 @@ void BattleScene::Draw(const GameData& gameData, const MasterData& masterData) c
 	bulletManager.Draw();
 
 	enemyManager.Draw();
+
+	// ボス戦の間だけ描画する
+	if (currentPhase == BattlePhase::Boss) boss.Draw();
 
 	player.Draw();
 
@@ -65,9 +91,4 @@ void BattleScene::Draw(const GameData& gameData, const MasterData& masterData) c
 	DrawString(600, 650, "Press SPACE", GetColor(255, 255, 255));
 
 	DrawFormatString(10, 30, GetColor(255, 255, 255), "SCORE:%d", gameData.GetScore());
-
-	if (progress == 1)
-	{
-		DrawString(1000, 700, "ボスデール", GetColor(255, 255, 255));
-	}
 }

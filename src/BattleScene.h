@@ -4,6 +4,7 @@
 #include "BulletManager.h"
 #include "EnemyManager.h"
 #include "CollisionSystem.h"
+#include "Boss.h"
 
 // 前方宣言
 class InputManager;
@@ -20,14 +21,29 @@ public:
 
 private:
 
+	// 戦闘の進行状態
+	// 敵の出現制御やボス出現の分岐を切り替える
+	enum class BattlePhase {
+		LowEnemy, // 雑魚と戦闘するフェーズ
+		Boss,     // 雑魚を止め、ボスと戦闘するフェーズ
+		Clear,    // ボス撃破でクリア
+		GameOver  // 自機HP0でゲームオーバー
+	};
+
 	// 敵を倒した際に加算するスコア
 	static constexpr int SCORE_PER_ENEMY = 10;
+
+	// ボスを倒した(クリアした)際に加算するスコア
+	static constexpr int BOSS_CLEAR_BONUS = 100;
 
 	// 初期化処理をしたかどうか
 	bool isInitialized = false;
 
 	// ステージの進行度を表すのに使う
 	int stageTimer = 0;
+
+	// 現在の戦闘フェーズ(初期はLowEnemy)
+	BattlePhase currentPhase = BattlePhase::LowEnemy;
 
 	// ボス出現までの時間
 	// 60fps × 10秒 = ボスまで10秒
@@ -51,4 +67,5 @@ private:
 	BulletManager bulletManager;
 	EnemyManager enemyManager;
 	CollisionSystem collisionSystem;
+	Boss boss;
 };

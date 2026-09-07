@@ -4,13 +4,17 @@
 
 void EnemyManager::Update() {
 
-	spawnTimer++;
-
-	// 一定フレーム経過ごとに1体出現させる
-	if (spawnTimer >= SPAWN_INTERVAL)
+	// 停止中は新規出現が止まる。既存の敵は動かし続ける
+	if (!spawnStopped)
 	{
-		SpawnEnemy(GameConfig::SCREEN_WIDTH / 2, 0.0f);
-		spawnTimer = 0;
+		spawnTimer++;
+
+		// 一定フレーム経過ごとに1体出現させる
+		if (spawnTimer >= SPAWN_INTERVAL)
+		{
+			SpawnEnemy(GameConfig::SCREEN_WIDTH / 2, 0.0f);
+			spawnTimer = 0;
+		}
 	}
 
 	for (auto& e : enemies)

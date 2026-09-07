@@ -4,11 +4,14 @@
 class BulletManager;
 class EnemyManager;
 class Player;
+class Boss;
 
 class CollisionSystem {
 public:
 
 	int Update(BulletManager& bulletManager, EnemyManager& enemyManager, Player& player);
+
+	void CheckBossCollision(BulletManager& bulletManager, Player& player, Boss& boss);
 
 private:
 
