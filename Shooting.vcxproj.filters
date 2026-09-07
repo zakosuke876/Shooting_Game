@@ -69,6 +69,12 @@
     <ClCompile Include="src\Boss.cpp">
       <Filter>src</Filter>
     </ClCompile>
+    <ClCompile Include="src\EnemyBullet.cpp">
+      <Filter>src</Filter>
+    </ClCompile>
+    <ClCompile Include="src\EnemyBulletManager.cpp">
+      <Filter>src</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="src\GameConfig.h">
@@ -129,6 +135,12 @@
       <Filter>src</Filter>
     </ClInclude>
     <ClInclude Include="src\Boss.h">
+      <Filter>src</Filter>
+    </ClInclude>
+    <ClInclude Include="src\EnemyBullet.h">
+      <Filter>src</Filter>
+    </ClInclude>
+    <ClInclude Include="src\EnemyBulletManager.h">
       <Filter>src</Filter>
     </ClInclude>
   </ItemGroup>

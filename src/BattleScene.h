@@ -5,6 +5,7 @@
 #include "EnemyManager.h"
 #include "CollisionSystem.h"
 #include "Boss.h"
+#include "EnemyBulletManager.h"
 
 // 前方宣言
 class InputManager;
@@ -68,4 +69,5 @@ private:
 	EnemyManager enemyManager;
 	CollisionSystem collisionSystem;
 	Boss boss;
+	EnemyBulletManager enemyBulletManager;
 };

@@ -1,13 +1,17 @@
 ﻿#pragma once
 #include "GameConfig.h"
 
+// 前方宣言
+class EnemyBulletManager;
+
 class Boss {
 public:
 
 	void Spawn(float startX, float startY);
-	void Update();
+	void Update(EnemyBulletManager& enemyBulletManager);
 	void Draw() const;
 	void TakeDamage(int damage);
+
 	bool IsDead() const { return hp <= 0; }
 	float GetX() const { return x; }
 	float GetY() const { return y; }
@@ -28,6 +32,16 @@ private:
 
 	// 自機接触した時に与えるダメージ
 	static constexpr int ATTACK = 3;
+
+	// 発射間隔を計測するタイマー
+	int shotTimer = 0;
+
+	// 弾発射までの時間
+	// 60fps × 3秒 = 発射間隔3秒
+	static constexpr int SHOT_INTERVAL = 60 * 3;
+
+	// 弾のスピード
+	static constexpr float SHOT_SPEED = 6.0f;
 
 	static constexpr float RADIUS = 30.0f;
 

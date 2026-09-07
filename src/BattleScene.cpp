@@ -34,11 +34,15 @@ Scene BattleScene::Update(const InputManager& inputManager, GameData& gameData, 
 	enemyManager.Update();
 
 	// ボス戦の間だけ更新する
-	if (currentPhase == BattlePhase::Boss) boss.Update();
+	if (currentPhase == BattlePhase::Boss) boss.Update(enemyBulletManager);
+
+	enemyBulletManager.Update();
 
 	// 戻り値は弾で倒した敵数。1体SCORE_PER_ENEMY点に換算して加算
 	int destroyed = collisionSystem.Update(bulletManager, enemyManager, player);
 	gameData.AddScore(destroyed * SCORE_PER_ENEMY);
+
+	collisionSystem.CheckEnemyBulletCollision(enemyBulletManager, player);
 
 	// ボス戦の間だけボスの当たり判定を処理する
 	if (currentPhase == BattlePhase::Boss) collisionSystem.CheckBossCollision(bulletManager, player, boss);
@@ -71,6 +75,8 @@ void BattleScene::Draw(const GameData& gameData, const MasterData& masterData) c
 	if (currentPhase == BattlePhase::Boss) boss.Draw();
 
 	player.Draw();
+
+	enemyBulletManager.Draw();
 
 	// ステージ進行度バー全体の描画
 	DrawBox(BAR_X, BAR_TOP, BAR_X + BAR_WIDTH, BAR_BOTTOM, GetColor(50, 50, 50), TRUE);

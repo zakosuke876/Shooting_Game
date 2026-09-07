@@ -5,6 +5,7 @@
 #include "Enemy.h"
 #include "Player.h"
 #include "Boss.h"
+#include "EnemyBulletManager.h"
 
 int CollisionSystem::Update(BulletManager& bulletManager, EnemyManager& enemyManager, Player& player) {
 
@@ -40,11 +41,10 @@ int CollisionSystem::Update(BulletManager& bulletManager, EnemyManager& enemyMan
 
 		if (IsCircleHit(player.GetX(), player.GetY(), player.GetRadius(), e.GetX(), e.GetY(), e.GetRadius()))
 		{
+			e.Deactivate();
+
 			// 敵の攻撃力分ダメージ
 			player.TakeDamage(e.GetAttack());
-			
-			// 触れた敵は消える
-			e.Deactivate();
 		}
 	}
 
@@ -72,6 +72,23 @@ void CollisionSystem::CheckBossCollision(BulletManager& bulletManager, Player& p
 	{
 		// 自機に衝突攻撃力分のダメージ
 		player.TakeDamage(boss.GetAttack());
+	}
+}
+
+void CollisionSystem::CheckEnemyBulletCollision(EnemyBulletManager& enemyBulletManager, Player& player) {
+
+	// 敵弾と自機の当たり判定
+	for (auto& e : enemyBulletManager.GetBullets())
+	{
+		if (!e.IsActive()) continue;
+
+		if (IsCircleHit(e.GetX(), e.GetY(), e.GetRadius(), player.GetX(), player.GetY(), player.GetRadius()))
+		{
+			e.Deactivate();
+
+			// 自機に敵攻撃力分のダメージ
+			player.TakeDamage(e.GetAttack());
+		}
 	}
 }
 
