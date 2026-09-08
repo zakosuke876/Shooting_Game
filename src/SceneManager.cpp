@@ -4,6 +4,7 @@
 #include "BattleScene.h"
 #include "ResultScene.h"
 #include "ShopScene.h"
+#include "Random.h"
 #include "DxLib.h"
 
 SceneManager::SceneManager() {
@@ -15,9 +16,9 @@ SceneManager::SceneManager() {
 // 実体の見えるcpp側でデストラクタを定義する
 SceneManager::~SceneManager() = default;
 
-void SceneManager::Update(const InputManager& inputManager, GameData& gameData, const MasterData& masterData) {
+void SceneManager::Update(const InputManager& inputManager, GameData& gameData, const MasterData& masterData, Random& random) {
 
-	Scene next = activeScene->Update(inputManager, gameData, masterData);
+	Scene next = activeScene->Update(inputManager, gameData, masterData, random);
 
 	// ESCキーが押されたら遷移先をタイトルにする
 	if (inputManager.IsPressed(KEY_INPUT_ESCAPE)) next = Scene::Title;

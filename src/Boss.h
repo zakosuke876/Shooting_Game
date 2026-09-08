@@ -3,12 +3,14 @@
 
 // 前方宣言
 class EnemyBulletManager;
+class Random;
+enum class AttackPattern;
 
 class Boss {
 public:
 
 	void Spawn(float startX, float startY);
-	void Update(EnemyBulletManager& enemyBulletManager, float playerX, float playerY);
+	void Update(EnemyBulletManager& enemyBulletManager, float playerX, float playerY, Random& random);
 	void Draw() const;
 	void TakeDamage(int damage);
 
@@ -19,6 +21,8 @@ public:
 	int GetAttack() const { return ATTACK; }
 
 private:
+
+	AttackPattern GetPattern(int num);
 
 	float x = GameConfig::SCREEN_WIDTH / 2.0f;
 	float y = GameConfig::SCREEN_HEIGHT / 2.0f;

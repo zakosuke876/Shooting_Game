@@ -41,7 +41,7 @@ void Game::Run() {
 
 		inputManager.Update();
 		ClearDrawScreen();
-		sceneManager.Update(inputManager, gameData, masterData);
+		sceneManager.Update(inputManager, gameData, masterData, random);
 		sceneManager.Draw(gameData, masterData);
 		ScreenFlip();
 

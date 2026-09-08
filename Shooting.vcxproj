@@ -25,6 +25,7 @@
     <ClCompile Include="src\main.cpp" />
     <ClCompile Include="src\MasterData.cpp" />
     <ClCompile Include="src\Player.cpp" />
+    <ClCompile Include="src\Random.cpp" />
     <ClCompile Include="src\ResultScene.cpp" />
     <ClCompile Include="src\SaveSystem.cpp" />
     <ClCompile Include="src\SceneManager.cpp" />
@@ -47,6 +48,7 @@
     <ClInclude Include="src\InputManager.h" />
     <ClInclude Include="src\MasterData.h" />
     <ClInclude Include="src\Player.h" />
+    <ClInclude Include="src\Random.h" />
     <ClInclude Include="src\ResultScene.h" />
     <ClInclude Include="src\SaveSystem.h" />
     <ClInclude Include="src\Scene.h" />

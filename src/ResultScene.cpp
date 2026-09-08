@@ -4,7 +4,7 @@
 #include "MasterData.h"
 #include "DxLib.h"
 
-Scene ResultScene::Update(const InputManager& inputManager, GameData& gameData, const MasterData& masterData) {
+Scene ResultScene::Update(const InputManager& inputManager, GameData& gameData, const MasterData& masterData, Random& random) {
 
 	if (inputManager.IsPressed(KEY_INPUT_SPACE)) return Scene::Shop;
 	return Scene::Result;

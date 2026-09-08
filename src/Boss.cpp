@@ -1,6 +1,7 @@
 ﻿#include <algorithm>
 #include "Boss.h"
 #include "EnemyBulletManager.h"
+#include "Random.h"
 #include "Dxlib.h"
 
 void Boss::Spawn(float startX, float startY) {
@@ -11,7 +12,7 @@ void Boss::Spawn(float startX, float startY) {
 	hp = MAX_HP;
 }
 
-void Boss::Update(EnemyBulletManager& enemyBulletManager, float playerX, float playerY) {
+void Boss::Update(EnemyBulletManager& enemyBulletManager, float playerX, float playerY, Random& random) {
 
 	x += vX;
 
@@ -24,7 +25,11 @@ void Boss::Update(EnemyBulletManager& enemyBulletManager, float playerX, float p
 	// 一定間隔で発射。撃ち方はFireに任せ、ボスはパターンと座標を渡すだけ
 	if (shotTimer >= SHOT_INTERVAL)
 	{
-		enemyBulletManager.Fire(AttackPattern::Aimed, x, y, playerX, playerY);
+		int num = random.GetRandomNum(0, 2);
+
+		AttackPattern pattern = GetPattern(num);
+
+		enemyBulletManager.Fire(pattern, x, y, playerX, playerY);
 		shotTimer = 0;
 	}
 }
@@ -46,4 +51,26 @@ void Boss::Draw() const {
 void Boss::TakeDamage(int damage) {
 
 	hp -= damage;
+}
+
+AttackPattern Boss::GetPattern(int num) {
+
+	switch (num)
+	{	
+		case 0:
+
+			return AttackPattern::Straight;
+
+		case 1:
+
+			return AttackPattern::Aimed;
+
+		case 2:
+
+			return AttackPattern::Reflect;
+
+		default:
+
+			return AttackPattern::Straight;
+	}
 }

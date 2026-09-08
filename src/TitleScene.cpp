@@ -3,7 +3,7 @@
 #include "MasterData.h"
 #include "DxLib.h"
 
-Scene TitleScene::Update(const InputManager& inputManager, GameData& gameData, const MasterData& masterData) {
+Scene TitleScene::Update(const InputManager& inputManager, GameData& gameData, const MasterData& masterData, Random& random) {
 
 	if (inputManager.IsPressed(KEY_INPUT_SPACE)) return Scene::Battle;
 	return Scene::Title;

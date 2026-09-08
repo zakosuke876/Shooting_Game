@@ -4,7 +4,7 @@
 #include "MasterData.h"
 #include "DxLib.h"
 
-Scene BattleScene::Update(const InputManager& inputManager, GameData& gameData, const MasterData& masterData) {
+Scene BattleScene::Update(const InputManager& inputManager, GameData& gameData, const MasterData& masterData, Random& random) {
 
 	// プレイ開始時に1度だけ行う初期化（Updateは毎フレーム走るためフラグで1回に限定）
 	if (!isInitialized)
@@ -34,7 +34,7 @@ Scene BattleScene::Update(const InputManager& inputManager, GameData& gameData, 
 	enemyManager.Update();
 
 	// ボス戦の間だけ更新する。狙い撃ちのため自機座標を渡す
-	if (currentPhase == BattlePhase::Boss) boss.Update(enemyBulletManager, player.GetX(), player.GetY());
+	if (currentPhase == BattlePhase::Boss) boss.Update(enemyBulletManager, player.GetX(), player.GetY(), random);
 
 	enemyBulletManager.Update();
 
