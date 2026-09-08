@@ -11,7 +11,7 @@ void Boss::Spawn(float startX, float startY) {
 	hp = MAX_HP;
 }
 
-void Boss::Update(EnemyBulletManager& enemyBulletManager) {
+void Boss::Update(EnemyBulletManager& enemyBulletManager, float playerX, float playerY) {
 
 	x += vX;
 
@@ -23,7 +23,8 @@ void Boss::Update(EnemyBulletManager& enemyBulletManager) {
 
 	if (shotTimer >= SHOT_INTERVAL)
 	{
-		enemyBulletManager.ShootRequest(x, y, 0.0f, SHOT_SPEED);
+		//enemyBulletManager.ShootRequest(x, y, 0.0f, SHOT_SPEED);
+		enemyBulletManager.Fire(AttackPattern::Aimed, x, y, playerX, playerY);
 		shotTimer = 0;
 	}
 }

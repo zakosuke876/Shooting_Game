@@ -34,7 +34,7 @@ Scene BattleScene::Update(const InputManager& inputManager, GameData& gameData, 
 	enemyManager.Update();
 
 	// ボス戦の間だけ更新する
-	if (currentPhase == BattlePhase::Boss) boss.Update(enemyBulletManager);
+	if (currentPhase == BattlePhase::Boss) boss.Update(enemyBulletManager, player.GetX(), player.GetY());
 
 	enemyBulletManager.Update();
 

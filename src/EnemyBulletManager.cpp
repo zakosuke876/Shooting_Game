@@ -1,4 +1,5 @@
-﻿#include "EnemyBulletManager.h"
+﻿#include <cmath>
+#include "EnemyBulletManager.h"
 
 void EnemyBulletManager::ShootRequest(float startX, float startY, float startVX, float startVY) {
 
@@ -32,4 +33,42 @@ void EnemyBulletManager::Draw() const {
 
 		b.Draw();
 	}
+}
+
+void EnemyBulletManager::Fire(AttackPattern pattern, float fromX, float fromY, float targetX, float targetY) {
+
+	float vX = 0.0f;
+	float vY = 0.0f;
+
+	switch (pattern)
+	{
+		case AttackPattern::Straight:
+
+			vX = 0.0f;
+			vY = SHOT_SPEED;
+
+			break;
+
+		case AttackPattern::Aimed:
+		{
+			float dx = targetX - fromX;
+			float dy = targetY - fromY;
+
+			float distance = std::sqrt(dx * dx + dy * dy);
+
+			if (distance > 0.0f)
+			{
+				vX = dx / distance * SHOT_SPEED;
+				vY = dy / distance * SHOT_SPEED;
+			}
+			else
+			{
+				vX = 0.0f;
+				vY = SHOT_SPEED;
+			}
+			break;
+		}
+	}
+
+	ShootRequest(fromX, fromY, vX, vY);
 }

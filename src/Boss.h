@@ -8,7 +8,7 @@ class Boss {
 public:
 
 	void Spawn(float startX, float startY);
-	void Update(EnemyBulletManager& enemyBulletManager);
+	void Update(EnemyBulletManager& enemyBulletManager, float playerX, float playerY);
 	void Draw() const;
 	void TakeDamage(int damage);
 
@@ -39,9 +39,6 @@ private:
 	// 弾発射までの時間
 	// 60fps × 3秒 = 発射間隔3秒
 	static constexpr int SHOT_INTERVAL = 60 * 3;
-
-	// 弾のスピード
-	static constexpr float SHOT_SPEED = 6.0f;
 
 	static constexpr float RADIUS = 30.0f;
 
