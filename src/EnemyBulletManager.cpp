@@ -35,6 +35,7 @@ void EnemyBulletManager::Draw() const {
 	}
 }
 
+// パターンごとに速度ベクトルを決め、最後にShootRequestで1発撃つ。
 void EnemyBulletManager::Fire(AttackPattern pattern, float fromX, float fromY, float targetX, float targetY) {
 
 	float vX = 0.0f;
@@ -54,6 +55,7 @@ void EnemyBulletManager::Fire(AttackPattern pattern, float fromX, float fromY, f
 			float dx = targetX - fromX;
 			float dy = targetY - fromY;
 
+			// 発射元→自機の方向を正規化して速度を掛ける（重なり時は0除算を避け真下へ）
 			float distance = std::sqrt(dx * dx + dy * dy);
 
 			if (distance > 0.0f)

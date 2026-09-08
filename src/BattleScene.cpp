@@ -33,7 +33,7 @@ Scene BattleScene::Update(const InputManager& inputManager, GameData& gameData, 
 
 	enemyManager.Update();
 
-	// ボス戦の間だけ更新する
+	// ボス戦の間だけ更新する。狙い撃ちのため自機座標を渡す
 	if (currentPhase == BattlePhase::Boss) boss.Update(enemyBulletManager, player.GetX(), player.GetY());
 
 	enemyBulletManager.Update();

@@ -12,6 +12,8 @@ public:
 
 	int Update(BulletManager& bulletManager, EnemyManager& enemyManager, Player& player);
 	void CheckBossCollision(BulletManager& bulletManager, Player& player, Boss& boss);
+
+	// 敵弾と自機の当たり判定
 	void CheckEnemyBulletCollision(EnemyBulletManager& enemyBulletManager, Player& player);
 
 private:

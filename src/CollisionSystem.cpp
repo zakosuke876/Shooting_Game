@@ -75,6 +75,7 @@ void CollisionSystem::CheckBossCollision(BulletManager& bulletManager, Player& p
 	}
 }
 
+// 敵弾×自機。ヒットした弾は消し、自機に弾の攻撃力分ダメージを与える
 void CollisionSystem::CheckEnemyBulletCollision(EnemyBulletManager& enemyBulletManager, Player& player) {
 
 	// 敵弾と自機の当たり判定

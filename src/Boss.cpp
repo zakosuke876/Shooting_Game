@@ -21,6 +21,7 @@ void Boss::Update(EnemyBulletManager& enemyBulletManager, float playerX, float p
 
 	shotTimer++;
 
+	// 一定間隔で発射。撃ち方はFireに任せ、ボスはパターンと座標を渡すだけ
 	if (shotTimer >= SHOT_INTERVAL)
 	{
 		enemyBulletManager.Fire(AttackPattern::Aimed, x, y, playerX, playerY);
