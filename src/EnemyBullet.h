@@ -1,11 +1,18 @@
 ﻿#pragma once
 
+// 弾の動き方
+enum class BulletPattern {
+	Straight, // まっすぐ(真下)
+	Reflect   // 壁で反射する
+};
+
+
 // 1発の敵弾。EnemyBulletManagerのプールで管理され、自機に当たる。
 // 発射時に速度ベクトルを受け取り、任意方向へ飛ぶ（まっすぐ/自機狙いを向きで表現）
 class EnemyBullet {
 public:
 
-	void Shoot(float startX, float startY, float startVX, float startVY);
+	void Shoot(float startX, float startY, float startVX, float startVY, BulletPattern pattern, int startReflectCount);
 	void Update();
 	void Draw() const;
 
@@ -34,4 +41,10 @@ private:
 	static constexpr int ATTACK = 2;
 
 	static constexpr float RADIUS = 5.0f;
+
+	// 弾が反射できる残り回数
+	int reflectCount = 0;
+
+	// 初期値(直進弾)を与えておく
+	BulletPattern bulletPattern = BulletPattern::Straight;
 };

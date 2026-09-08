@@ -1,8 +1,9 @@
-﻿#include "EnemyBullet.h"
+﻿#include <algorithm>
+#include "EnemyBullet.h"
 #include "GameConfig.h"
 #include "DxLib.h"
 
-void EnemyBullet::Shoot(float startX, float startY, float startVX, float startVY) {
+void EnemyBullet::Shoot(float startX, float startY, float startVX, float startVY, BulletPattern pattern, int startReflectCount) {
 
 	// プールの使用されていない弾を、発射位置にセットして起動する
 	isActive = true;
@@ -10,17 +11,60 @@ void EnemyBullet::Shoot(float startX, float startY, float startVX, float startVY
 	y = startY;
 	vX = startVX;
 	vY = startVY;
+	bulletPattern = pattern;
+	reflectCount = startReflectCount;
 }
 
 void EnemyBullet::Update() {
 
 	if (!isActive) return;
 
-	x += vX;
-	y += vY;
+	switch (bulletPattern)
+	{
+		case BulletPattern::Straight:
 
-	// 画面外に出たら非アクティブ化
-	if (IsOutOfScreen()) isActive = false;
+			x += vX;
+			y += vY;
+
+			// 画面外に出たら非アクティブ化
+			if (IsOutOfScreen()) isActive = false;
+
+			break;
+
+		case BulletPattern::Reflect:
+
+			x += vX;
+			y += vY;
+
+			if (x - RADIUS < 0 || x + RADIUS > GameConfig::SCREEN_WIDTH)
+			{
+				reflectCount--;
+
+				// 反射可能回数が0の場合弾を消す
+				if (reflectCount < 0)
+				{
+					Deactivate();
+				}
+				vX = -vX;
+			}
+
+			if (y - RADIUS < 0 || y + RADIUS > GameConfig::SCREEN_HEIGHT)
+			{
+				reflectCount--;
+
+				// 反射可能回数が0の場合弾を消す
+				if (reflectCount < 0)
+				{
+					Deactivate();
+				}
+				vY = -vY;
+			}
+
+			x = std::clamp(x, RADIUS, GameConfig::SCREEN_WIDTH  - RADIUS);
+			y = std::clamp(y, RADIUS, GameConfig::SCREEN_HEIGHT - RADIUS);
+
+			break;
+	}
 }
 
 void EnemyBullet::Draw() const {

@@ -5,7 +5,8 @@
 // 敵の攻撃パターン。Boss・雑魚・Managerで共有する
 enum class AttackPattern {
 	Straight, // まっすぐ(真下)
-	Aimed     // 発射時の自機方向へ
+	Aimed,    // 発射時の自機方向へ
+	Reflect   // 壁に反射
 };
 
 // 敵弾のオブジェクトプール。ボスと雑魚が共用する。
@@ -25,13 +26,19 @@ public:
 
 private:
 
-	void ShootRequest(float startX, float startY, float startVX, float startVY);
+	void ShootRequest(float startX, float startY, float startVX, float startVY, BulletPattern pattern, int startReflectCount);
 
 	// プールの最大同時弾数
 	static constexpr int BULLET_MAX = 128;
 
 	// 弾のスピード
 	static constexpr float SHOT_SPEED = 6.0f;
+
+	// 反射弾の斜め移動スピード
+	static constexpr float REFLECT_SHOT_SPEED_X = 3.0f;
+
+	// 弾が反射する回数(定数+1回目の反射で消える)
+	static constexpr int REFLECT_COUNT = 2;
 
 	std::array<EnemyBullet, BULLET_MAX> bullets;
 };
