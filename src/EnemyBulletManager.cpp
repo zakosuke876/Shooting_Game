@@ -75,7 +75,7 @@ void EnemyBulletManager::Fire(AttackPattern pattern, float fromX, float fromY, f
 
 		case AttackPattern::Reflect:
 
-			// 反射は真下に飛ぶと左右移動が起きないため必ず斜め移動させる
+			// 斜め初速で撃ち、動き方を反射・回数を初期値に設定する
 			vX = REFLECT_SHOT_SPEED_X;
 			vY = SHOT_SPEED;
 			bulletPattern = BulletPattern::Reflect;

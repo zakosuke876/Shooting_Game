@@ -1,8 +1,8 @@
 ﻿#pragma once
 
-// 弾の動き方
+// 弾の動き方（直進か反射か）
 enum class BulletPattern {
-	Straight, // まっすぐ(真下)
+	Straight, // 直進
 	Reflect   // 壁で反射する
 };
 
@@ -12,6 +12,7 @@ enum class BulletPattern {
 class EnemyBullet {
 public:
 
+	// 動き方と残り反射回数を受け取る（反射弾のために発射時に渡される）
 	void Shoot(float startX, float startY, float startVX, float startVY, BulletPattern pattern, int startReflectCount);
 	void Update();
 	void Draw() const;
@@ -42,9 +43,9 @@ private:
 
 	static constexpr float RADIUS = 5.0f;
 
-	// 弾が反射できる残り回数
+	// 弾が反射できる残り回数(直進弾では未使用)
 	int reflectCount = 0;
 
-	// 初期値(直進弾)を与えておく
+	// この弾の動き方。既定は直進（未初期化を避ける）
 	BulletPattern bulletPattern = BulletPattern::Straight;
 };

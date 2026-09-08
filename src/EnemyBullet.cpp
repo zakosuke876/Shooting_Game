@@ -15,6 +15,7 @@ void EnemyBullet::Shoot(float startX, float startY, float startVX, float startVY
 	reflectCount = startReflectCount;
 }
 
+// 動き方で分岐。直進は画面外で消滅、反射は4辺で跳ね返り、回数で消滅する
 void EnemyBullet::Update() {
 
 	if (!isActive) return;
@@ -60,6 +61,7 @@ void EnemyBullet::Update() {
 				vY = -vY;
 			}
 
+			// clampで端へのめり込みを防ぐ
 			x = std::clamp(x, RADIUS, GameConfig::SCREEN_WIDTH  - RADIUS);
 			y = std::clamp(y, RADIUS, GameConfig::SCREEN_HEIGHT - RADIUS);
 

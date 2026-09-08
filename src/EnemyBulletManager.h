@@ -26,6 +26,7 @@ public:
 
 private:
 
+	// 動き方と反射回数を弾へ渡す内部処理（Fireから呼ぶ）
 	void ShootRequest(float startX, float startY, float startVX, float startVY, BulletPattern pattern, int startReflectCount);
 
 	// プールの最大同時弾数
@@ -34,10 +35,10 @@ private:
 	// 弾のスピード
 	static constexpr float SHOT_SPEED = 6.0f;
 
-	// 反射弾の斜め移動スピード
+	// 反射弾の横方向初速。真下だと横壁に当たらず反射しないため斜めにする
 	static constexpr float REFLECT_SHOT_SPEED_X = 3.0f;
 
-	// 弾が反射する回数(定数+1回目の反射で消える)
+	// 反射弾が反射する回数(定数+1回目の反射で消える)
 	static constexpr int REFLECT_COUNT = 2;
 
 	std::array<EnemyBullet, BULLET_MAX> bullets;
