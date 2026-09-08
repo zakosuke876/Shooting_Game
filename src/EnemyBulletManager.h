@@ -12,7 +12,7 @@ enum class AttackPattern {
 class EnemyBulletManager {
 public:
 
-	void ShootRequest(float startX, float startY, float startVX, float startVY);
+
 	void Update();
 	void Draw() const;
 	void Fire(AttackPattern pattern, float fromX, float fromY, float targetX, float targetY);
@@ -21,6 +21,8 @@ public:
 	auto& GetBullets() { return bullets; }
 
 private:
+
+	void ShootRequest(float startX, float startY, float startVX, float startVY);
 
 	// プールの最大同時弾数
 	static constexpr int BULLET_MAX = 128;

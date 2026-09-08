@@ -23,7 +23,6 @@ void Boss::Update(EnemyBulletManager& enemyBulletManager, float playerX, float p
 
 	if (shotTimer >= SHOT_INTERVAL)
 	{
-		//enemyBulletManager.ShootRequest(x, y, 0.0f, SHOT_SPEED);
 		enemyBulletManager.Fire(AttackPattern::Aimed, x, y, playerX, playerY);
 		shotTimer = 0;
 	}
