@@ -3,7 +3,8 @@
 #include "GameConfig.h"
 #include "DxLib.h"
 
-void EnemyBullet::Shoot(float startX, float startY, float startVX, float startVY, BulletPattern pattern, int startReflectCount) {
+// 発射位置・速度・動き方・回数・色をセットして起動する
+void EnemyBullet::Shoot(float startX, float startY, float startVX, float startVY, BulletPattern pattern, int startReflectCount, int color) {
 
 	// プールの使用されていない弾を、発射位置にセットして起動する
 	isActive = true;
@@ -13,6 +14,7 @@ void EnemyBullet::Shoot(float startX, float startY, float startVX, float startVY
 	vY = startVY;
 	bulletPattern = pattern;
 	reflectCount = startReflectCount;
+	bulletColor = color;
 }
 
 // 動き方で分岐。直進は画面外で消滅、反射は4辺で跳ね返り、回数で消滅する
@@ -73,7 +75,7 @@ void EnemyBullet::Draw() const {
 
 	if (!isActive) return;
 
-	DrawCircle(static_cast<int>(x), static_cast<int>(y), static_cast<int>(RADIUS), GetColor(255, 255, 255), TRUE);
+	DrawCircle(static_cast<int>(x), static_cast<int>(y), static_cast<int>(RADIUS), bulletColor, TRUE);
 }
 
 bool EnemyBullet::IsOutOfScreen() const {

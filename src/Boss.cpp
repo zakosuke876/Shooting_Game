@@ -22,12 +22,13 @@ void Boss::Update(EnemyBulletManager& enemyBulletManager, float playerX, float p
 
 	shotTimer++;
 
-	// 一定間隔で発射。撃ち方はFireに任せ、ボスはパターンと座標を渡すだけ
+	// 一定間隔で発射。パターンは乱数で選び、生成はFireに任せる
 	if (shotTimer >= SHOT_INTERVAL)
 	{
 		int num = random.GetRandomNum(0, 2);
 
-		AttackPattern pattern = GetPattern(num);
+		// 数値→攻撃パターンに変換
+		AttackPattern pattern = GetAttackPattern(num);
 
 		enemyBulletManager.Fire(pattern, x, y, playerX, playerY);
 		shotTimer = 0;
@@ -45,7 +46,7 @@ void Boss::Draw() const {
 
 	DrawBox(GAUGE_LEFT_X, GAUGE_TOP, GAUGE_LEFT_X + gaugeWidth, GAUGE_BOTTOM, GetColor(0, 255, 0), TRUE);
 
-	DrawCircle(static_cast<int>(x), static_cast<int>(y), static_cast<int>(RADIUS), GetColor(255, 0, 0), TRUE);
+	DrawCircle(static_cast<int>(x), static_cast<int>(y), static_cast<int>(RADIUS), GetColor(255, 0, 255), TRUE);
 }
 
 void Boss::TakeDamage(int damage) {
@@ -53,7 +54,8 @@ void Boss::TakeDamage(int damage) {
 	hp -= damage;
 }
 
-AttackPattern Boss::GetPattern(int num) {
+// 乱数値(0〜2)を攻撃パターンに対応づける。
+AttackPattern Boss::GetAttackPattern(int num) {
 
 	switch (num)
 	{	

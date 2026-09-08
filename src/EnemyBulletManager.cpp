@@ -1,14 +1,38 @@
 ﻿#include <cmath>
 #include "EnemyBulletManager.h"
+#include "Dxlib.h"
 
-void EnemyBulletManager::ShootRequest(float startX, float startY, float startVX, float startVY, BulletPattern pattern, int reflectCount) {
+// 攻撃パターンごとの色。直線 = 黄/エイム = 赤/反射 = 水色。敵本体の色付けでも再利用する
+int GetPatternColor(AttackPattern pattern) {
+
+	switch (pattern)
+	{
+		case AttackPattern::Straight:
+
+			return GetColor(255, 255, 0);
+
+		case AttackPattern::Aimed:
+
+			return GetColor(255, 0, 0);
+
+		case AttackPattern::Reflect:
+
+			return GetColor(0, 200, 255);
+
+		default:
+
+			return GetColor(255, 255, 255);
+	}
+}
+
+void EnemyBulletManager::ShootRequest(float startX, float startY, float startVX, float startVY, BulletPattern pattern, int reflectCount, int color) {
 
 	// 非アクティブな弾を1つ探して発射する。無ければ何もしない
 	for (auto& b : bullets)
 	{
 		if (b.IsActive()) continue;
 
-		b.Shoot(startX, startY, startVX, startVY, pattern, reflectCount);
+		b.Shoot(startX, startY, startVX, startVY, pattern, reflectCount, color);
 
 		// 1回の発射要求で1発だけ発射するため、撃ったら終了
 		return;
@@ -42,6 +66,9 @@ void EnemyBulletManager::Fire(AttackPattern pattern, float fromX, float fromY, f
 	float vY = 0.0f;
 	BulletPattern bulletPattern = BulletPattern::Straight;
 	int reflectCount = 0;
+
+	// 色はパターンだけで決まるのでswitchの外で一度に決める
+	int color = GetPatternColor(pattern);
 
 	switch (pattern)
 	{
@@ -84,5 +111,5 @@ void EnemyBulletManager::Fire(AttackPattern pattern, float fromX, float fromY, f
 			break;
 	}
 
-	ShootRequest(fromX, fromY, vX, vY, bulletPattern, reflectCount);
+	ShootRequest(fromX, fromY, vX, vY, bulletPattern, reflectCount, color);
 }

@@ -12,8 +12,8 @@ enum class BulletPattern {
 class EnemyBullet {
 public:
 
-	// 動き方と残り反射回数を受け取る（反射弾のために発射時に渡される）
-	void Shoot(float startX, float startY, float startVX, float startVY, BulletPattern pattern, int startReflectCount);
+	// 動き方・残り反射回数・色を受け取る（反射や色分けのために発射時に渡される）
+	void Shoot(float startX, float startY, float startVX, float startVY, BulletPattern pattern, int startReflectCount, int color);
 	void Update();
 	void Draw() const;
 
@@ -48,4 +48,7 @@ private:
 
 	// この弾の動き方。既定は直進（未初期化を避ける）
 	BulletPattern bulletPattern = BulletPattern::Straight;
+
+	// 弾の色。パターン別にFireで決めた値を発射時に受け取る
+	int bulletColor = 0;
 };

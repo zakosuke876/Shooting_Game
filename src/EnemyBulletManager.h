@@ -9,6 +9,9 @@ enum class AttackPattern {
 	Reflect   // 壁に反射
 };
 
+// 攻撃パターン→色を返す。弾と敵本体で同じ色に揃える
+int GetPatternColor(AttackPattern pattern);
+
 // 敵弾のオブジェクトプール。ボスと雑魚が共用する。
 // 起動時に固定数を確保し、生存フラグで使いまわす。実行中に生成/破棄しない
 class EnemyBulletManager {
@@ -26,8 +29,8 @@ public:
 
 private:
 
-	// 動き方と反射回数を弾へ渡す内部処理（Fireから呼ぶ）
-	void ShootRequest(float startX, float startY, float startVX, float startVY, BulletPattern pattern, int startReflectCount);
+	// 動き方・反射回数・色を弾へ渡す内部処理（Fireから呼ぶ）
+	void ShootRequest(float startX, float startY, float startVX, float startVY, BulletPattern pattern, int startReflectCount, int color);
 
 	// プールの最大同時弾数
 	static constexpr int BULLET_MAX = 128;

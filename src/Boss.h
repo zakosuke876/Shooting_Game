@@ -6,6 +6,7 @@ class EnemyBulletManager;
 class Random;
 enum class AttackPattern;
 
+// ステージ終盤に出現するボス。HP制で、移動しながら攻撃パターンをランダムに撃つ
 class Boss {
 public:
 
@@ -22,7 +23,8 @@ public:
 
 private:
 
-	AttackPattern GetPattern(int num);
+	// 乱数で選んだ値(0〜2)を攻撃パターンに変換する
+	AttackPattern GetAttackPattern(int num);
 
 	float x = GameConfig::SCREEN_WIDTH / 2.0f;
 	float y = GameConfig::SCREEN_HEIGHT / 2.0f;

@@ -25,7 +25,7 @@ void Bullet::Draw() const {
 
 	if (!isActive) return;
 
-	DrawCircle(static_cast<int>(x), static_cast<int>(y), static_cast<int>(RADIUS), GetColor(0, 0, 255), TRUE);
+	DrawCircle(static_cast<int>(x), static_cast<int>(y), static_cast<int>(RADIUS), GetColor(255, 255, 255), TRUE);
 }
 
 bool Bullet::IsOutOfScreen() const {
