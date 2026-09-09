@@ -38,9 +38,10 @@ Scene BattleScene::Update(const InputManager& inputManager, GameData& gameData, 
 
 	enemyBulletManager.Update();
 
-	// 戻り値は弾で倒した敵数。1体SCORE_PER_ENEMY点に換算して加算
-	int destroyed = collisionSystem.Update(bulletManager, enemyManager, player);
-	gameData.AddScore(destroyed * SCORE_PER_ENEMY);
+	int score = collisionSystem.Update(bulletManager, enemyManager, player);
+
+	// 撃破スコア合計をそのまま加算
+	gameData.AddScore(score);
 
 	collisionSystem.CheckEnemyBulletCollision(enemyBulletManager, player);
 

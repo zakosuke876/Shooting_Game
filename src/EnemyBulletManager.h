@@ -7,9 +7,10 @@ class Random;
 
 // 敵の攻撃パターン。Boss・雑魚・Managerで共有する
 enum class AttackPattern {
-	Straight, // まっすぐ(真下)
-	Aimed,    // 発射時の自機方向へ
-	Reflect   // 壁に反射
+	Straight,  // まっすぐ(真下)
+	Aimed,     // 発射時の自機方向へ
+	Reflect,   // 壁に反射
+	Count      // 末尾   
 };
 
 // 攻撃パターン→色を返す。弾と敵本体で同じ色に揃える

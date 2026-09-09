@@ -9,8 +9,9 @@
 
 int CollisionSystem::Update(BulletManager& bulletManager, EnemyManager& enemyManager, Player& player) {
 
-	// 敵を倒した数を保持するための変数
-	int destroyedCount = 0;
+	// このフレームで敵を撃破して得たスコアの合計
+	int scoreEarned = 0;
+
 	// 弾と敵との当たり判定
 	for (auto& b : bulletManager.GetBullets())
 	{
@@ -20,15 +21,20 @@ int CollisionSystem::Update(BulletManager& bulletManager, EnemyManager& enemyMan
 		{
 			if (!e.IsActive()) continue;
 
+			// 弾は消し、敵はHPを減らす（即死させない）。HP0で撃破しスコア加算
 			if (IsCircleHit(b.GetX(), b.GetY(), b.GetRadius(), e.GetX(), e.GetY(), e.GetRadius()))
 			{
-				b.Deactivate();
-				e.Deactivate();
-				
-				// 倒した数を加算
-				destroyedCount++;
+				e.TakeDamage(b.GetAttack());
 
-				// 弾は1体倒したら消える。残りの敵とは判定しない
+				b.Deactivate();
+
+				if (e.IsDead())
+				{
+					e.Deactivate();
+
+					scoreEarned += e.GetScore();
+				}
+
 				break;
 			}
 		}
@@ -48,7 +54,7 @@ int CollisionSystem::Update(BulletManager& bulletManager, EnemyManager& enemyMan
 		}
 	}
 
-	return destroyedCount;
+	return scoreEarned;
 }
 
 void CollisionSystem::CheckBossCollision(BulletManager& bulletManager, Player& player, Boss& boss) {

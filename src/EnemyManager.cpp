@@ -34,9 +34,10 @@ void EnemyManager::SpawnEnemy(float startX, float startY, Random& random) {
 	{
 		if (e.IsActive()) continue;
 
-		AttackPattern pattern = RandomAttackPattern(random);
+		// 種類を抽選する
+		EnemyType type = RandomEnemyType(random);
 
-		e.Spawn(startX, startY, pattern);
+		e.Spawn(startX, startY, type);
 
 		// 1回の呼び出しで1体だけ
 		return;

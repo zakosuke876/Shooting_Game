@@ -18,7 +18,7 @@ int GetPatternColor(AttackPattern pattern) {
 // 乱数から攻撃パターンを1つ返す。ボスと敵で共有し、乱数引きと変換を集約
 AttackPattern RandomAttackPattern(Random& random) {
 
-	int num = random.GetRandomNum(0, 2);
+	int num = random.GetRandomNum(0, static_cast<int>(AttackPattern::Count) - 1);
 
 	switch (num)
 	{
