@@ -16,18 +16,7 @@ Scene BattleScene::Update(const InputManager& inputManager, GameData& gameData, 
 
 	UpdatePhase();
 
-	player.Update(inputManager);
-
-	if (inputManager.IsPressed(KEY_INPUT_SPACE)) bulletManager.ShootRequest(player.GetX(), player.GetY());
-
-	bulletManager.Update();
-
-	enemyManager.Update(enemyBulletManager, player.GetX(), player.GetY(), random);
-
-	// ボス戦の間だけ更新する。狙い撃ちのため自機座標を渡す
-	if (currentPhase == BattlePhase::Boss) boss.Update(enemyBulletManager, player.GetX(), player.GetY(), random);
-
-	enemyBulletManager.Update();
+	UpdateEntities(inputManager, random);
 
 	int score = collisionSystem.Update(bulletManager, enemyManager, player);
 
@@ -55,6 +44,23 @@ void BattleScene::UpdatePhase() {
 		boss.Spawn(640, 150);
 		enemyManager.StopSpawn();
 	}
+}
+
+// 全オブジェクト（自機・自機弾・敵・ボス・敵弾）を毎フレーム更新する。
+void BattleScene::UpdateEntities(const InputManager& inputManager, Random& random) {
+
+	player.Update(inputManager);
+
+	if (inputManager.IsPressed(KEY_INPUT_SPACE)) bulletManager.ShootRequest(player.GetX(), player.GetY());
+
+	bulletManager.Update();
+
+	enemyManager.Update(enemyBulletManager, player.GetX(), player.GetY(), random);
+
+	// ボス戦の間だけ更新する。狙い撃ちのため自機座標を渡す
+	if (currentPhase == BattlePhase::Boss) boss.Update(enemyBulletManager, player.GetX(), player.GetY(), random);
+
+	enemyBulletManager.Update();
 }
 
 // 勝敗を判定して次のシーンを返す。ボス撃破でクリア、自機死亡でゲームオーバー

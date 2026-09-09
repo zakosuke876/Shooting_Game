@@ -32,8 +32,13 @@ private:
 		GameOver  // 自機HP0でゲームオーバー
 	};
 
+	// フェーズ進行（タイマー加算・ボス戦移行）
 	void UpdatePhase();
 
+	// 全オブジェクトを更新する（当たり判定・勝敗は含まない）
+	void UpdateEntities(const InputManager& inputManager, Random& random);
+
+	// 勝敗を判定し次のシーンを返す（当たり判定の後に呼ぶ）
 	Scene JudgeResult(GameData& gameData);
 
 	// 敵を倒した際に加算するスコア
