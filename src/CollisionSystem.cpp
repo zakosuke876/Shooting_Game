@@ -7,54 +7,16 @@
 #include "Boss.h"
 #include "EnemyBulletManager.h"
 
+// 弾×敵・自機×敵の判定をまとめ、撃破スコアを返す
 int CollisionSystem::Update(BulletManager& bulletManager, EnemyManager& enemyManager, Player& player) {
 
-	// このフレームで敵を撃破して得たスコアの合計
-	int scoreEarned = 0;
+	// 弾×敵：撃破スコアを受け取る
+	int score = CheckBulletEnemyCollision(bulletManager, enemyManager);
 
-	// 弾と敵との当たり判定
-	for (auto& b : bulletManager.GetBullets())
-	{
-		if (!b.IsActive()) continue;
+	// 自機×敵：接触ダメージ
+	CheckPlayerEnemyCollision(player, enemyManager);
 
-		for (auto& e : enemyManager.GetEnemies())
-		{
-			if (!e.IsActive()) continue;
-
-			// 弾は消し、敵はHPを減らす（即死させない）。HP0で撃破しスコア加算
-			if (IsCircleHit(b.GetX(), b.GetY(), b.GetRadius(), e.GetX(), e.GetY(), e.GetRadius()))
-			{
-				e.TakeDamage(b.GetAttack());
-
-				b.Deactivate();
-
-				if (e.IsDead())
-				{
-					e.Deactivate();
-
-					scoreEarned += e.GetScore();
-				}
-
-				break;
-			}
-		}
-	}
-
-	// 自機と敵との当たり判定
-	for (auto& e : enemyManager.GetEnemies())
-	{
-		if (!e.IsActive()) continue;
-
-		if (IsCircleHit(player.GetX(), player.GetY(), player.GetRadius(), e.GetX(), e.GetY(), e.GetRadius()))
-		{
-			e.Deactivate();
-
-			// 敵の攻撃力分ダメージ
-			player.TakeDamage(e.GetAttack());
-		}
-	}
-
-	return scoreEarned;
+	return score;
 }
 
 void CollisionSystem::CheckBossCollision(BulletManager& bulletManager, Player& player, Boss& boss) {
@@ -94,6 +56,61 @@ void CollisionSystem::CheckEnemyBulletCollision(EnemyBulletManager& enemyBulletM
 			e.Deactivate();
 
 			// 自機に敵攻撃力分のダメージ
+			player.TakeDamage(e.GetAttack());
+		}
+	}
+}
+
+// 弾×敵の判定。被弾でHPを減らし、撃破時のみスコアを加算して合計を返す
+int CollisionSystem::CheckBulletEnemyCollision(BulletManager& bulletManager, EnemyManager& enemyManager) {
+
+	// このフレームで敵を撃破して得たスコアの合計
+	int scoreEarned = 0;
+
+	// 弾と敵との当たり判定
+	for (auto& b : bulletManager.GetBullets())
+	{
+		if (!b.IsActive()) continue;
+
+		for (auto& e : enemyManager.GetEnemies())
+		{
+			if (!e.IsActive()) continue;
+
+			// 弾は消し、敵はHPを減らす（即死させない）。HP0で撃破しスコア加算
+			if (IsCircleHit(b.GetX(), b.GetY(), b.GetRadius(), e.GetX(), e.GetY(), e.GetRadius()))
+			{
+				e.TakeDamage(b.GetAttack());
+
+				b.Deactivate();
+
+				if (e.IsDead())
+				{
+					e.Deactivate();
+
+					scoreEarned += e.GetScore();
+				}
+
+				break;
+			}
+		}
+	}
+
+	return scoreEarned;
+}
+
+// 自機×敵の接触判定。接触した敵は消し、自機に敵の攻撃力分ダメージ
+void CollisionSystem::CheckPlayerEnemyCollision(Player& player, EnemyManager& enemyManager) {
+
+	// 自機と敵との当たり判定
+	for (auto& e : enemyManager.GetEnemies())
+	{
+		if (!e.IsActive()) continue;
+
+		if (IsCircleHit(player.GetX(), player.GetY(), player.GetRadius(), e.GetX(), e.GetY(), e.GetRadius()))
+		{
+			e.Deactivate();
+
+			// 敵の攻撃力分ダメージ
 			player.TakeDamage(e.GetAttack());
 		}
 	}

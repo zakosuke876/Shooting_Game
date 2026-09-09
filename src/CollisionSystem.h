@@ -19,4 +19,10 @@ public:
 private:
 
 	bool IsCircleHit(float x1, float y1, float r1, float x2, float y2, float r2) const;
+
+	// 弾×敵（撃破スコアを返す）
+	int CheckBulletEnemyCollision(BulletManager& bulletManager, EnemyManager& enemyManager);
+
+	// 自機×敵（接触ダメージ）
+	void CheckPlayerEnemyCollision(Player& player, EnemyManager& enemyManager);
 };
