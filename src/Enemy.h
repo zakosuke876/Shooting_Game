@@ -1,5 +1,6 @@
 ﻿#pragma once
 #include "EnemyBulletManager.h"
+#include "GameConfig.h"
 
 // 敵の種類。攻撃・色・ステータスは種類から導出する。
 enum class EnemyType {
@@ -29,7 +30,7 @@ class Enemy {
 public:
 
 	void Spawn(float startX, float startY, EnemyType type);
-	void Update(EnemyBulletManager& enemyBulletManager, float playerX, float playerY);
+	void Update(EnemyBulletManager& enemyBulletManager, float playerX, float playerY, Random& random);
 	void Draw() const;
 	void TakeDamage(int damage);
 
@@ -44,6 +45,15 @@ public:
 
 private:
 
+	// 移動状態
+	enum class MoveState {
+		Moving,   // 目標へ移動中
+		Waiting   // 停止して次の移動を待機中
+	};
+
+	// 現在の移動状態
+	MoveState moveState = MoveState::Waiting;
+
 	// 敵が画面外に出たかどうかを判定する
 	bool IsOutOfScreen() const;
 
@@ -54,6 +64,21 @@ private:
 
 	float vX = 0.0f;
 	float vY = 0.0f;  // 敵は上から下に動くため正で動かす
+
+	// 移動先の目標座標
+	float targetPosX = 0.0f;
+	float targetPosY = 0.0f;
+
+	static constexpr float ARRIVE_DIST = 2.0f;
+
+	// // 待機時間の計測
+	int moveWaitTimer = 0;
+
+	// 到着後に停止する時間（5秒）
+	static constexpr int WAIT_DURATION = 60 * 5;
+
+	// 移動できる領域の下限（画面上部1/3に留める）
+	static constexpr int MOVE_AREA_BOTTOM = GameConfig::SCREEN_HEIGHT / 3;
 
 	// 現在HP(stats.hpは初期値)
 	int hp = 0;

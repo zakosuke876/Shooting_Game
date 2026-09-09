@@ -22,7 +22,7 @@ void EnemyManager::Update(EnemyBulletManager& enemyBulletManager, float playerX,
 	{
 		if (!e.IsActive()) continue;
 
-		e.Update(enemyBulletManager, playerX, playerY);
+		e.Update(enemyBulletManager, playerX, playerY, random);
 	}
 }
 

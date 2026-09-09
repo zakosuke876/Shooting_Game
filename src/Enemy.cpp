@@ -1,4 +1,5 @@
-﻿#include "Enemy.h"
+﻿#include <cmath>
+#include "Enemy.h"
 #include "GameConfig.h"
 #include "Random.h"
 #include "DxLib.h"
@@ -34,6 +35,7 @@ void Enemy::Spawn(float startX, float startY, EnemyType type) {
 	isActive = true;
 	x = startX;
 	y = startY;
+	moveWaitTimer = WAIT_DURATION;
 	enemyType = type;
 	attackPattern = TypeToPattern(enemyType);
 	bodyColor = GetPatternColor(attackPattern);
@@ -43,12 +45,49 @@ void Enemy::Spawn(float startX, float startY, EnemyType type) {
 }
 
 // 移動しつつ、一定間隔で自分の種別のパターンを発射する
-void Enemy::Update(EnemyBulletManager& enemyBulletManager, float playerX, float playerY) {
+void Enemy::Update(EnemyBulletManager& enemyBulletManager, float playerX, float playerY, Random& random) {
 
 	if (!isActive) return;
 
-	x += vX;
-	y += vY;
+	// 領域内をランダムに移動。Waiting(停止)→目標抽選→Moving(移動)→到着→Waiting を繰り返す
+	if (moveState == MoveState::Waiting)
+	{
+		// 停止中はタイマーを進める
+		moveWaitTimer++;
+		
+		if (moveWaitTimer >= WAIT_DURATION)
+		{
+			// 次の目標を1つ抽選して移動へ
+			targetPosX = random.GetRandomNum(static_cast<int>(RADIUS), GameConfig::SCREEN_WIDTH - static_cast<int>(RADIUS));
+			targetPosY = random.GetRandomNum(static_cast<int>(RADIUS), MOVE_AREA_BOTTOM);
+			moveState = MoveState::Moving;
+		}
+	}
+	else
+	{
+		float dx = targetPosX - x;
+		float dy = targetPosY - y;
+
+		float distance = std::sqrt(dx * dx + dy * dy);
+
+		// 1歩で届く距離になったら目標へ移動させて停止（行き過ぎ防止）
+		if (distance <= stats.speed)
+		{
+			// 目標地点へ移動させる
+			x = targetPosX;
+			y = targetPosY;
+			moveState = MoveState::Waiting;
+			moveWaitTimer = 0;
+		}
+		else
+		{
+			vX = dx / distance * stats.speed;
+			vY = dy / distance * stats.speed;
+
+			x += vX;
+			y += vY;
+		}
+	}
 
 	shotTimer++;
 
@@ -57,9 +96,6 @@ void Enemy::Update(EnemyBulletManager& enemyBulletManager, float playerX, float 
 		enemyBulletManager.Fire(attackPattern, x, y, playerX, playerY);
 		shotTimer = 0;
 	}
-
-	// 画面外に出たら非アクティブ化
-	if (IsOutOfScreen()) isActive = false;
 }
 
 // 種別ごとの色で描画（弾と同じGetPatternColorを使い色を揃える）
