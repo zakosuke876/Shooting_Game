@@ -14,16 +14,7 @@ Scene BattleScene::Update(const InputManager& inputManager, GameData& gameData, 
 		isInitialized = true;
 	}
 
-	if (stageTimer < STAGE_DURATION) stageTimer++;
-
-	// ステージ終了で一度だけボス戦へ移行する
-	// currentPhase判定で[LowEnemy]の時だけ実行し、再実行を防ぐ
-	if (stageTimer >= STAGE_DURATION && currentPhase == BattlePhase::LowEnemy)
-	{
-		currentPhase = BattlePhase::Boss;
-		boss.Spawn(640, 150);
-		enemyManager.StopSpawn();
-	}
+	UpdatePhase();
 
 	player.Update(inputManager);
 
@@ -64,6 +55,21 @@ Scene BattleScene::Update(const InputManager& inputManager, GameData& gameData, 
 		return Scene::Result;
 	}
 	return Scene::Battle;
+}
+
+// ステージの進行を進め、規定時間で通常戦闘→ボス戦へ移行する。
+void BattleScene::UpdatePhase() {
+
+	if (stageTimer < STAGE_DURATION) stageTimer++;
+
+	// ステージ終了で一度だけボス戦へ移行する
+	// currentPhase判定で[LowEnemy]の時だけ実行し、再実行を防ぐ
+	if (stageTimer >= STAGE_DURATION && currentPhase == BattlePhase::LowEnemy)
+	{
+		currentPhase = BattlePhase::Boss;
+		boss.Spawn(640, 150);
+		enemyManager.StopSpawn();
+	}
 }
 
 void BattleScene::Draw(const GameData& gameData, const MasterData& masterData) const {

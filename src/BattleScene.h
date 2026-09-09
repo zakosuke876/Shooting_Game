@@ -32,6 +32,8 @@ private:
 		GameOver  // 自機HP0でゲームオーバー
 	};
 
+	void UpdatePhase();
+
 	// 敵を倒した際に加算するスコア
 	static constexpr int SCORE_PER_ENEMY = 10;
 
