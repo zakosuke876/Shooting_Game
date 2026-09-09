@@ -34,6 +34,8 @@ private:
 
 	void UpdatePhase();
 
+	Scene JudgeResult(GameData& gameData);
+
 	// 敵を倒した際に加算するスコア
 	static constexpr int SCORE_PER_ENEMY = 10;
 

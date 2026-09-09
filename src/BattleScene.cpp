@@ -39,22 +39,7 @@ Scene BattleScene::Update(const InputManager& inputManager, GameData& gameData, 
 	// ボス戦の間だけボスの当たり判定を処理する
 	if (currentPhase == BattlePhase::Boss) collisionSystem.CheckBossCollision(bulletManager, player, boss);
 
-	if (currentPhase == BattlePhase::Boss && boss.IsDead())
-	{
-		currentPhase = BattlePhase::Clear;
-		gameData.AddScore(BOSS_CLEAR_BONUS);
-		gameData.SettleScore();
-		return Scene::Result;
-	}
-
-	// HPが0以下になったらリザルトへ遷移
-	if (player.IsDead()) 
-	{
-		// スコアを通貨に換算し、ハイスコアを更新
-		gameData.SettleScore();
-		return Scene::Result;
-	}
-	return Scene::Battle;
+	return JudgeResult(gameData);
 }
 
 // ステージの進行を進め、規定時間で通常戦闘→ボス戦へ移行する。
@@ -70,6 +55,30 @@ void BattleScene::UpdatePhase() {
 		boss.Spawn(640, 150);
 		enemyManager.StopSpawn();
 	}
+}
+
+// 勝敗を判定して次のシーンを返す。ボス撃破でクリア、自機死亡でゲームオーバー
+// 死亡判定は当たり判定の結果を見るため、Updateの末尾で呼ぶ
+Scene BattleScene::JudgeResult(GameData& gameData) {
+
+	// ボス撃破でクリア。ボーナス加算と精算をしてリザルトへ
+	if (currentPhase == BattlePhase::Boss && boss.IsDead())
+	{
+		currentPhase = BattlePhase::Clear;
+		gameData.AddScore(BOSS_CLEAR_BONUS);
+		gameData.SettleScore();
+		return Scene::Result;
+	}
+
+	// HPが0以下になったらリザルトへ遷移
+	if (player.IsDead())
+	{
+		// スコアを通貨に換算し、ハイスコアを更新
+		gameData.SettleScore();
+		return Scene::Result;
+	}
+
+	return Scene::Battle;
 }
 
 void BattleScene::Draw(const GameData& gameData, const MasterData& masterData) const {
