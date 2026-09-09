@@ -2,6 +2,9 @@
 #include <array>
 #include "EnemyBullet.h"
 
+// 前方宣言
+class Random;
+
 // 敵の攻撃パターン。Boss・雑魚・Managerで共有する
 enum class AttackPattern {
 	Straight, // まっすぐ(真下)
@@ -11,6 +14,8 @@ enum class AttackPattern {
 
 // 攻撃パターン→色を返す。弾と敵本体で同じ色に揃える
 int GetPatternColor(AttackPattern pattern);
+
+AttackPattern RandomAttackPattern(Random& random);
 
 // 敵弾のオブジェクトプール。ボスと雑魚が共用する。
 // 起動時に固定数を確保し、生存フラグで使いまわす。実行中に生成/破棄しない

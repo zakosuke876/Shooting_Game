@@ -2,11 +2,14 @@
 #include <array>
 #include "Enemy.h"
 
+// 前方宣言
+class Random;
+
 // 敵のオブジェクトプール。起動時に固定数を確保し、一定間隔で出現させる
 class EnemyManager {
 public:
 
-	void Update();
+	void Update(EnemyBulletManager& enemyBulletManager, float playerX, float playerY, Random& random);
 	void Draw() const;
 
 	// 新規スポーンを停止する。移行は敵が増えないが、既存の敵は動く
@@ -17,7 +20,7 @@ public:
 
 private:
 
-	void SpawnEnemy(float startX, float startY);
+	void SpawnEnemy(float startX, float startY, Random& random);
 
 	// スポーン停止フラグ
 	bool spawnStopped = false;

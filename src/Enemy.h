@@ -1,11 +1,12 @@
 ﻿#pragma once
+#include "EnemyBulletManager.h"
 
 // 1体の敵。EnemyManagerのプールで管理される
 class Enemy {
 public:
 
-	void Spawn(float startX, float startY);
-	void Update();
+	void Spawn(float startX, float startY, AttackPattern pattern);
+	void Update(EnemyBulletManager& enemyBulletManager, float playerX, float playerY);
 	void Draw() const;
 	bool IsActive() const { return isActive; }
 	float GetX() const { return x; }
@@ -32,4 +33,14 @@ private:
 	static constexpr int ATTACK = 1;
 
 	static constexpr float RADIUS = 16.0f;
+
+	// この敵の攻撃パターン。攻撃と本体色を決める
+	AttackPattern attackPattern = AttackPattern::Straight;
+
+	// 発射間隔を計測するタイマー
+	int shotTimer = 0;
+
+	// 発射間隔
+	// 60fps × 2秒 = 発射間隔2秒
+	static constexpr int SHOT_INTERVAL = 60 * 2;
 };

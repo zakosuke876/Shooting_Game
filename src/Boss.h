@@ -23,9 +23,6 @@ public:
 
 private:
 
-	// 乱数で選んだ値(0〜2)を攻撃パターンに変換する
-	AttackPattern GetAttackPattern(int num);
-
 	float x = GameConfig::SCREEN_WIDTH / 2.0f;
 	float y = GameConfig::SCREEN_HEIGHT / 2.0f;
 
@@ -42,7 +39,7 @@ private:
 	// 発射間隔を計測するタイマー
 	int shotTimer = 0;
 
-	// 弾発射までの時間
+	// 発射間隔
 	// 60fps × 3秒 = 発射間隔3秒
 	static constexpr int SHOT_INTERVAL = 60 * 3;
 
