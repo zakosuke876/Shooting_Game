@@ -18,15 +18,7 @@ Scene BattleScene::Update(const InputManager& inputManager, GameData& gameData, 
 
 	UpdateEntities(inputManager, random);
 
-	int score = collisionSystem.Update(bulletManager, enemyManager, player);
-
-	// 撃破スコア合計をそのまま加算
-	gameData.AddScore(score);
-
-	collisionSystem.CheckEnemyBulletCollision(enemyBulletManager, player);
-
-	// ボス戦の間だけボスの当たり判定を処理する
-	if (currentPhase == BattlePhase::Boss) collisionSystem.CheckBossCollision(bulletManager, player, boss);
+	HandleCollisions(gameData);
 
 	return JudgeResult(gameData);
 }
@@ -44,6 +36,20 @@ void BattleScene::UpdatePhase() {
 		boss.Spawn(640, 150);
 		enemyManager.StopSpawn();
 	}
+}
+
+// 当たり判定をまとめて処理し、撃破スコアを加算する
+void BattleScene::HandleCollisions(GameData& gameData) {
+
+	int score = collisionSystem.Update(bulletManager, enemyManager, player);
+
+	// 撃破スコア合計をそのまま加算
+	gameData.AddScore(score);
+
+	collisionSystem.CheckEnemyBulletCollision(enemyBulletManager, player);
+
+	// ボス戦の間だけボスの当たり判定を処理する
+	if (currentPhase == BattlePhase::Boss) collisionSystem.CheckBossCollision(bulletManager, player, boss);
 }
 
 // 全オブジェクト（自機・自機弾・敵・ボス・敵弾）を毎フレーム更新する。

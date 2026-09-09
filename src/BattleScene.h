@@ -41,6 +41,9 @@ private:
 	// 勝敗を判定し次のシーンを返す（当たり判定の後に呼ぶ）
 	Scene JudgeResult(GameData& gameData);
 
+	// 当たり判定を処理し撃破スコアを加算する
+	void HandleCollisions(GameData& gameData);
+
 	// 敵を倒した際に加算するスコア
 	static constexpr int SCORE_PER_ENEMY = 10;
 
