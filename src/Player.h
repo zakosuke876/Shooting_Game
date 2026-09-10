@@ -3,12 +3,14 @@
 
 // 前方宣言
 class InputManager;
+class BulletManager;
 
 // 自機。WASDで移動し画面内に制限される。HPを持ち0で死亡する
 class Player {
 public:
 
-	void Update(const InputManager& inputManager);
+	// 毎フレーム更新：移動と発射を行う
+	void Update(const InputManager& inputManager, BulletManager& bulletManager);
 	void Draw() const;
 	void TakeDamage(int damage);
 
@@ -24,11 +26,20 @@ public:
 	bool IsDead() const { return hp <= 0; }
 	int GetHp() const { return hp; }
 	int GetShotCount() const { return shotCount; }
-
+	
 private:
 
 	// 移動範囲を制限
 	void ClampPosition();
+
+	// 撃てる間隔なら、現在の方向数で弾を撃ちタイマーをリセットする
+	void Fire(BulletManager& bulletManager);
+
+	// 撃てるか。経過が発射間隔に達したか
+	bool CanFire() const { return shotTimer >= SHOT_INTERVAL; }
+
+	// 発射後にタイマーを0へ戻し、次の間隔まで撃てなくする
+	void ResetTimer() { shotTimer = 0; }
 
 	float x = GameConfig::SCREEN_WIDTH / 2.0f;
 	float y = GameConfig::SCREEN_HEIGHT / 2.0f;
@@ -40,6 +51,12 @@ private:
 	static constexpr int HP_PER_LEVEL = 2;
 
 	int hp = BASE_HP;
+
+	// 前回発射からの経過フレーム。SHOT_INTERVALに達すると撃てる
+	int shotTimer = 0;
+
+	// 発射間隔(フレーム)。小さいほど連射が速い(60 / 3 ＝ 約3発/秒)
+	static constexpr int SHOT_INTERVAL = 60 / 3;
 
 	// 強化無しの初期発射数(1発＝直進のみ)
 	static constexpr int BASE_SHOT_COUNT = 1;

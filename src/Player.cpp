@@ -1,10 +1,14 @@
 ﻿#include <algorithm>
 #include "Player.h"
 #include "InputManager.h"
+#include "BulletManager.h"
 #include "Dxlib.h"
 
-void Player::Update(const InputManager& inputManager) {
+void Player::Update(const InputManager& inputManager, BulletManager& bulletManager) {
 	
+	// 経過フレームを進める。間隔に達したら頭打ち
+	if (shotTimer < SHOT_INTERVAL) shotTimer++;
+
 	// WASDキーで自機の移動
 	if (inputManager.IsDown(KEY_INPUT_W)) y -= SPEED; // 上移動。DxLibはY軸が下向き
 	if (inputManager.IsDown(KEY_INPUT_S)) y += SPEED; // 下移動
@@ -12,6 +16,9 @@ void Player::Update(const InputManager& inputManager) {
 	if (inputManager.IsDown(KEY_INPUT_D)) x += SPEED;
 
 	ClampPosition();
+
+	// スペースを押している間は発射(実際に撃てるかはFire内で判定)
+	if (inputManager.IsDown(KEY_INPUT_SPACE)) Fire(bulletManager);
 }
 
 void Player::Draw() const {
@@ -44,4 +51,14 @@ void Player::ClampPosition() {
 	// 半径分だけ内側に制限し、自機が画面外へはみ出さないようにする
 	x = std::clamp(x, HALF_BODY, GameConfig::SCREEN_WIDTH - HALF_BODY);
 	y = std::clamp(y, HALF_BODY, GameConfig::SCREEN_HEIGHT - HALF_BODY);
+}
+
+// 発射間隔に達していれば、現在の方向数で弾を撃つ
+void Player::Fire(BulletManager& bulletManager) {
+
+	// まだ間隔が経っていなければ撃たない
+	if (!CanFire()) return;
+
+	bulletManager.ShootRequest(x, y, shotCount);
+	ResetTimer();
 }

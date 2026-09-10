@@ -59,10 +59,7 @@ void BattleScene::HandleCollisions(GameData& gameData) {
 // 全オブジェクト（自機・自機弾・敵・ボス・敵弾）を毎フレーム更新する。
 void BattleScene::UpdateEntities(const InputManager& inputManager, Random& random) {
 
-	player.Update(inputManager);
-
-	// スペースで発射。方向数は現在のショット強化レベルに応じる
-	if (inputManager.IsPressed(KEY_INPUT_SPACE)) bulletManager.ShootRequest(player.GetX(), player.GetY(), player.GetShotCount());
+	player.Update(inputManager, bulletManager);
 
 	bulletManager.Update();
 
