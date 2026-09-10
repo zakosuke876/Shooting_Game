@@ -1,5 +1,8 @@
 {
   "hpUpgrade": {
     "costs": [ 5, 10, 20, 40 ]
+  },
+  "shotUpgrade": {
+    "costs": [500, 2000 ]
   }
 }
