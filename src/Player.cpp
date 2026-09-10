@@ -27,9 +27,16 @@ void Player::TakeDamage(int damage) {
 	hp -= damage;
 }
 
+// 強化レベルから最大HPを決める(基準 + レベル×増分)
 void Player::ApplyHpLevel(int level) {
 
 	hp = BASE_HP + (level * HP_PER_LEVEL);
+}
+
+// 強化レベルから同時発射数を決める(基準 + レベル×増分)
+void Player::ApplyShotLevel(int level) {
+
+	shotCount = BASE_SHOT_COUNT + (level * SHOT_COUNT_PER_LEVEL);
 }
 
 void Player::ClampPosition() {

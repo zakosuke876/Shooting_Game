@@ -10,7 +10,11 @@ Scene BattleScene::Update(const InputManager& inputManager, GameData& gameData, 
 	if (!isInitialized)
 	{
 		gameData.ResetScore();
+
+		// セーブの強化レベルを自機に反映する(HP・ショット方向数)
 		player.ApplyHpLevel(gameData.GetHpLevel());
+		player.ApplyShotLevel(gameData.GetShotLevel());
+
 		isInitialized = true;
 	}
 
@@ -57,7 +61,8 @@ void BattleScene::UpdateEntities(const InputManager& inputManager, Random& rando
 
 	player.Update(inputManager);
 
-	if (inputManager.IsPressed(KEY_INPUT_SPACE)) bulletManager.ShootRequest(player.GetX(), player.GetY(), 3);
+	// スペースで発射。方向数は現在のショット強化レベルに応じる
+	if (inputManager.IsPressed(KEY_INPUT_SPACE)) bulletManager.ShootRequest(player.GetX(), player.GetY(), player.GetShotCount());
 
 	bulletManager.Update();
 

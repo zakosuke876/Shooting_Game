@@ -11,6 +11,7 @@ bool SaveSystem::Save(const GameData& gameData) {
 	j["currency"]  = gameData.GetCurrency();
 	j["highScore"] = gameData.GetHighScore();
 	j["hpLevel"]   = gameData.GetHpLevel();
+	j["shotLevel"] = gameData.GetShotLevel();
 
 	// 書き込みモードで開く(既存ファイルは上書き)
 	std::ofstream file(SAVE_FILE);
@@ -42,7 +43,8 @@ bool SaveSystem::Load(GameData& gameData) {
 		int highScore = j.value("highScore", 0);
 		int currency  = j.value("currency", 0);
 		int hpLevel   = j.value("hpLevel", 0);
-		gameData.RestoreSaveData(highScore, currency, hpLevel);
+		int shotLevel = j.value("shotLevel", 0);
+		gameData.RestoreSaveData(highScore, currency, hpLevel, shotLevel);
 
 		return true;
 	}

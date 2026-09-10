@@ -11,15 +11,19 @@ public:
 	void SettleScore();
 
 	// セーブデータから永続値を復元する
-	void RestoreSaveData(int savedHighScore, int savedCurrency, int savedHpLevel);
+	void RestoreSaveData(int savedHighScore, int savedCurrency, int savedHpLevel, int savedShotLevel);
 
 	// HP強化を購入する。通貨が足りていれば消費してレベルを上げ、成否を返す
 	bool BuyHpUpgrade(int cost);
+
+	// ショット強化を購入する。通貨が足りていれば消費してレベルを上げ、成否を返す
+	bool BuyShotUpgrade(int cost);
 
 	int GetScore() const { return score; }
 	int GetCurrency() const { return currency; }
 	int GetHighScore() const { return highScore; }
 	int GetHpLevel() const { return hpLevel; }
+	int GetShotLevel() const { return shotLevel; }
 
 private:
 
@@ -37,4 +41,7 @@ private:
 
 	// プレイヤーの最大HP設定に使うレベル(永続・JSONに保存)
 	int hpLevel = 0;
+
+	// ショットの方向数(同時発射数)を決めるレベル(永続・JSONに保存)
+	int shotLevel = 0;
 };
