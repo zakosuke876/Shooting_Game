@@ -1,7 +1,7 @@
 ﻿#pragma once
 
 // 弾の動き方（直進か反射か）
-enum class BulletPattern {
+enum class EnemyBulletPattern {
 	Straight, // 直進
 	Reflect   // 壁で反射する
 };
@@ -13,7 +13,7 @@ class EnemyBullet {
 public:
 
 	// 動き方・残り反射回数・色を受け取る（反射や色分けのために発射時に渡される）
-	void Shoot(float startX, float startY, float startVX, float startVY, BulletPattern pattern, int startReflectCount, int color);
+	void Shoot(float startX, float startY, float startVX, float startVY, EnemyBulletPattern pattern, int startReflectCount, int color);
 	void Update();
 	void Draw() const;
 
@@ -47,7 +47,7 @@ private:
 	int reflectCount = 0;
 
 	// この弾の動き方。既定は直進（未初期化を避ける）
-	BulletPattern bulletPattern = BulletPattern::Straight;
+	EnemyBulletPattern bulletPattern = EnemyBulletPattern::Straight;
 
 	// 弾の色。パターン別にFireで決めた値を発射時に受け取る
 	int bulletColor = 0;

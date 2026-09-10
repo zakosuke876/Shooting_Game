@@ -29,7 +29,7 @@ AttackPattern RandomAttackPattern(Random& random) {
 	}
 }
 
-void EnemyBulletManager::ShootRequest(float startX, float startY, float startVX, float startVY, BulletPattern pattern, int reflectCount, int color) {
+void EnemyBulletManager::ShootRequest(float startX, float startY, float startVX, float startVY, EnemyBulletPattern pattern, int reflectCount, int color) {
 
 	// 非アクティブな弾を1つ探して発射する。無ければ何もしない
 	for (auto& b : bullets)
@@ -68,7 +68,7 @@ void EnemyBulletManager::Fire(AttackPattern pattern, float fromX, float fromY, f
 
 	float vX = 0.0f;
 	float vY = 0.0f;
-	BulletPattern bulletPattern = BulletPattern::Straight;
+	EnemyBulletPattern bulletPattern = EnemyBulletPattern::Straight;
 	int reflectCount = 0;
 
 	// 色はパターンだけで決まるのでswitchの外で一度に決める
@@ -109,7 +109,7 @@ void EnemyBulletManager::Fire(AttackPattern pattern, float fromX, float fromY, f
 			// 斜め初速で撃ち、動き方を反射・回数を初期値に設定する
 			vX = REFLECT_SHOT_SPEED_X;
 			vY = SHOT_SPEED;
-			bulletPattern = BulletPattern::Reflect;
+			bulletPattern = EnemyBulletPattern::Reflect;
 			reflectCount = REFLECT_COUNT;
 
 			break;

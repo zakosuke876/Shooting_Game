@@ -36,7 +36,7 @@ public:
 private:
 
 	// 動き方・反射回数・色を弾へ渡す内部処理（Fireから呼ぶ）
-	void ShootRequest(float startX, float startY, float startVX, float startVY, BulletPattern pattern, int startReflectCount, int color);
+	void ShootRequest(float startX, float startY, float startVX, float startVY, EnemyBulletPattern pattern, int startReflectCount, int color);
 
 	// プールの最大同時弾数
 	static constexpr int BULLET_MAX = 128;

@@ -4,7 +4,7 @@
 #include "DxLib.h"
 
 // 発射位置・速度・動き方・回数・色をセットして起動する
-void EnemyBullet::Shoot(float startX, float startY, float startVX, float startVY, BulletPattern pattern, int startReflectCount, int color) {
+void EnemyBullet::Shoot(float startX, float startY, float startVX, float startVY, EnemyBulletPattern pattern, int startReflectCount, int color) {
 
 	// プールの使用されていない弾を、発射位置にセットして起動する
 	isActive = true;
@@ -24,7 +24,7 @@ void EnemyBullet::Update() {
 
 	switch (bulletPattern)
 	{
-		case BulletPattern::Straight:
+		case EnemyBulletPattern::Straight:
 
 			x += vX;
 			y += vY;
@@ -34,7 +34,7 @@ void EnemyBullet::Update() {
 
 			break;
 
-		case BulletPattern::Reflect:
+		case EnemyBulletPattern::Reflect:
 
 			x += vX;
 			y += vY;
