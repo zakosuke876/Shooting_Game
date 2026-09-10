@@ -57,7 +57,7 @@ void BattleScene::UpdateEntities(const InputManager& inputManager, Random& rando
 
 	player.Update(inputManager);
 
-	if (inputManager.IsPressed(KEY_INPUT_SPACE)) bulletManager.ShootRequest(player.GetX(), player.GetY());
+	if (inputManager.IsPressed(KEY_INPUT_SPACE)) bulletManager.ShootRequest(player.GetX(), player.GetY(), 3);
 
 	bulletManager.Update();
 

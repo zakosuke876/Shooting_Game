@@ -1,16 +1,27 @@
-﻿#include "BulletManager.h"
+﻿#include <cmath>
+#include "BulletManager.h"
 
-void BulletManager::ShootRequest(float startX, float startY) {
+// 中央(真上)を基準に、bulletCount 発を左右対称の角度で扇状に発射する。
+void BulletManager::ShootRequest(float startX, float startY, int bulletCount) {
 
-	// 非アクティブな弾を1つ探して発射する。無ければ何もしない
-	for (auto& b : bullets)
+	for (int i = 0; i < bulletCount; i++)
 	{
-		if (b.IsActive()) continue;
+		// i番目の弾のずれ角。(count-1)/2 を引くことで中央=0°の左右対称になる
+		float offsetDeg = (i - (bulletCount - 1) / 2.0f) * ANGLE_STEP_DEG;
+		float rad = offsetDeg * PI / 180.0f;
 
-		b.Shoot(startX, startY);
+		// 角度→速度ベクトルへ分解
+		float vX = sinf(rad)  * SPEED;
+		float vY = -cosf(rad) * SPEED;
 
-		// 1回の発射要求で1発だけ発射するため、撃ったら終了
-		return;
+		for (auto& b : bullets)
+		{
+			// 空き弾を1つ探して発射。1発ごとにbreakして次の方向へ
+			if (b.IsActive()) continue;
+
+			b.Shoot(startX, startY, vX, vY);
+			break;
+		}
 	}
 }
 

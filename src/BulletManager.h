@@ -7,7 +7,8 @@
 class BulletManager {
 public:
 
-	void ShootRequest(float startX, float startY);
+	// 発射位置から bulletCount 発を扇状に撃つ(方向数は呼び出し側が指定)
+	void ShootRequest(float startX, float startY, int bulletCount);
 	void Update();
 	void Draw() const;
 
@@ -20,4 +21,13 @@ private:
 	static constexpr int BULLET_MAX = 64;
 
 	std::array<Bullet, BULLET_MAX> bullets;
+
+	// 隣り合う弾の角度差(度)
+	static constexpr float ANGLE_STEP_DEG = 30.0f;
+
+	// 弾速
+	static constexpr float SPEED = 5.0f;
+
+	// 度→ラジアン変換に使う
+	static constexpr float PI = 3.14159265f;
 };

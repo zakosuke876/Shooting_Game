@@ -4,7 +4,8 @@
 class Bullet {
 public:
 
-	void Shoot(float startX, float startY);
+	// 発射位置と向き(速度ベクトル)を指定して弾を起動する。プールから再利用される
+	void Shoot(float startX, float startY, float startVX, float startVY);
 	void Update();
 	void Draw() const;
 
@@ -24,7 +25,7 @@ private:
 	float y = 0.0f;
 
 	float vX = 0.0f;
-	float vY = -8.0f; // DxLibはY軸が下向き。負で上に飛ぶ
+	float vY = 0.0f;
 
 	// false = 未使用の弾
 	bool isActive = false;

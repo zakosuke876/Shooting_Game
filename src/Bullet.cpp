@@ -2,12 +2,15 @@
 #include "GameConfig.h"
 #include "DxLib.h"
 
-void Bullet::Shoot(float startX, float startY) {
+// プールの空き弾を、発射位置と向き(速度)にセットして起動する
+void Bullet::Shoot(float startX, float startY, float startVX, float startVY) {
 
 	// プールの使用されていない弾を、発射位置にセットして起動する
 	isActive = true;
 	x = startX;
 	y = startY;
+	vX = startVX;
+	vY = startVY;
 }
 
 void Bullet::Update() {
