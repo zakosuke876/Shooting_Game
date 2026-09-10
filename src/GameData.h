@@ -4,36 +4,17 @@
 class GameData {
 public:
 
-	void AddScore(int amount) { score += amount; }
-	void ResetScore() { score = 0; }
+	void AddScore(int amount);
+	void ResetScore();
 
 	// プレイ終了時の精算：ハイスコア更新とスコアの通貨換算
-	void SettleScore() {
-
-		if (score > highScore) highScore = score;
-
-		currency += score / SCORE_TO_CURRENCY;
-	}
+	void SettleScore();
 
 	// セーブデータから永続値を復元する
-	void RestoreSaveData(int savedHighScore, int savedCurrency, int savedHpLevel) {
-
-		highScore = savedHighScore;
-		currency  = savedCurrency;
-		hpLevel   = savedHpLevel;
-	}
+	void RestoreSaveData(int savedHighScore, int savedCurrency, int savedHpLevel);
 
 	// HP強化を購入する。通貨が足りていれば消費してレベルを上げ、成否を返す
-	bool BuyHpUpgrade(int cost) {
-
-		// 手持ちの通貨残高が足りなければ失敗
-		if (currency < cost) return false;
-
-		currency -= cost;
-		hpLevel++;
-
-		return true;
-	}
+	bool BuyHpUpgrade(int cost);
 
 	int GetScore() const { return score; }
 	int GetCurrency() const { return currency; }
