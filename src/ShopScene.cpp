@@ -1,13 +1,40 @@
-﻿#include "ShopScene.h"
+﻿#include <algorithm>
+#include "ShopScene.h"
 #include "InputManager.h"
 #include "GameData.h"
 #include "MasterData.h"
 #include "DxLib.h"
 
-// ショップ操作：Z=HP強化 / X=ショット強化 を購入、SPACEでタイトルへ戻る
+// ショップ操作：↑↓で項目選択、Enterで購入、SPACEでタイトルへ戻る
 Scene ShopScene::Update(const InputManager& inputManager, GameData& gameData, const MasterData& masterData, Random& random) {
 
-	if (inputManager.IsPressed(KEY_INPUT_Z))
+	const int itemCount = static_cast<int>(ShopItem::Count);
+
+	// ↑↓でカーソル移動。端で反対側へループ
+	if (inputManager.IsPressed(KEY_INPUT_UP))
+	{
+		currentIndex = (currentIndex - 1 + itemCount) % itemCount;
+	}
+
+	if (inputManager.IsPressed(KEY_INPUT_DOWN))
+	{
+		currentIndex = (currentIndex + 1) % itemCount;
+	}
+
+	// Enterキーで選択中の項目を購入
+	if (inputManager.IsPressed(KEY_INPUT_RETURN)) BuySelected(gameData, masterData);
+
+	// Spaceでタイトルへ
+	if (inputManager.IsPressed(KEY_INPUT_SPACE)) return Scene::Title;
+	return Scene::Shop;
+}
+
+// 選択中の項目を、種類ごとに振り分けて購入する（最大レベル未満の時のみ）
+void ShopScene::BuySelected(GameData& gameData, const MasterData& masterData) {
+
+	switch (static_cast<ShopItem>(currentIndex))
+	{
+	case ShopItem::Hp:
 	{
 		int hpLevel = gameData.GetHpLevel();
 
@@ -16,9 +43,11 @@ Scene ShopScene::Update(const InputManager& inputManager, GameData& gameData, co
 		{
 			gameData.BuyHpUpgrade(masterData.GetHpCost(hpLevel));
 		}
+
+		break;
 	}
 
-	if (inputManager.IsPressed(KEY_INPUT_X))
+	case ShopItem::ShotCount:
 	{
 		int shotLevel = gameData.GetShotLevel();
 
@@ -27,31 +56,67 @@ Scene ShopScene::Update(const InputManager& inputManager, GameData& gameData, co
 		{
 			gameData.BuyShotUpgrade(masterData.GetShotCost(shotLevel));
 		}
+
+		break;
 	}
 
-	if (inputManager.IsPressed(KEY_INPUT_SPACE)) return Scene::Title;
-	return Scene::Shop;
+	default:
+
+		break;
+	}
 }
 
 void ShopScene::Draw(const GameData& gameData, const MasterData& masterData) const {
 
+	const int itemCount = static_cast<int>(ShopItem::Count);
+
 	DrawFormatString(600, 350, GetColor(255, 255, 255), "COIN: %d", gameData.GetCurrency());
 
-	// 左列：HP強化
-	DrawFormatString(600, 400, GetColor(255, 255, 255), "HP Lv: %d", gameData.GetHpLevel());
-	if (masterData.IsHpMaxed(gameData.GetHpLevel()))
-		DrawString(600, 450, "Z: HP UP  MAX", GetColor(255, 255, 255));
-	else
-		DrawFormatString(600, 450, GetColor(255, 255, 255), "Z: HP UP (cost %d)",
-			masterData.GetHpCost(gameData.GetHpLevel()));
+	for (int i = 0; i < itemCount; i++)
+	{
+		DrawItemRow(static_cast<ShopItem>(i), ITEM_BASE_Y + i * ITEM_ROW_HEIGHT, i == currentIndex, gameData, masterData);
+	}
+}
 
-	// 右列：ショット強化
-	DrawFormatString(800, 400, GetColor(255, 255, 255), "SHOT Lv: %d", gameData.GetShotLevel());
-	if (masterData.IsShotMaxed(gameData.GetShotLevel()))
-		DrawString(800, 450, "X: SHOT UP  MAX", GetColor(255, 255, 255));
-	else
-		DrawFormatString(800, 450, GetColor(255, 255, 255), "X: SHOT UP (cost %d)",
-			masterData.GetShotCost(gameData.GetShotLevel()));
+void ShopScene::DrawItemRow(ShopItem item, int y, bool selected, const GameData& gameData, const MasterData& masterData) const {
 
-	DrawString(600, 500, "SPACE: back", GetColor(255, 255, 255));
+	const char* name = "";
+	int level = 0;
+	bool maxed = false;
+	int cost = 0;
+
+	switch (item)
+	{
+		case ShopScene::ShopItem::Hp:
+
+			name = "HP";
+			level = gameData.GetHpLevel();
+			maxed = masterData.IsHpMaxed(level);
+			if (!maxed) cost = masterData.GetHpCost(level);
+			break;
+
+
+		case ShopScene::ShopItem::ShotCount:
+
+			name = "SHOT";
+			level = gameData.GetShotLevel();
+			maxed = masterData.IsShotMaxed(level);
+			if (!maxed) cost = masterData.GetShotCost(level);
+			break;
+
+		default:
+
+			break;
+	}
+
+	int color = selected ? GetColor(255, 255, 0) : GetColor(255, 255, 255);
+
+	if (maxed)
+	{
+		DrawFormatString(ITEM_X, y, color, "%s Lv:%d MAX", name, level);
+	}
+	else
+	{
+		DrawFormatString(ITEM_X, y, color, "%s Lv:%d (cost %d)", name, level, cost);
+	}
 }

@@ -16,4 +16,27 @@ public:
 
 private:
 
+	enum class ShopItem {
+		Hp,
+		ShotCount,
+		Count
+	};
+
+	enum class UpgradeCategory {
+		Level,
+		Unlock
+	};
+
+	void BuySelected(GameData& gameData, const MasterData& masterData);
+
+	void DrawItemRow(ShopItem item, int y, bool selected, const GameData& gameData, const MasterData& masterData) const;
+
+	int currentIndex = 0;
+
+	static constexpr int ITEM_X = 200;
+
+	static constexpr int ITEM_BASE_Y = 120;
+
+	static constexpr int ITEM_ROW_HEIGHT = 50;
 };
+
