@@ -69,8 +69,6 @@ private:
 	float targetPosX = 0.0f;
 	float targetPosY = 0.0f;
 
-	static constexpr float ARRIVE_DIST = 2.0f;
-
 	// // 待機時間の計測
 	int moveWaitTimer = 0;
 

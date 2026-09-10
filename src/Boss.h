@@ -23,11 +23,49 @@ public:
 
 private:
 
+	// 移動状態
+	enum class MoveState {
+		Moving,   // 目標へ移動中
+		Waiting   // 停止して次の移動を待機中
+	};
+
+	// 現在の移動状態
+	MoveState moveState = MoveState::Waiting;
+
+	// HPを表すゲージの定数
+	static constexpr int GAUGE_LEFT_X = 130;
+
+	// ゲージの横幅
+	static constexpr int GAUGE_WIDTH = 1020;
+
+	// ゲージの縦幅
+	static constexpr int GAUGE_TOP = 30;
+	static constexpr int GAUGE_BOTTOM = 80;
+
 	float x = GameConfig::SCREEN_WIDTH / 2.0f;
 	float y = GameConfig::SCREEN_HEIGHT / 2.0f;
 
 	float vX = 5.0f;
 	float vY = 0.0f;
+
+	// 移動先の目標座標
+	float targetPosX = 0.0f;
+	float targetPosY = 0.0f;
+
+	// 移動速度
+	static constexpr float SPEED = 5.0f;
+
+	// 待機時間の計測
+	int moveWaitTimer = 0;
+
+	// 到着後に停止する時間（5秒）
+	static constexpr int WAIT_DURATION = 60 * 3;
+
+	// 移動できる領域の上限(HPゲージの下端より下に留める)
+	static constexpr int MOVE_AREA_TOP = GAUGE_BOTTOM + 20;
+
+	// 移動できる領域の下限（画面上部1/3に留める）
+	static constexpr int MOVE_AREA_BOTTOM = GameConfig::SCREEN_HEIGHT / 2;
 
 	// 最大HP
 	static constexpr int MAX_HP = 10;
@@ -44,14 +82,4 @@ private:
 	static constexpr int SHOT_INTERVAL = 60 * 3;
 
 	static constexpr float RADIUS = 30.0f;
-
-	// HPを表すゲージの定数
-	static constexpr int GAUGE_LEFT_X = 130;
-
-	// ゲージの横幅
-	static constexpr int GAUGE_WIDTH = 1020;
-
-	// ゲージの縦幅
-	static constexpr int GAUGE_TOP = 30;
-	static constexpr int GAUGE_BOTTOM = 80;
 };

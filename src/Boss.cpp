@@ -1,4 +1,5 @@
 ﻿#include <algorithm>
+#include <cmath>
 #include "Boss.h"
 #include "EnemyBulletManager.h"
 #include "Random.h"
@@ -14,11 +15,43 @@ void Boss::Spawn(float startX, float startY) {
 
 void Boss::Update(EnemyBulletManager& enemyBulletManager, float playerX, float playerY, Random& random) {
 
-	x += vX;
+	// 領域内をランダムに移動。Waiting(停止)→目標抽選→Moving(移動)→到着→Waiting を繰り返す
+	if (moveState == MoveState::Waiting)
+	{
+		// 停止中はタイマーを進める
+		moveWaitTimer++;
 
-	if (x - RADIUS < 0 || x + RADIUS > GameConfig::SCREEN_WIDTH) vX = -vX;
+		if (moveWaitTimer >= WAIT_DURATION)
+		{
+			// 次の目標を1つ抽選して移動へ
+			targetPosX = random.GetRandomNum(static_cast<int>(RADIUS), GameConfig::SCREEN_WIDTH - static_cast<int>(RADIUS));
+			targetPosY = random.GetRandomNum(MOVE_AREA_TOP + static_cast<int>(RADIUS), MOVE_AREA_BOTTOM - static_cast<int>(RADIUS));
+			moveState = MoveState::Moving;
+		}
+	}
+	else
+	{
+		float dx = targetPosX - x;
+		float dy = targetPosY - y;
 
-	x = std::clamp(x, RADIUS, GameConfig::SCREEN_WIDTH - RADIUS);
+		float distance = std::sqrt(dx * dx + dy * dy);
+
+		if (distance <= SPEED)
+		{
+			x = targetPosX;
+			y = targetPosY;
+			moveState = MoveState::Waiting;
+			moveWaitTimer = 0;
+		}
+		else
+		{
+			vX = dx / distance * SPEED;
+			vY = dy / distance * SPEED;
+
+			x += vX;
+			y += vY;
+		}
+	}
 
 	shotTimer++;
 
