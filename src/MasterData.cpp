@@ -1,13 +1,18 @@
 ﻿#include <fstream>
 #include "MasterData.h"
 #include "json.hpp"
+#include "Logger.h"
 
 bool MasterData::Load() {
 	
 	// マスタが無ければ初回起動とみなす
 	std::ifstream file(MASTER_FILE);
 
-	if (!file.is_open()) return false;
+	if (!file.is_open())
+	{
+		WriteLog("MasterData::Load - upgrades.json を開けません");
+		return false;
+	}
 
 	try
 	{
@@ -16,7 +21,11 @@ bool MasterData::Load() {
 		file >> j;
 
 		// HP強化は必須項目。無ければ失敗
-		if (!j.contains("hpUpgrade")) return false;
+		if (!j.contains("hpUpgrade"))
+		{
+			WriteLog("MasterData::Load - hpUpgrade キーがありません");
+			return false;
+		}
 
 		// 配列をvectorへ変換
 		hpCosts = j["hpUpgrade"]["costs"].get<std::vector<int>>();
@@ -25,11 +34,16 @@ bool MasterData::Load() {
 		{
 			shotCosts = j["shotUpgrade"]["costs"].get<std::vector<int>>();
 		}
+		else
+		{
+			WriteLog("MasterData::Load - shotUpgrade なし(ショット強化なしで続行)");
+		}
 
 		return true;
 	}
-	catch (const nlohmann::json::exception&)
+	catch (const nlohmann::json::exception& e)
 	{
+		WriteLog(std::string("MasterData::Load - JSON例外: ") + e.what());
 		// 破損・キー欠損の場合
 		return false;
 	}

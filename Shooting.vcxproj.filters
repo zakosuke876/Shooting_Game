@@ -152,5 +152,8 @@
     <ClInclude Include="src\EnemyBulletManager.h">
       <Filter>src</Filter>
     </ClInclude>
+    <ClInclude Include="src\Logger.h">
+      <Filter>src</Filter>
+    </ClInclude>
   </ItemGroup>
 </Project>
