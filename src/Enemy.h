@@ -45,6 +45,9 @@ public:
 
 private:
 
+
+	void UpdateMovement(Random& random);
+
 	// 移動状態
 	enum class MoveState {
 		Moving,   // 目標へ移動中

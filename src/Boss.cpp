@@ -15,6 +15,42 @@ void Boss::Spawn(float startX, float startY) {
 
 void Boss::Update(EnemyBulletManager& enemyBulletManager, float playerX, float playerY, Random& random) {
 
+	UpdateMovement(random);
+
+	shotTimer++;
+
+	// 一定間隔で発射。パターンは乱数で選び、生成はFireに任せる
+	if (shotTimer >= SHOT_INTERVAL)
+	{
+		// 攻撃パターンを乱数で選ぶ（RandomAttackPatternをEnemyと共用）
+		AttackPattern pattern = RandomAttackPattern(random);
+		enemyBulletManager.Fire(pattern, x, y, playerX, playerY);
+		shotTimer = 0;
+	}
+}
+
+void Boss::Draw() const {
+
+	// HPゲージ全体の描画
+	DrawBox(GAUGE_LEFT_X, GAUGE_TOP, GAUGE_LEFT_X + GAUGE_WIDTH, GAUGE_BOTTOM, GetColor(255, 0, 0), TRUE);
+
+	// 残HPの割合。整数除算を避けるためfloatにキャストしてから割る(clampで0～1に収める)
+	float progress = std::clamp(static_cast<float> (hp) / MAX_HP, 0.0f, 1.0f);
+	int gaugeWidth = static_cast<int>(GAUGE_WIDTH * progress);
+
+	DrawBox(GAUGE_LEFT_X, GAUGE_TOP, GAUGE_LEFT_X + gaugeWidth, GAUGE_BOTTOM, GetColor(0, 255, 0), TRUE);
+
+	DrawCircle(static_cast<int>(x), static_cast<int>(y), static_cast<int>(RADIUS), GetColor(255, 0, 255), TRUE);
+}
+
+void Boss::TakeDamage(int damage) {
+
+	hp -= damage;
+}
+
+// 領域内をランダムに移動する（目標点方式）。
+void Boss::UpdateMovement(Random& random) {
+
 	// 領域内をランダムに移動。Waiting(停止)→目標抽選→Moving(移動)→到着→Waiting を繰り返す
 	if (moveState == MoveState::Waiting)
 	{
@@ -52,34 +88,4 @@ void Boss::Update(EnemyBulletManager& enemyBulletManager, float playerX, float p
 			y += vY;
 		}
 	}
-
-	shotTimer++;
-
-	// 一定間隔で発射。パターンは乱数で選び、生成はFireに任せる
-	if (shotTimer >= SHOT_INTERVAL)
-	{
-		// 攻撃パターンを乱数で選ぶ（RandomAttackPatternをEnemyと共用）
-		AttackPattern pattern = RandomAttackPattern(random);
-		enemyBulletManager.Fire(pattern, x, y, playerX, playerY);
-		shotTimer = 0;
-	}
-}
-
-void Boss::Draw() const {
-
-	// HPゲージ全体の描画
-	DrawBox(GAUGE_LEFT_X, GAUGE_TOP, GAUGE_LEFT_X + GAUGE_WIDTH, GAUGE_BOTTOM, GetColor(255, 0, 0), TRUE);
-
-	// 残HPの割合。整数除算を避けるためfloatにキャストしてから割る(clampで0～1に収める)
-	float progress = std::clamp(static_cast<float> (hp) / MAX_HP, 0.0f, 1.0f);
-	int gaugeWidth = static_cast<int>(GAUGE_WIDTH * progress);
-
-	DrawBox(GAUGE_LEFT_X, GAUGE_TOP, GAUGE_LEFT_X + gaugeWidth, GAUGE_BOTTOM, GetColor(0, 255, 0), TRUE);
-
-	DrawCircle(static_cast<int>(x), static_cast<int>(y), static_cast<int>(RADIUS), GetColor(255, 0, 255), TRUE);
-}
-
-void Boss::TakeDamage(int damage) {
-
-	hp -= damage;
 }

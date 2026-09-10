@@ -49,12 +49,39 @@ void Enemy::Update(EnemyBulletManager& enemyBulletManager, float playerX, float 
 
 	if (!isActive) return;
 
+	UpdateMovement(random);
+
+	shotTimer++;
+
+	if (shotTimer >= stats.shotInterval)
+	{
+		enemyBulletManager.Fire(attackPattern, x, y, playerX, playerY);
+		shotTimer = 0;
+	}
+}
+
+// 種別ごとの色で描画（弾と同じGetPatternColorを使い色を揃える）
+void Enemy::Draw() const {
+
+	if (!isActive) return;
+
+	DrawCircle(static_cast<int>(x), static_cast<int>(y), static_cast<int>(RADIUS), bodyColor, TRUE);
+}
+
+void Enemy::TakeDamage(int damage) {
+
+	hp -= damage;
+}
+
+// 領域内をランダムに移動する（目標点方式）。
+void Enemy::UpdateMovement(Random& random) {
+
 	// 領域内をランダムに移動。Waiting(停止)→目標抽選→Moving(移動)→到着→Waiting を繰り返す
 	if (moveState == MoveState::Waiting)
 	{
 		// 停止中はタイマーを進める
 		moveWaitTimer++;
-		
+
 		if (moveWaitTimer >= WAIT_DURATION)
 		{
 			// 次の目標を1つ抽選して移動へ
@@ -88,27 +115,6 @@ void Enemy::Update(EnemyBulletManager& enemyBulletManager, float playerX, float 
 			y += vY;
 		}
 	}
-
-	shotTimer++;
-
-	if (shotTimer >= stats.shotInterval)
-	{
-		enemyBulletManager.Fire(attackPattern, x, y, playerX, playerY);
-		shotTimer = 0;
-	}
-}
-
-// 種別ごとの色で描画（弾と同じGetPatternColorを使い色を揃える）
-void Enemy::Draw() const {
-
-	if (!isActive) return;
-
-	DrawCircle(static_cast<int>(x), static_cast<int>(y), static_cast<int>(RADIUS), bodyColor, TRUE);
-}
-
-void Enemy::TakeDamage(int damage) {
-
-	hp -= damage;
 }
 
 bool Enemy::IsOutOfScreen() const {
