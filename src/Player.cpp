@@ -59,6 +59,6 @@ void Player::Fire(BulletManager& bulletManager) {
 	// まだ間隔が経っていなければ撃たない
 	if (!CanFire()) return;
 
-	bulletManager.ShootRequest(x, y, shotCount);
+	bulletManager.ShootRequest(x, y, shotCount, currentPattern);
 	ResetTimer();
 }

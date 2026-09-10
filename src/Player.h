@@ -1,4 +1,5 @@
 ﻿#pragma once
+#include "Bullet.h"
 #include "GameConfig.h"
 
 // 前方宣言
@@ -66,6 +67,9 @@ private:
 
 	// 現在の同時発射数(方向数)
 	int shotCount = BASE_SHOT_COUNT;
+
+	// 装備中の弾の挙動。発射時にShootRequestへ渡す
+	PlayerBulletPattern currentPattern = PlayerBulletPattern::Straight;
 
 	static constexpr float SPEED = 5.0f;
 

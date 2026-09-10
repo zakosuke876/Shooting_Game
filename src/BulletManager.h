@@ -8,7 +8,7 @@ class BulletManager {
 public:
 
 	// 発射位置から bulletCount 発を扇状に撃つ(方向数は呼び出し側が指定)
-	void ShootRequest(float startX, float startY, int bulletCount);
+	void ShootRequest(float startX, float startY, int bulletCount, PlayerBulletPattern pattern);
 	void Update();
 	void Draw() const;
 

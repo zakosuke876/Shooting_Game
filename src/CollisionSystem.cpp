@@ -28,10 +28,14 @@ void CollisionSystem::CheckBossCollision(BulletManager& bulletManager, Player& p
 
 		if (IsCircleHit(b.GetX(), b.GetY(), b.GetRadius(), boss.GetX(), boss.GetY(), boss.GetRadius()))
 		{
-			b.Deactivate();
-
 			// 弾の攻撃力分ダメージ
 			boss.TakeDamage(b.GetAttack());
+
+			// 貫通弾はボスを貫通する(消さない)。通常弾はここで消す
+			if (b.GetType() != PlayerBulletPattern::Penetrate)
+			{
+				b.Deactivate();
+			}
 		}
 	}
 
@@ -81,8 +85,6 @@ int CollisionSystem::CheckBulletEnemyCollision(BulletManager& bulletManager, Ene
 			{
 				e.TakeDamage(b.GetAttack());
 
-				b.Deactivate();
-
 				if (e.IsDead())
 				{
 					e.Deactivate();
@@ -90,7 +92,15 @@ int CollisionSystem::CheckBulletEnemyCollision(BulletManager& bulletManager, Ene
 					scoreEarned += e.GetScore();
 				}
 
-				break;
+				// 貫通弾は消さず次の敵へ(1発で複数体に当たる)。通常弾はここで消す
+				if (b.GetType() != PlayerBulletPattern::Penetrate)
+				{
+					// 弾を消す
+					b.Deactivate();
+
+					// 1回当たったら終了
+					break;
+				}
 			}
 		}
 	}
