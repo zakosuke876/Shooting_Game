@@ -21,12 +21,17 @@ public:
 	// 強化レベルに応じて、最大発射弾数を設定する
 	void ApplyShotLevel(int level);
 
+	// 強化レベルに応じて、攻撃力を設定する
+	void ApplyAttackLevel(int level);
+
+
 	float GetX() const { return x; }
 	float GetY() const { return y; }
 	float GetRadius() const { return HALF_BODY; }
 	bool IsDead() const { return hp <= 0; }
 	int GetHp() const { return hp; }
 	int GetShotCount() const { return shotCount; }
+	int GetAttackPower() const { return attack; }
 	
 private:
 
@@ -70,6 +75,15 @@ private:
 
 	// 装備中の弾の挙動。発射時にShootRequestへ渡す
 	PlayerBulletPattern currentPattern = PlayerBulletPattern::Straight;
+
+	// 強化無しの初期攻撃力
+	static constexpr int BASE_ATTACK = 1;
+
+	// 1レベルごとの増加量
+	static constexpr int ATTACK_PER_LEVEL = 1;
+
+	// 現在の攻撃力。ApplyAttackLevelで強化レベルから決まる
+	int attack = BASE_ATTACK;
 
 	static constexpr float SPEED = 5.0f;
 

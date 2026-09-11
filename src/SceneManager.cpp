@@ -21,7 +21,7 @@ void SceneManager::Update(const InputManager& inputManager, GameData& gameData, 
 	Scene next = activeScene->Update(inputManager, gameData, masterData, random);
 
 	// ESCキーが押されたら遷移先をタイトルにする
-	if (inputManager.IsPressed(KEY_INPUT_ESCAPE)) next = Scene::Shop;
+	if (inputManager.IsPressed(KEY_INPUT_ESCAPE)) next = Scene::Title;
 
 	// 行き先が現在と違う時だけ遷移
 	if (currentScene != next) SceneChange(next);

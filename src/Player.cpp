@@ -46,6 +46,12 @@ void Player::ApplyShotLevel(int level) {
 	shotCount = BASE_SHOT_COUNT + (level * SHOT_COUNT_PER_LEVEL);
 }
 
+// 強化レベルから攻撃力を決める(基準 + レベル×増分)
+void Player::ApplyAttackLevel(int level) {
+
+	attack = BASE_ATTACK + (level * ATTACK_PER_LEVEL);
+}
+
 void Player::ClampPosition() {
 
 	// 半径分だけ内側に制限し、自機が画面外へはみ出さないようにする
@@ -59,6 +65,6 @@ void Player::Fire(BulletManager& bulletManager) {
 	// まだ間隔が経っていなければ撃たない
 	if (!CanFire()) return;
 
-	bulletManager.ShootRequest(x, y, shotCount, currentPattern);
+	bulletManager.ShootRequest(x, y, shotCount, currentPattern, attack);
 	ResetTimer();
 }

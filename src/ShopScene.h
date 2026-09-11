@@ -19,6 +19,7 @@ private:
 	enum class ShopItem {
 		Hp,
 		ShotCount,
+		Attack,
 		Count
 	};
 

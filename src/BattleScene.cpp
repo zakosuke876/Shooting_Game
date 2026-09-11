@@ -14,6 +14,7 @@ Scene BattleScene::Update(const InputManager& inputManager, GameData& gameData, 
 		// セーブの強化レベルを自機に反映する(HP・ショット方向数)
 		player.ApplyHpLevel(gameData.GetHpLevel());
 		player.ApplyShotLevel(gameData.GetShotLevel());
+		player.ApplyAttackLevel(gameData.GetAttackLevel());
 
 		isInitialized = true;
 	}

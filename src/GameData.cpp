@@ -17,12 +17,13 @@ void GameData::SettleScore() {
 	currency += score / SCORE_TO_CURRENCY;
 }
 
-void GameData::RestoreSaveData(int savedHighScore, int savedCurrency, int savedHpLevel, int savedShotLevel) {
+void GameData::RestoreSaveData(int savedHighScore, int savedCurrency, int savedHpLevel, int savedShotLevel, int savedAttackLevel) {
 
 	highScore = savedHighScore;
 	currency  = savedCurrency;
 	hpLevel   = savedHpLevel;
 	shotLevel = savedShotLevel;
+	attackLevel = savedAttackLevel;
 }
 
 bool GameData::BuyHpUpgrade(int cost) {
@@ -43,6 +44,17 @@ bool GameData::BuyShotUpgrade(int cost) {
 
 	currency -= cost;
 	shotLevel++;
+
+	return true;
+}
+
+bool GameData::BuyAttackUpgrade(int cost) {
+
+	// 手持ちの通貨残高が足りなければ失敗
+	if (currency < cost) return false;
+
+	currency -= cost;
+	attackLevel++;
 
 	return true;
 }

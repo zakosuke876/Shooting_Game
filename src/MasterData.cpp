@@ -39,6 +39,15 @@ bool MasterData::Load() {
 			WriteLog("MasterData::Load - shotUpgrade なし(ショット強化なしで続行)");
 		}
 
+		if (j.contains("attackUpgrade"))
+		{
+			attackCosts = j["attackUpgrade"]["costs"].get <std::vector<int>>();
+		}
+		else
+		{
+			WriteLog("MasterData::Load - attackUpgrade なし(攻撃力強化なしで続行)");
+		}
+
 		return true;
 	}
 	catch (const nlohmann::json::exception& e)

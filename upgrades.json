@@ -3,6 +3,9 @@
     "costs": [ 5, 10, 20, 40 ]
   },
   "shotUpgrade": {
-    "costs": [500, 2000 ]
+    "costs": [ 500, 2000 ]
+  },
+  "attackUpgrade": {
+    "costs": [50, 200, 500, 1000 ]
   }
 }

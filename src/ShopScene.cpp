@@ -60,6 +60,19 @@ void ShopScene::BuySelected(GameData& gameData, const MasterData& masterData) {
 		break;
 	}
 
+	case ShopItem::Attack:
+	{
+		int shotLevel = gameData.GetAttackLevel();
+
+		// 最大レベル未満の時だけ購入
+		if (!masterData.IsAttackMaxed(shotLevel))
+		{
+			gameData.BuyAttackUpgrade(masterData.GetAttackCost(shotLevel));
+		}
+
+		break;
+	}
+
 	default:
 
 		break;
@@ -93,6 +106,7 @@ void ShopScene::DrawItemRow(ShopItem item, int y, bool selected, const GameData&
 			level = gameData.GetHpLevel();
 			maxed = masterData.IsHpMaxed(level);
 			if (!maxed) cost = masterData.GetHpCost(level);
+
 			break;
 
 
@@ -102,6 +116,16 @@ void ShopScene::DrawItemRow(ShopItem item, int y, bool selected, const GameData&
 			level = gameData.GetShotLevel();
 			maxed = masterData.IsShotMaxed(level);
 			if (!maxed) cost = masterData.GetShotCost(level);
+
+			break;
+
+		case ShopScene::ShopItem::Attack:
+
+			name = "ATTACK";
+			level = gameData.GetAttackLevel();
+			maxed = masterData.IsAttackMaxed(level);
+			if (!maxed) cost = masterData.GetAttackCost(level);
+
 			break;
 
 		default:

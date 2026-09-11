@@ -12,14 +12,14 @@ class Bullet {
 public:
 
 	// 発射位置・向き(速度)・挙動を指定して弾を起動する。プールから再利用される
-	void Shoot(float startX, float startY, float startVX, float startVY, PlayerBulletPattern pattern);
+	void Shoot(float startX, float startY, float startVX, float startVY, PlayerBulletPattern pattern, int startAttack);
 	void Update();
 	void Draw() const;
 
 	bool IsActive() const { return isActive; }
 	float GetX() const { return x; }
 	float GetY() const { return y; }
-	int GetAttack() const { return ATTACK; }
+	int GetAttack() const { return attack; }
 	float GetRadius() const { return RADIUS; }
 	void Deactivate() { isActive = false; }
 
@@ -43,7 +43,8 @@ private:
 	// この弾の挙動
 	PlayerBulletPattern bulletPattern = PlayerBulletPattern::Straight;
 
-	static constexpr int ATTACK = 1;
+	// この弾のダメージ。Shootで設定される(攻撃力強化が反映される)
+	int attack = 0;
 
 	static constexpr float RADIUS = 5.0f;
 };

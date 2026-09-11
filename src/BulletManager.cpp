@@ -2,7 +2,7 @@
 #include "BulletManager.h"
 
 // 中央(真上)を基準に、bulletCount 発を左右対称の角度で扇状に発射する。
-void BulletManager::ShootRequest(float startX, float startY, int bulletCount, PlayerBulletPattern pattern) {
+void BulletManager::ShootRequest(float startX, float startY, int bulletCount, PlayerBulletPattern pattern, int attack) {
 
 	for (int i = 0; i < bulletCount; i++)
 	{
@@ -19,7 +19,7 @@ void BulletManager::ShootRequest(float startX, float startY, int bulletCount, Pl
 			// 空き弾を1つ探して発射。1発ごとにbreakして次の方向へ
 			if (b.IsActive()) continue;
 
-			b.Shoot(startX, startY, vX, vY, pattern);
+			b.Shoot(startX, startY, vX, vY, pattern, attack);
 			break;
 		}
 	}

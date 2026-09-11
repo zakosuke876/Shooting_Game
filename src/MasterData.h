@@ -35,6 +35,20 @@ public:
 		return level >= static_cast<int>(shotCosts.size());
 	}
 
+	// 指定レベルの攻撃力強化コストを返す。範囲外は-1
+	int GetAttackCost(int level) const {
+
+		if (level < 0 || level >= static_cast<int>(attackCosts.size())) return -1;
+
+		return attackCosts[level];
+	}
+
+	// これ以上攻撃力強化できないか(コスト表の段数を越えたか)
+	bool IsAttackMaxed(int level) const {
+
+		return level >= static_cast<int>(attackCosts.size());
+	}
+
 private:
 
 	// レベル別のHP強化コスト表（upgrades.jsonから読み込む）
@@ -42,6 +56,9 @@ private:
 
 	// レベル別のショット強化コスト表（upgrades.jsonから読み込む）
 	std::vector<int> shotCosts;
+
+	// レベル別の攻撃力強化コスト表（upgrades.jsonから読み込む）
+	std::vector<int> attackCosts;
 
 	static constexpr const char* MASTER_FILE = "upgrades.json";
 };
