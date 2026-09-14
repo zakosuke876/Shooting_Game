@@ -75,8 +75,11 @@ void ShopScene::BuySelected(GameData& gameData, const MasterData& masterData) {
 
 	case ShopItem::Penetrate:
 	{
-		// アンロック購入(所有済み・通貨不足のガードはBuyPenetrateUnlock内)
-		gameData.BuyPenetrateUnlock(masterData.GetPenetrateCost());
+		// 解放済みでない時だけ購入
+		if (!gameData.IsPenetrateUnlocked())
+		{
+			gameData.BuyPenetrateUnlock(masterData.GetPenetrateCost());
+		}
 
 		break;
 	}

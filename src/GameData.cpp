@@ -62,8 +62,8 @@ bool GameData::BuyAttackUpgrade(int cost) {
 
 bool GameData::BuyPenetrateUnlock(int cost) {
 
-	// 通貨不足、または既に解放済みなら失敗
-	if (currency < cost || IsPenetrateUnlocked()) return false;
+	// 手持ちの通貨残高が足りなければ失敗
+	if (currency < cost) return false;
 
 	currency -= cost;
 
