@@ -52,6 +52,11 @@ void Player::ApplyAttackLevel(int level) {
 	attack = BASE_ATTACK + (level * ATTACK_PER_LEVEL);
 }
 
+void Player::ApplyBulletPattern(PlayerBulletPattern pattern) {
+
+	currentPattern = pattern;
+}
+
 void Player::ClampPosition() {
 
 	// 半径分だけ内側に制限し、自機が画面外へはみ出さないようにする

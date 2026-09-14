@@ -4,6 +4,19 @@
 #include "MasterData.h"
 #include "DxLib.h"
 
+namespace {
+	
+	PlayerBulletPattern ToBulletPattern(GameData::CurrentAttackBullet bullet) {
+
+		switch (bullet)
+		{
+			case GameData::CurrentAttackBullet::Straight:  return PlayerBulletPattern::Straight;
+			case GameData::CurrentAttackBullet::Penetrate: return PlayerBulletPattern::Penetrate;
+			default:                                       return PlayerBulletPattern::Straight;
+		}
+	}
+}
+
 Scene BattleScene::Update(const InputManager& inputManager, GameData& gameData, const MasterData& masterData, Random& random) {
 
 	// プレイ開始時に1度だけ行う初期化（Updateは毎フレーム走るためフラグで1回に限定）
@@ -15,7 +28,7 @@ Scene BattleScene::Update(const InputManager& inputManager, GameData& gameData, 
 		player.ApplyHpLevel(gameData.GetHpLevel());
 		player.ApplyShotLevel(gameData.GetShotLevel());
 		player.ApplyAttackLevel(gameData.GetAttackLevel());
-
+		player.ApplyBulletPattern(ToBulletPattern(gameData.GetAttackBullet()));
 		isInitialized = true;
 	}
 

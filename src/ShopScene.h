@@ -21,12 +21,14 @@ private:
 		ShotCount,
 		Attack,
 		Penetrate,
+		Equip,
 		Count
 	};
 
 	enum class UpgradeCategory {
 		Level,
-		Unlock
+		Unlock,
+		Equip
 	};
 
 	void BuySelected(GameData& gameData, const MasterData& masterData);
@@ -34,6 +36,10 @@ private:
 	void DrawItemRow(ShopItem item, int y, bool selected, const GameData& gameData, const MasterData& masterData) const;
 
 	UpgradeCategory GetCategory(ShopItem item) const;
+
+	void BuyOrEquip(GameData& gameData, const MasterData& masterData);
+
+	const char* BulletName(const GameData& gameData) const;
 
 	int currentIndex = 0;
 

@@ -24,6 +24,8 @@ public:
 	// 強化レベルに応じて、攻撃力を設定する
 	void ApplyAttackLevel(int level);
 
+	void ApplyBulletPattern(PlayerBulletPattern pattern);
+
 
 	float GetX() const { return x; }
 	float GetY() const { return y; }

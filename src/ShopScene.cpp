@@ -22,7 +22,10 @@ Scene ShopScene::Update(const InputManager& inputManager, GameData& gameData, co
 	}
 
 	// Enterキーで選択中の項目を購入
-	if (inputManager.IsPressed(KEY_INPUT_RETURN)) BuySelected(gameData, masterData);
+	//if (inputManager.IsPressed(KEY_INPUT_RETURN)) BuySelected(gameData, masterData);
+
+	// Enterキーで選択中の項目を購入
+	if (inputManager.IsPressed(KEY_INPUT_RETURN)) BuyOrEquip(gameData, masterData);
 
 	// Spaceでタイトルへ
 	if (inputManager.IsPressed(KEY_INPUT_SPACE)) return Scene::Title;
@@ -148,6 +151,12 @@ void ShopScene::DrawItemRow(ShopItem item, int y, bool selected, const GameData&
 
 			break;
 
+		case ShopScene::ShopItem::Equip:
+
+			name = "BULLET";
+
+			break;
+
 		default:
 
 			break;
@@ -187,6 +196,10 @@ void ShopScene::DrawItemRow(ShopItem item, int y, bool selected, const GameData&
 
 			break;
 		}
+
+		case UpgradeCategory::Equip:
+
+			DrawFormatString(ITEM_X, y, color, "%s: %s", name, BulletName(gameData));
 	}	
 }
 
@@ -199,6 +212,47 @@ ShopScene::UpgradeCategory ShopScene::GetCategory(ShopItem item) const {
 		case ShopItem::ShotCount: return UpgradeCategory::Level;
 		case ShopItem::Attack:    return UpgradeCategory::Level;
 		case ShopItem::Penetrate: return UpgradeCategory::Unlock;
+		case ShopItem::Equip:     return UpgradeCategory::Equip;
 		default: return UpgradeCategory::Level;
+	}
+}
+
+void ShopScene::BuyOrEquip(GameData& gameData, const MasterData& masterData) {
+
+	UpgradeCategory category = GetCategory(static_cast<ShopItem>(currentIndex));
+
+	switch (category)
+	{
+		case UpgradeCategory::Level:
+
+			BuySelected(gameData, masterData);
+
+			break;
+
+
+		case UpgradeCategory::Unlock:
+			
+			BuySelected(gameData, masterData);
+
+			break;
+
+
+		case UpgradeCategory::Equip:
+
+			gameData.SetBullet();
+
+			break;
+	}
+}
+
+const char* ShopScene::BulletName(const GameData& gameData) const {
+
+	auto bullet = gameData.GetAttackBullet();
+
+	switch (bullet)
+	{
+		case GameData::CurrentAttackBullet::Straight:  return "STRAIGHT";
+		case GameData::CurrentAttackBullet::Penetrate: return "PENETRATE";
+		default:                                       return "";
 	}
 }
