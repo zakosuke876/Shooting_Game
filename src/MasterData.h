@@ -49,6 +49,9 @@ public:
 		return level >= static_cast<int>(attackCosts.size());
 	}
 
+	// 貫通弾アンロックのコストを返す(アンロックは単価1つ・レベル表ではない)
+	int GetPenetrateCost() const { return penetrateCost; }
+
 private:
 
 	// レベル別のHP強化コスト表（upgrades.jsonから読み込む）
@@ -59,6 +62,9 @@ private:
 
 	// レベル別の攻撃力強化コスト表（upgrades.jsonから読み込む）
 	std::vector<int> attackCosts;
+
+	// 貫通弾アンロックのコスト(upgrades.jsonから読み込む)
+	int penetrateCost = 0;
 
 	static constexpr const char* MASTER_FILE = "upgrades.json";
 };

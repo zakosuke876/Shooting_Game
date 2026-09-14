@@ -20,6 +20,7 @@ private:
 		Hp,
 		ShotCount,
 		Attack,
+		Penetrate,
 		Count
 	};
 
@@ -31,6 +32,8 @@ private:
 	void BuySelected(GameData& gameData, const MasterData& masterData);
 
 	void DrawItemRow(ShopItem item, int y, bool selected, const GameData& gameData, const MasterData& masterData) const;
+
+	UpgradeCategory GetCategory(ShopItem item) const;
 
 	int currentIndex = 0;
 

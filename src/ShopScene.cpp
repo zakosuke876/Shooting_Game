@@ -62,13 +62,21 @@ void ShopScene::BuySelected(GameData& gameData, const MasterData& masterData) {
 
 	case ShopItem::Attack:
 	{
-		int shotLevel = gameData.GetAttackLevel();
+		int attackLevel = gameData.GetAttackLevel();
 
 		// 最大レベル未満の時だけ購入
-		if (!masterData.IsAttackMaxed(shotLevel))
+		if (!masterData.IsAttackMaxed(attackLevel))
 		{
-			gameData.BuyAttackUpgrade(masterData.GetAttackCost(shotLevel));
+			gameData.BuyAttackUpgrade(masterData.GetAttackCost(attackLevel));
 		}
+
+		break;
+	}
+
+	case ShopItem::Penetrate:
+	{
+		// アンロック購入(所有済み・通貨不足のガードはBuyPenetrateUnlock内)
+		gameData.BuyPenetrateUnlock(masterData.GetPenetrateCost());
 
 		break;
 	}
@@ -97,6 +105,7 @@ void ShopScene::DrawItemRow(ShopItem item, int y, bool selected, const GameData&
 	int level = 0;
 	bool maxed = false;
 	int cost = 0;
+	bool unlocked = false;
 
 	switch (item)
 	{
@@ -128,19 +137,65 @@ void ShopScene::DrawItemRow(ShopItem item, int y, bool selected, const GameData&
 
 			break;
 
+		case ShopScene::ShopItem::Penetrate:
+
+			name = "PENETRATE";
+			unlocked = gameData.IsPenetrateUnlocked();
+			cost = masterData.GetPenetrateCost();
+
+			break;
+
 		default:
 
 			break;
 	}
 
+	UpgradeCategory category = GetCategory(item);
+
 	int color = selected ? GetColor(255, 255, 0) : GetColor(255, 255, 255);
 
-	if (maxed)
+	// カテゴリで表示を出し分け
+	switch (category)
 	{
-		DrawFormatString(ITEM_X, y, color, "%s Lv:%d MAX", name, level);
-	}
-	else
+		case UpgradeCategory::Level:
+		{
+			if (maxed)
+			{
+				DrawFormatString(ITEM_X, y, color, "%s Lv:%d MAX", name, level);
+			}
+			else
+			{
+				DrawFormatString(ITEM_X, y, color, "%s Lv:%d (cost %d)", name, level, cost);
+			}
+
+			break;
+		}
+
+		case UpgradeCategory::Unlock:
+		{
+			if (unlocked)
+			{
+				DrawFormatString(ITEM_X, y, color, "%s UNLOCKED", name);
+			}
+			else
+			{
+				DrawFormatString(ITEM_X, y, color, "%s (cost %d)", name, cost);
+			}
+
+			break;
+		}
+	}	
+}
+
+// 各項目が「レベル型か解放(アンロック)型か」を返す。
+ShopScene::UpgradeCategory ShopScene::GetCategory(ShopItem item) const {
+
+	switch (item)
 	{
-		DrawFormatString(ITEM_X, y, color, "%s Lv:%d (cost %d)", name, level, cost);
+		case ShopItem::Hp:        return UpgradeCategory::Level;
+		case ShopItem::ShotCount: return UpgradeCategory::Level;
+		case ShopItem::Attack:    return UpgradeCategory::Level;
+		case ShopItem::Penetrate: return UpgradeCategory::Unlock;
+		default: return UpgradeCategory::Level;
 	}
 }

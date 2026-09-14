@@ -17,13 +17,14 @@ void GameData::SettleScore() {
 	currency += score / SCORE_TO_CURRENCY;
 }
 
-void GameData::RestoreSaveData(int savedHighScore, int savedCurrency, int savedHpLevel, int savedShotLevel, int savedAttackLevel) {
+void GameData::RestoreSaveData(int savedHighScore, int savedCurrency, int savedHpLevel, int savedShotLevel, int savedAttackLevel, bool savedPenetrateUnlocked) {
 
 	highScore = savedHighScore;
 	currency  = savedCurrency;
 	hpLevel   = savedHpLevel;
 	shotLevel = savedShotLevel;
 	attackLevel = savedAttackLevel;
+	penetrateUnlocked = savedPenetrateUnlocked;
 }
 
 bool GameData::BuyHpUpgrade(int cost) {
@@ -55,6 +56,18 @@ bool GameData::BuyAttackUpgrade(int cost) {
 
 	currency -= cost;
 	attackLevel++;
+
+	return true;
+}
+
+bool GameData::BuyPenetrateUnlock(int cost) {
+
+	// 通貨不足、または既に解放済みなら失敗
+	if (currency < cost || IsPenetrateUnlocked()) return false;
+
+	currency -= cost;
+
+	penetrateUnlocked = true;
 
 	return true;
 }

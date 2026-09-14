@@ -11,7 +11,7 @@ public:
 	void SettleScore();
 
 	// セーブデータから永続値を復元する
-	void RestoreSaveData(int savedHighScore, int savedCurrency, int savedHpLevel, int savedShotLevel, int savedAttackLevel);
+	void RestoreSaveData(int savedHighScore, int savedCurrency, int savedHpLevel, int savedShotLevel, int savedAttackLevel, bool savedPenetrateUnlocked);
 
 	// HP強化を購入する。通貨が足りていれば消費してレベルを上げ、成否を返す
 	bool BuyHpUpgrade(int cost);
@@ -22,12 +22,16 @@ public:
 	// 攻撃力強化を購入する。通貨が足りていれば消費してレベルを上げ、成否を返す
 	bool BuyAttackUpgrade(int cost);
 
+	// 貫通弾を解放購入する。未所有かつ通貨が足りる時だけ解放し、成否を返す
+	bool BuyPenetrateUnlock(int cost);
+
 	int GetScore() const { return score; }
 	int GetCurrency() const { return currency; }
 	int GetHighScore() const { return highScore; }
 	int GetHpLevel() const { return hpLevel; }
 	int GetShotLevel() const { return shotLevel; }
 	int GetAttackLevel() const { return attackLevel; }
+	bool IsPenetrateUnlocked() const { return penetrateUnlocked; }
 
 private:
 
@@ -51,4 +55,7 @@ private:
 
 	// 弾の攻撃力を決めるレベル(永続・JSONに保存)
 	int attackLevel = 0;
+
+	// 貫通弾が解放済みか(永続・JSONに保存)
+	bool penetrateUnlocked = false;
 };

@@ -48,6 +48,15 @@ bool MasterData::Load() {
 			WriteLog("MasterData::Load - attackUpgrade なし(攻撃力強化なしで続行)");
 		}
 
+		if (j.contains("penetrateUnlock"))
+		{
+			penetrateCost = j["penetrateUnlock"]["cost"].get<int>();
+		}
+		else
+		{
+			WriteLog("MasterData::Load - penetrateUnlock なし(貫通アンロックなしで続行)");
+		}
+
 		return true;
 	}
 	catch (const nlohmann::json::exception& e)

@@ -6,6 +6,9 @@
     "costs": [ 500, 2000 ]
   },
   "attackUpgrade": {
-    "costs": [50, 200, 500, 1000 ]
+    "costs": [ 50, 200, 500, 1000 ]
+  },
+  "penetrateUnlock": {
+    "cost": 2000
   }
 }

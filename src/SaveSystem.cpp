@@ -8,11 +8,12 @@ bool SaveSystem::Save(const GameData& gameData) {
 	
 	// 保存する永続の値をJSONに詰める
 	nlohmann::json j;
-	j["currency"]    = gameData.GetCurrency();
-	j["highScore"]   = gameData.GetHighScore();
-	j["hpLevel"]     = gameData.GetHpLevel();
-	j["shotLevel"]   = gameData.GetShotLevel();
-	j["attackLevel"] = gameData.GetAttackLevel();
+	j["currency"]        = gameData.GetCurrency();
+	j["highScore"]       = gameData.GetHighScore();
+	j["hpLevel"]         = gameData.GetHpLevel();
+	j["shotLevel"]       = gameData.GetShotLevel();
+	j["attackLevel"]     = gameData.GetAttackLevel();
+	j["penetrateUnlocked"] = gameData.IsPenetrateUnlocked();
 
 	// 書き込みモードで開く(既存ファイルは上書き)
 	std::ofstream file(SAVE_FILE);
@@ -46,7 +47,8 @@ bool SaveSystem::Load(GameData& gameData) {
 		int hpLevel     = j.value("hpLevel", 0);
 		int shotLevel   = j.value("shotLevel", 0);
 		int attackLevel = j.value("attackLevel", 0);
-		gameData.RestoreSaveData(highScore, currency, hpLevel, shotLevel, attackLevel);
+		bool penetrateUnlocked = j.value("penetrateUnlocked", false);
+		gameData.RestoreSaveData(highScore, currency, hpLevel, shotLevel, attackLevel, penetrateUnlocked);
 
 		return true;
 	}
