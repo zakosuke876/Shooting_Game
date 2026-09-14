@@ -49,6 +49,9 @@ private:
 	// 発射後にタイマーを0へ戻し、次の間隔まで撃てなくする
 	void ResetTimer() { shotTimer = 0; }
 
+	// 無敵中か
+	bool IsInvincible() const { return invincibleTimer > 0; }
+
 	float x = GameConfig::SCREEN_WIDTH / 2.0f;
 	float y = GameConfig::SCREEN_HEIGHT / 2.0f;
 
@@ -91,4 +94,13 @@ private:
 
 	// 自機の半径（描画・当たり判定に使用）
 	static constexpr float HALF_BODY = 16.0f;
+
+	// 無敵の残りフレーム(0で通常・ > 0 で無敵)
+	int invincibleTimer = 0;
+
+	// 被弾後の無敵時間(フレーム)。90フレーム = 1.5秒
+	static constexpr int INVINCIBLE_TIME = 90;
+
+	// 無敵中の点滅間隔(フレーム)
+	static constexpr int BLINK_TIME = 10;
 };

@@ -9,6 +9,9 @@ void Player::Update(const InputManager& inputManager, BulletManager& bulletManag
 	// 経過フレームを進める。間隔に達したら頭打ち
 	if (shotTimer < SHOT_INTERVAL) shotTimer++;
 
+	// 無敵の残り時間を進める
+	if (invincibleTimer > 0) invincibleTimer--;
+
 	// WASDキーで自機の移動
 	if (inputManager.IsDown(KEY_INPUT_W)) y -= SPEED; // 上移動。DxLibはY軸が下向き
 	if (inputManager.IsDown(KEY_INPUT_S)) y += SPEED; // 下移動
@@ -23,15 +26,24 @@ void Player::Update(const InputManager& inputManager, BulletManager& bulletManag
 
 void Player::Draw() const {
 
-	DrawCircle(static_cast<int>(x), static_cast<int>(y), static_cast<int>(HALF_BODY), GetColor(255, 255, 255), TRUE);
-
 	// 画面下に残HP表示
 	DrawFormatString(300, 700, GetColor(255, 255, 255), "残HP : %d", hp);
+	
+	// 無敵中はBLINK_TIMEごとに点滅
+	if (IsInvincible() && (invincibleTimer / BLINK_TIME) % 2 == 0) return;
+
+	DrawCircle(static_cast<int>(x), static_cast<int>(y), static_cast<int>(HALF_BODY), GetColor(255, 255, 255), TRUE);
 }
 
 void Player::TakeDamage(int damage) {
 
+	// 無敵中はダメージを無効化
+	if (IsInvincible()) return;
+
 	hp -= damage;
+
+	// 無敵開始
+	invincibleTimer = INVINCIBLE_TIME;
 }
 
 // 強化レベルから最大HPを決める(基準 + レベル×増分)
