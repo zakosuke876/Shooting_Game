@@ -4,8 +4,10 @@
 #include "MasterData.h"
 #include "DxLib.h"
 
+// このcpp内だけで使う変換関数
 namespace {
 	
+	// 装備状態を弾の挙動へ変換する
 	PlayerBulletPattern ToBulletPattern(GameData::CurrentAttackBullet bullet) {
 
 		switch (bullet)
@@ -28,6 +30,8 @@ Scene BattleScene::Update(const InputManager& inputManager, GameData& gameData, 
 		player.ApplyHpLevel(gameData.GetHpLevel());
 		player.ApplyShotLevel(gameData.GetShotLevel());
 		player.ApplyAttackLevel(gameData.GetAttackLevel());
+
+		// 装備中の弾の種類を変換して自機に反映する
 		player.ApplyBulletPattern(ToBulletPattern(gameData.GetAttackBullet()));
 		isInitialized = true;
 	}
