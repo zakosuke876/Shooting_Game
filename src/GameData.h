@@ -4,6 +4,13 @@
 class GameData {
 public:
 
+	// 現在装備しているプレイヤー弾の種類
+	enum class CurrentAttackBullet {
+		Straight,  // 直進弾
+		Penetrate, // 貫通弾
+		Count      // 末尾
+	};
+
 	void AddScore(int amount);
 	void ResetScore();
 
@@ -12,6 +19,9 @@ public:
 
 	// セーブデータから永続値を復元する
 	void RestoreSaveData(int savedHighScore, int savedCurrency, int savedHpLevel, int savedShotLevel, int savedAttackLevel, bool savedPenetrateUnlocked);
+
+	// 装備中の弾を次の解放済みの種類へ切り替える
+	void SetBullet();
 
 	// HP強化を購入する。通貨が足りていれば消費してレベルを上げ、成否を返す
 	bool BuyHpUpgrade(int cost);
@@ -32,8 +42,15 @@ public:
 	int GetShotLevel() const { return shotLevel; }
 	int GetAttackLevel() const { return attackLevel; }
 	bool IsPenetrateUnlocked() const { return penetrateUnlocked; }
+	CurrentAttackBullet GetAttackBullet() const { return attackBullet; }
 
 private:
+
+	// 弾のタイプを保持する(デフォルトは直進弾)
+	CurrentAttackBullet attackBullet = CurrentAttackBullet::Straight;
+
+	// 指定した弾が解放済みか
+	bool IsBulletUnlocked(CurrentAttackBullet bullet) const;
 
 	// 今回のプレイのスコア（保存しない）
 	int score = 0;
