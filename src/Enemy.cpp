@@ -85,8 +85,8 @@ void Enemy::UpdateMovement(Random& random) {
 		if (moveWaitTimer >= WAIT_DURATION)
 		{
 			// 次の目標を1つ抽選して移動へ
-			targetPosX = random.GetRandomNum(static_cast<int>(RADIUS), GameConfig::SCREEN_WIDTH - static_cast<int>(RADIUS));
-			targetPosY = random.GetRandomNum(static_cast<int>(RADIUS), MOVE_AREA_BOTTOM);
+			targetPosX = static_cast<float>(random.GetRandomNum(static_cast<int>(RADIUS), GameConfig::SCREEN_WIDTH - static_cast<int>(RADIUS)));
+			targetPosY = static_cast<float>(random.GetRandomNum(static_cast<int>(RADIUS), MOVE_AREA_BOTTOM));
 			moveState = MoveState::Moving;
 		}
 	}
@@ -129,9 +129,9 @@ EnemyStats Enemy::GetEnemyStats(EnemyType type) {
 	switch (type)
 	{
 		// EnemyStats{ hp, damage, shotInterval, score, speed }
-		case EnemyType::Straight: return EnemyStats{ 3, 1, 60, 100, 3.0f };
-		case EnemyType::Chaser:   return EnemyStats{ 2, 1, 70, 200, 5.0f };
-		case EnemyType::Bouncer:  return EnemyStats{ 4, 1, 90, 300, 4.0f };
+		case EnemyType::Straight: return EnemyStats{ 10, 1, 60, 100, 3.0f };
+		case EnemyType::Chaser:   return EnemyStats{ 15, 1, 70, 200, 5.0f };
+		case EnemyType::Bouncer:  return EnemyStats{ 15, 1, 90, 300, 4.0f };
 		default:                  return EnemyStats{ 3, 1, 60, 100, 3.0f };
 	}
 }

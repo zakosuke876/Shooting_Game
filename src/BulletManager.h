@@ -26,7 +26,7 @@ private:
 	static constexpr float ANGLE_STEP_DEG = 30.0f;
 
 	// 弾速
-	static constexpr float SPEED = 5.0f;
+	static constexpr float SPEED = 20.0f;
 
 	// 度→ラジアン変換に使う
 	static constexpr float PI = 3.14159265f;

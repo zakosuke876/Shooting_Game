@@ -60,8 +60,8 @@ void Boss::UpdateMovement(Random& random) {
 		if (moveWaitTimer >= WAIT_DURATION)
 		{
 			// 次の目標を1つ抽選して移動へ
-			targetPosX = random.GetRandomNum(static_cast<int>(RADIUS), GameConfig::SCREEN_WIDTH - static_cast<int>(RADIUS));
-			targetPosY = random.GetRandomNum(MOVE_AREA_TOP + static_cast<int>(RADIUS), MOVE_AREA_BOTTOM - static_cast<int>(RADIUS));
+			targetPosX = static_cast<float>(random.GetRandomNum(static_cast<int>(RADIUS), GameConfig::SCREEN_WIDTH - static_cast<int>(RADIUS)));
+			targetPosY = static_cast<float>(random.GetRandomNum(MOVE_AREA_TOP + static_cast<int>(RADIUS), MOVE_AREA_BOTTOM - static_cast<int>(RADIUS)));
 			moveState = MoveState::Moving;
 		}
 	}

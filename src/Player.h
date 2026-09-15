@@ -66,8 +66,8 @@ private:
 	// 前回発射からの経過フレーム。SHOT_INTERVALに達すると撃てる
 	int shotTimer = 0;
 
-	// 発射間隔(フレーム)。小さいほど連射が速い(60 / 3 ＝ 約3発/秒)
-	static constexpr int SHOT_INTERVAL = 60 / 3;
+	// 発射間隔(フレーム)。小さいほど連射が速い(60 / 10 ＝ 約10発/秒)
+	static constexpr int SHOT_INTERVAL = 60 / 10;
 
 	// 強化無しの初期発射数(1発＝直進のみ)
 	static constexpr int BASE_SHOT_COUNT = 1;

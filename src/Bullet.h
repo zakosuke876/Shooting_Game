@@ -55,8 +55,8 @@ private:
 	// (発射直後から当てられるようにNEXT_HIT_TIMEで開始)
 	int lastHitTimer = NEXT_HIT_TIME;
 
-	// 再度攻撃が当たるまでの時間(10フレーム)
-	static constexpr int NEXT_HIT_TIME = 10;
+	// 再度攻撃が当たるまでの時間(3フレーム)
+	static constexpr int NEXT_HIT_TIME = 3;
 
 	static constexpr float RADIUS = 5.0f;
 };
