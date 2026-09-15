@@ -11,6 +11,9 @@ void Bullet::Shoot(float startX, float startY, float startVX, float startVY, Pla
 	y = startY;
 	vX = startVX;
 	vY = startVY;
+
+	// 再利用の弾も即ヒット可能で開始
+	lastHitTimer = NEXT_HIT_TIME;
 	bulletPattern = pattern;
 	attack = startAttack;
 }
@@ -18,6 +21,8 @@ void Bullet::Shoot(float startX, float startY, float startVX, float startVY, Pla
 void Bullet::Update() {
 
 	if (!isActive) return;
+
+	if (lastHitTimer < NEXT_HIT_TIME) lastHitTimer++;
 
 	x += vX;
 	y += vY;

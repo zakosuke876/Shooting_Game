@@ -28,6 +28,9 @@ void CollisionSystem::CheckBossCollision(BulletManager& bulletManager, Player& p
 
 		if (IsCircleHit(b.GetX(), b.GetY(), b.GetRadius(), boss.GetX(), boss.GetY(), boss.GetRadius()))
 		{
+			// 貫通は間隔中だけ飛ばす
+			if (b.GetType() == PlayerBulletPattern::Penetrate && !b.IsAttackHit()) continue;
+
 			// 弾の攻撃力分ダメージ
 			boss.TakeDamage(b.GetAttack());
 
@@ -35,6 +38,10 @@ void CollisionSystem::CheckBossCollision(BulletManager& bulletManager, Player& p
 			if (b.GetType() != PlayerBulletPattern::Penetrate)
 			{
 				b.Deactivate();
+			}
+			else
+			{
+				b.ResetAttackTimer();
 			}
 		}
 	}
@@ -76,13 +83,19 @@ int CollisionSystem::CheckBulletEnemyCollision(BulletManager& bulletManager, Ene
 	{
 		if (!b.IsActive()) continue;
 
+		// 当てたフレームだけ間隔を始める
+		bool hasHit = false;
+
 		for (auto& e : enemyManager.GetEnemies())
 		{
 			if (!e.IsActive()) continue;
 
-			// 弾は消し、敵はHPを減らす（即死させない）。HP0で撃破しスコア加算
+			// 通常弾は消す／貫通弾は消さずタイマーで多段ヒットを防ぐ
 			if (IsCircleHit(b.GetX(), b.GetY(), b.GetRadius(), e.GetX(), e.GetY(), e.GetRadius()))
 			{
+				// 貫通は間隔中だけ飛ばす
+				if (b.GetType() == PlayerBulletPattern::Penetrate && !b.IsAttackHit()) continue;
+
 				e.TakeDamage(b.GetAttack());
 
 				if (e.IsDead())
@@ -101,8 +114,15 @@ int CollisionSystem::CheckBulletEnemyCollision(BulletManager& bulletManager, Ene
 					// 1回当たったら終了
 					break;
 				}
+				else
+				{
+					hasHit = true;
+				}
 			}
 		}
+
+		// 内側ループを抜けて1回だけ 同フレームで重なる複数敵には全部ダメージが入る
+		if (b.GetType() == PlayerBulletPattern::Penetrate && hasHit) b.ResetAttackTimer();
 	}
 
 	return scoreEarned;
