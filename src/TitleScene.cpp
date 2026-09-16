@@ -1,6 +1,7 @@
 ﻿#include "TitleScene.h"
 #include "InputManager.h"
 #include "MasterData.h"
+#include "GameConfig.h"
 #include "DrawUtil.h"
 #include "Color.h"
 #include "DxLib.h"
@@ -49,7 +50,7 @@ void TitleScene::Draw(const GameData& gameData, const MasterData& masterData) co
 	}
 
 	// 既定サイズへ戻し他シーンへ影響させない
-	SetFontSize(16);
+	SetFontSize(GameConfig::BASE_FONT_SIZE);
 }
 
 // num = 描く項目、selected = それが選択中か。numでラベル・selectedで色を決める

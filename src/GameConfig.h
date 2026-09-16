@@ -11,4 +11,7 @@ namespace GameConfig{
 
 	// ウィンドウタイトル
 	constexpr const char* WINDOW_TITLE = "Shooting";
+
+	// 基準フォントサイズ
+	constexpr int BASE_FONT_SIZE = 16;
 }

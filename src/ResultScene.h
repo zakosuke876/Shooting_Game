@@ -17,6 +17,15 @@ public:
 
 private:
 
+	// 見出し"RESULT"
+	static constexpr int TITLE_LABEL_Y = 200;
+	static constexpr int TITLE_FONT_SIZE = 32;
 
+	// 情報行(スコア/ハイスコア/コイン)。BASE_Yを起点にSPACE刻みで並べる
+	static constexpr int INFO_BASE_Y = 450;
+	static constexpr int INFO_SPACE = 50;
+	static constexpr int INFO_FONT_SIZE = 20;
 
+	// 操作ガイドのY座標
+	static constexpr int GUIDE_BASE_Y = 650;
 };

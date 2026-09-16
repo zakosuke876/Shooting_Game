@@ -2,6 +2,9 @@
 #include "InputManager.h"
 #include "GameData.h"
 #include "MasterData.h"
+#include "GameConfig.h"
+#include "DrawUtil.h"
+#include "Color.h"
 #include "DxLib.h"
 
 Scene ResultScene::Update(const InputManager& inputManager, GameData& gameData, const MasterData& masterData, Random& random) {
@@ -12,13 +15,19 @@ Scene ResultScene::Update(const InputManager& inputManager, GameData& gameData, 
 
 void ResultScene::Draw(const GameData& gameData, const MasterData& masterData) const {
 
-	DrawString(600, 300, "Result", GetColor(255, 255, 255));
+	// 見出し
+	SetFontSize(TITLE_FONT_SIZE);
+	DrawStringCentered(TITLE_LABEL_Y, "RESULT", ColorWhite());
 
-	DrawString(600, 650, "Press SPACE", GetColor(255, 255, 255));
+	// 情報行
+	SetFontSize(INFO_FONT_SIZE);
+	DrawFormatStringCentered(INFO_BASE_Y + (INFO_SPACE * 0), ColorWhite(), "SCORE:%d", gameData.GetScore());
 
-	DrawFormatString(600, 400, GetColor(255, 255, 255), "SCORE:%d", gameData.GetScore());
+	DrawFormatStringCentered(INFO_BASE_Y + (INFO_SPACE * 1), ColorWhite(), "HIGHSCORE:%d", gameData.GetHighScore());
 
-	DrawFormatString(600, 500, GetColor(255, 255, 255), "HIGHSCORE:%d", gameData.GetHighScore());
+	DrawFormatStringCentered(INFO_BASE_Y + (INFO_SPACE * 2), ColorWhite(), "COIN:%d", gameData.GetCurrency());
 
-	DrawFormatString(600, 600, GetColor(255, 255, 255), "COIN:%d", gameData.GetCurrency());
+	// 基底サイズへ戻す
+	SetFontSize(GameConfig::BASE_FONT_SIZE);
+	DrawStringCentered(GUIDE_BASE_Y, "PRESS SPACE", ColorWhite());
 }
