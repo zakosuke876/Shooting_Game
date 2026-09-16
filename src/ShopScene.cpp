@@ -3,6 +3,7 @@
 #include "InputManager.h"
 #include "GameData.h"
 #include "MasterData.h"
+#include "Color.h"
 #include "DxLib.h"
 
 // ショップ操作：↑↓で項目選択、Enterで購入、SPACEでタイトルへ戻る
@@ -161,7 +162,7 @@ void ShopScene::DrawItemRow(ShopItem item, int y, bool selected, const GameData&
 
 	UpgradeCategory category = GetCategory(item);
 
-	int color = selected ? GetColor(255, 255, 0) : GetColor(255, 255, 255);
+	int color = SelectColor(selected);
 
 	// カテゴリで表示を出し分け
 	switch (category)

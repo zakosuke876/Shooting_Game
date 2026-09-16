@@ -2,6 +2,7 @@
 #include "InputManager.h"
 #include "MasterData.h"
 #include "DrawUtil.h"
+#include "Color.h"
 #include "DxLib.h"
 
 Scene TitleScene::Update(const InputManager& inputManager, GameData& gameData, const MasterData& masterData, Random& random) {
@@ -71,7 +72,7 @@ void TitleScene::DrawMenuRow(int num, int y, bool selected) const {
 			break;
 	}
 
-	int color = selected ? GetColor(255, 255, 0) : GetColor(255, 255, 255);
+	int color = SelectColor(selected);
 
 	DrawStringCentered(y, name, color);
 }
