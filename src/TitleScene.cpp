@@ -13,7 +13,7 @@ Scene TitleScene::Update(const InputManager& inputManager, GameData& gameData, c
 void TitleScene::Draw(const GameData& gameData, const MasterData& masterData) const {
 
 	SetFontSize(32);
-	DrawStringCentered(300, "TITLE", GetColor(255, 255, 255));
+	DrawStringCentered(300, "タイトル", GetColor(255, 255, 255));
 
 	SetFontSize(20);
 	DrawStringCentered(650, "Press SPACE", GetColor(255, 255, 255));
