@@ -22,9 +22,6 @@ Scene ShopScene::Update(const InputManager& inputManager, GameData& gameData, co
 	}
 
 	// Enterキーで選択中の項目を購入
-	//if (inputManager.IsPressed(KEY_INPUT_RETURN)) BuySelected(gameData, masterData);
-
-	// Enterキーで選択中の項目を購入
 	if (inputManager.IsPressed(KEY_INPUT_RETURN)) BuyOrEquip(gameData, masterData);
 
 	// Spaceでタイトルへ

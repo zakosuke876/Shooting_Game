@@ -6,18 +6,72 @@
 
 Scene TitleScene::Update(const InputManager& inputManager, GameData& gameData, const MasterData& masterData, Random& random) {
 
-	if (inputManager.IsPressed(KEY_INPUT_SPACE)) return Scene::Battle;
+	const int itemCount = static_cast<int>(MenuButton::Count);
+
+	if (inputManager.IsPressed(KEY_INPUT_UP))
+	{
+		currentIndex = (currentIndex - 1 + itemCount) % itemCount;
+	}
+
+	if (inputManager.IsPressed(KEY_INPUT_DOWN))
+	{
+		currentIndex = (currentIndex + 1) % itemCount;
+	}
+
+	// 決定時、選択中の項目に応じた遷移先を返す
+	if (inputManager.IsPressed(KEY_INPUT_RETURN))
+	{
+		switch (static_cast<MenuButton>(currentIndex))
+		{
+			case MenuButton::Play: return Scene::Battle;
+			case MenuButton::Shop: return Scene::Shop;
+		}
+	}
+
+	// 未決定のフレームはタイトルに留まる
 	return Scene::Title;
 }
 
 void TitleScene::Draw(const GameData& gameData, const MasterData& masterData) const {
 
+	const int buttonCount = static_cast<int>(MenuButton::Count);
+
 	SetFontSize(32);
-	DrawStringCentered(300, "タイトル", GetColor(255, 255, 255));
+	DrawStringCentered(TITLE_LABEL_Y, TITLE_LABEL, GetColor(255, 255, 255));
 
 	SetFontSize(20);
-	DrawStringCentered(650, "Press SPACE", GetColor(255, 255, 255));
+
+	// 各項目を1行ずつ、選択中(i == currentIndex)を強調して描画
+	for (int i = 0; i < buttonCount; i++)
+	{
+		DrawMenuRow(i, MENU_BUTTON_Y + (MENU_SPACE * i), i == currentIndex);
+	}
 
 	// 既定サイズへ戻し他シーンへ影響させない
 	SetFontSize(16);
+}
+
+// num = 描く項目、selected = それが選択中か。numでラベル・selectedで色を決める
+void TitleScene::DrawMenuRow(int num, int y, bool selected) const {
+
+	const char* name = "";
+
+	switch (static_cast<MenuButton>(num))
+	{
+		case MenuButton::Play:
+			
+			name = "PLAY";
+
+				break;
+
+		case MenuButton::Shop:
+
+			name = "SHOP";
+
+			break;
+	}
+
+	int color = selected ? GetColor(255, 255, 0) : GetColor(255, 255, 255);
+
+	DrawStringCentered(y, name, color);
 }

@@ -41,6 +41,7 @@ private:
 
 	const char* BulletName(const GameData& gameData) const;
 
+	// 選択中の項目
 	int currentIndex = 0;
 
 	static constexpr int ITEM_X = 200;

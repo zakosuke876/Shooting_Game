@@ -16,6 +16,23 @@ public:
 
 private:
 
+	void DrawMenuRow(int num, int y, bool selected) const;
 
+	// タイトルのメニュー項目
+	enum class MenuButton {
+		Play,
+		Shop,
+		Count // 末尾(項目数)
+	};
 
+	// 選択中のメニュー項目
+	int currentIndex = 0;
+
+	static constexpr const char* TITLE_LABEL = "TITLE";
+
+	static constexpr int TITLE_LABEL_Y = 200;
+
+	static constexpr int MENU_BUTTON_Y = 400;
+
+	static constexpr int MENU_SPACE = 50;
 };
