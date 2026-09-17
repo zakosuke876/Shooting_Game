@@ -15,9 +15,11 @@ Scene ResultScene::Update(const InputManager& inputManager, GameData& gameData, 
 
 void ResultScene::Draw(const GameData& gameData, const MasterData& masterData) const {
 
+	const char* title = (gameData.GetResult() == GameData::GameResult::Clear) ? "GAME CLEAR" : "GAME OVER";
+
 	// 見出し
 	SetFontSize(TITLE_FONT_SIZE);
-	DrawStringCentered(TITLE_LABEL_Y, "RESULT", ColorWhite());
+	DrawStringCentered(TITLE_LABEL_Y, title, ColorWhite());
 
 	// 情報行
 	SetFontSize(INFO_FONT_SIZE);

@@ -93,20 +93,22 @@ void BattleScene::UpdateEntities(const InputManager& inputManager, Random& rando
 // 死亡判定は当たり判定の結果を見るため、Updateの末尾で呼ぶ
 Scene BattleScene::JudgeResult(GameData& gameData) {
 
-	// ボス撃破でクリア。ボーナス加算と精算をしてリザルトへ
+	// ボス撃破でクリア。ボーナス加算・精算をし、結果を記録してリザルトへ
 	if (currentPhase == BattlePhase::Boss && boss.IsDead())
 	{
 		currentPhase = BattlePhase::Clear;
 		gameData.AddScore(BOSS_CLEAR_BONUS);
 		gameData.SettleScore();
+		gameData.SetResult(GameData::GameResult::Clear);
 		return Scene::Result;
 	}
 
-	// HPが0以下になったらリザルトへ遷移
+	// 自機志望でゲームオーバー。清算し、結果を記録してリザルトへ
 	if (player.IsDead())
 	{
 		// スコアを通貨に換算し、ハイスコアを更新
 		gameData.SettleScore();
+		gameData.SetResult(GameData::GameResult::Over);
 		return Scene::Result;
 	}
 

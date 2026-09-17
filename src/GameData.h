@@ -11,6 +11,12 @@ public:
 		Count      // 末尾
 	};
 
+	// プレイ結果。BattleSceneが記録、ResultSceneが見出しの出し分けに使う
+	enum class GameResult {
+		Clear, // ボス撃破
+		Over   // 自機死亡
+	};
+
 	void AddScore(int amount);
 	void ResetScore();
 
@@ -43,6 +49,8 @@ public:
 	int GetAttackLevel() const { return attackLevel; }
 	bool IsPenetrateUnlocked() const { return penetrateUnlocked; }
 	CurrentAttackBullet GetAttackBullet() const { return attackBullet; }
+	GameResult GetResult() const { return result; }
+	void SetResult(GameResult gameResult) { result = gameResult; }
 
 private:
 
@@ -75,4 +83,7 @@ private:
 
 	// 貫通弾が解放済みか(永続・JSONに保存)
 	bool penetrateUnlocked = false;
+
+	// プレイ結果。初期値はOver
+	GameResult result = GameResult::Over;
 };
