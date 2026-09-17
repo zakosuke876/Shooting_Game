@@ -3,24 +3,38 @@
 #include "InputManager.h"
 #include "GameData.h"
 #include "MasterData.h"
+#include "DrawUtil.h"
 #include "Color.h"
 #include "DxLib.h"
 
 // ショップ操作：↑↓で項目選択、Enterで購入、SPACEでタイトルへ戻る
 Scene ShopScene::Update(const InputManager& inputManager, GameData& gameData, const MasterData& masterData, Random& random) {
 
-	const int itemCount = static_cast<int>(ShopItem::Count);
-
-	// ↑↓でカーソル移動。端で反対側へループ
+	// ↑↓行移動 / ←→列移動
 	if (inputManager.IsPressed(KEY_INPUT_UP))
 	{
-		currentIndex = (currentIndex - 1 + itemCount) % itemCount;
+		currentRow--;
 	}
 
 	if (inputManager.IsPressed(KEY_INPUT_DOWN))
 	{
-		currentIndex = (currentIndex + 1) % itemCount;
+		currentRow++;
 	}
+
+	if (inputManager.IsPressed(KEY_INPUT_LEFT))
+	{
+		currentCol--;
+		currentCol = std::clamp(currentCol, 0, ColCount() - 1);
+	}
+
+	if (inputManager.IsPressed(KEY_INPUT_RIGHT))
+	{
+		currentCol++;
+		currentCol = std::clamp(currentCol, 0, ColCount() - 1);
+	}
+
+	// 上下のはみだしと、短い列へ移った際のはみだしもまとめてクランプする
+	currentRow = std::clamp(currentRow, 0, RowCount(currentCol) - 1);
 
 	// Enterキーで選択中の項目を購入
 	if (inputManager.IsPressed(KEY_INPUT_RETURN)) BuyOrEquip(gameData, masterData);
@@ -33,77 +47,83 @@ Scene ShopScene::Update(const InputManager& inputManager, GameData& gameData, co
 // 選択中の項目を、種類ごとに振り分けて購入する（最大レベル未満の時のみ）
 void ShopScene::BuySelected(GameData& gameData, const MasterData& masterData) {
 
-	switch (static_cast<ShopItem>(currentIndex))
+	switch (ItemAt(currentCol, currentRow))
 	{
-	case ShopItem::Hp:
-	{
-		int hpLevel = gameData.GetHpLevel();
-
-		// 最大レベル未満の時だけ購入
-		if (!masterData.IsHpMaxed(hpLevel))
+		case ShopItem::Hp:
 		{
-			gameData.BuyHpUpgrade(masterData.GetHpCost(hpLevel));
+			int hpLevel = gameData.GetHpLevel();
+
+			// 最大レベル未満の時だけ購入
+			if (!masterData.IsHpMaxed(hpLevel))
+			{
+				gameData.BuyHpUpgrade(masterData.GetHpCost(hpLevel));
+			}
+
+			break;
 		}
 
-		break;
-	}
-
-	case ShopItem::ShotCount:
-	{
-		int shotLevel = gameData.GetShotLevel();
-
-		// 最大レベル未満の時だけ購入
-		if (!masterData.IsShotMaxed(shotLevel))
+		case ShopItem::ShotCount:
 		{
-			gameData.BuyShotUpgrade(masterData.GetShotCost(shotLevel));
+			int shotLevel = gameData.GetShotLevel();
+
+			// 最大レベル未満の時だけ購入
+			if (!masterData.IsShotMaxed(shotLevel))
+			{
+				gameData.BuyShotUpgrade(masterData.GetShotCost(shotLevel));
+			}
+
+			break;
 		}
 
-		break;
-	}
-
-	case ShopItem::Attack:
-	{
-		int attackLevel = gameData.GetAttackLevel();
-
-		// 最大レベル未満の時だけ購入
-		if (!masterData.IsAttackMaxed(attackLevel))
+		case ShopItem::Attack:
 		{
-			gameData.BuyAttackUpgrade(masterData.GetAttackCost(attackLevel));
+			int attackLevel = gameData.GetAttackLevel();
+
+			// 最大レベル未満の時だけ購入
+			if (!masterData.IsAttackMaxed(attackLevel))
+			{
+				gameData.BuyAttackUpgrade(masterData.GetAttackCost(attackLevel));
+			}
+
+			break;
 		}
 
-		break;
-	}
-
-	case ShopItem::Penetrate:
-	{
-		// 解放済みでない時だけ購入
-		if (!gameData.IsPenetrateUnlocked())
+		case ShopItem::Penetrate:
 		{
-			gameData.BuyPenetrateUnlock(masterData.GetPenetrateCost());
+			// 解放済みでない時だけ購入
+			if (!gameData.IsPenetrateUnlocked())
+			{
+				gameData.BuyPenetrateUnlock(masterData.GetPenetrateCost());
+			}
+	
+			break;
 		}
-
-		break;
-	}
-
-	default:
-
-		break;
+	
+		default:
+	
+			break;
 	}
 }
 
 void ShopScene::Draw(const GameData& gameData, const MasterData& masterData) const {
 
-	const int itemCount = static_cast<int>(ShopItem::Count);
-
 	DrawFormatString(600, 350, GetColor(255, 255, 255), "COIN: %d", gameData.GetCurrency());
 
-	for (int i = 0; i < itemCount; i++)
+	// 外 = 列、内 = 行。列ごとに見出しを描き、各セルを配置。選択中(col/row一致)だけ強調色にする
+	for (int col = 0; col < ColCount(); col++)
 	{
-		DrawItemRow(static_cast<ShopItem>(i), ITEM_BASE_Y + i * ITEM_ROW_HEIGHT, i == currentIndex, gameData, masterData);
+		int colX = COL_BASE_X + (col * COL_WIDTH);
+
+		DrawString(colX, SECTION_Y, ColTitle(col), ColorWhite());
+
+		for (int row = 0; row < RowCount(col); row++)
+		{
+			DrawItemRow(ItemAt(col, row), colX, ITEM_BASE_Y + (row * ITEM_ROW_HEIGHT), col == currentCol && row == currentRow, gameData, masterData);
+		}
 	}
 }
 
-void ShopScene::DrawItemRow(ShopItem item, int y, bool selected, const GameData& gameData, const MasterData& masterData) const {
+void ShopScene::DrawItemRow(ShopItem item, int x, int y, bool selected, const GameData& gameData, const MasterData& masterData) const {
 
 	const char* name = "";
 	int level = 0;
@@ -171,11 +191,11 @@ void ShopScene::DrawItemRow(ShopItem item, int y, bool selected, const GameData&
 		{
 			if (maxed)
 			{
-				DrawFormatString(ITEM_X, y, color, "%s Lv:%d MAX", name, level);
+				DrawFormatString(x, y, color, "%s Lv:%d MAX", name, level);
 			}
 			else
 			{
-				DrawFormatString(ITEM_X, y, color, "%s Lv:%d (cost %d)", name, level, cost);
+				DrawFormatString(x, y, color, "%s Lv:%d (cost %d)", name, level, cost);
 			}
 
 			break;
@@ -185,11 +205,11 @@ void ShopScene::DrawItemRow(ShopItem item, int y, bool selected, const GameData&
 		{
 			if (unlocked)
 			{
-				DrawFormatString(ITEM_X, y, color, "%s UNLOCKED", name);
+				DrawFormatString(x, y, color, "%s UNLOCKED", name);
 			}
 			else
 			{
-				DrawFormatString(ITEM_X, y, color, "%s (cost %d)", name, cost);
+				DrawFormatString(x, y, color, "%s (cost %d)", name, cost);
 			}
 
 			break;
@@ -197,7 +217,7 @@ void ShopScene::DrawItemRow(ShopItem item, int y, bool selected, const GameData&
 
 		case UpgradeCategory::Equip:
 
-			DrawFormatString(ITEM_X, y, color, "%s: %s", name, BulletName(gameData));
+			DrawFormatString(x, y, color, "%s: %s", name, BulletName(gameData));
 	}	
 }
 
@@ -217,7 +237,7 @@ ShopScene::UpgradeCategory ShopScene::GetCategory(ShopItem item) const {
 
 void ShopScene::BuyOrEquip(GameData& gameData, const MasterData& masterData) {
 
-	UpgradeCategory category = GetCategory(static_cast<ShopItem>(currentIndex));
+	UpgradeCategory category = GetCategory(ItemAt(currentCol, currentRow));
 
 	switch (category)
 	{
@@ -253,4 +273,24 @@ const char* ShopScene::BulletName(const GameData& gameData) const {
 		case GameData::CurrentAttackBullet::Penetrate: return "PENETRATE";
 		default:                                       return "";
 	}
+}
+
+ShopScene::ShopItem ShopScene::ItemAt(int col, int row) const {
+
+	return COLUMNS[col].items[row];
+}
+
+int ShopScene::ColCount() const {
+
+	return static_cast<int>(std::size(COLUMNS));
+}
+
+int ShopScene::RowCount(int col) const {
+
+	return COLUMNS[col].count;
+}
+
+const char* ShopScene::ColTitle(int col) const {
+
+	return COLUMNS[col].title;	
 }
