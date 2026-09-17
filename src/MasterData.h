@@ -52,6 +52,9 @@ public:
 	// 貫通弾アンロックのコストを返す(アンロックは単価1つ・レベル表ではない)
 	int GetPenetrateCost() const { return penetrateCost; }
 
+	// 追尾弾アンロックのコストを返す(アンロックは単価1つ・レベル表ではない)
+	int GetHomingCost() const { return homingCost; }
+
 private:
 
 	// レベル別のHP強化コスト表（upgrades.jsonから読み込む）
@@ -65,6 +68,9 @@ private:
 
 	// 貫通弾アンロックのコスト(upgrades.jsonから読み込む)
 	int penetrateCost = 0;
+
+	// 追尾弾アンロックのコスト(upgrades.jsonから読み込む)
+	int homingCost = 0;
 
 	static constexpr const char* MASTER_FILE = "upgrades.json";
 };

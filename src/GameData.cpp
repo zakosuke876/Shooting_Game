@@ -17,14 +17,15 @@ void GameData::SettleScore() {
 	currency += score / SCORE_TO_CURRENCY;
 }
 
-void GameData::RestoreSaveData(int savedHighScore, int savedCurrency, int savedHpLevel, int savedShotLevel, int savedAttackLevel, bool savedPenetrateUnlocked) {
+void GameData::RestoreSaveData(int savedHighScore, int savedCurrency, int savedHpLevel, int savedShotLevel, int savedAttackLevel, bool savedPenetrateUnlocked, bool savedHomingUnlocked) {
 
-	highScore = savedHighScore;
-	currency  = savedCurrency;
-	hpLevel   = savedHpLevel;
-	shotLevel = savedShotLevel;
-	attackLevel = savedAttackLevel;
+	highScore         = savedHighScore;
+	currency          = savedCurrency;
+	hpLevel           = savedHpLevel;
+	shotLevel         = savedShotLevel;
+	attackLevel       = savedAttackLevel;
 	penetrateUnlocked = savedPenetrateUnlocked;
+	homingUnlocked    = savedHomingUnlocked;
 }
 
 // 装備中の弾を次の解放済みの種類へ切り替える
@@ -58,6 +59,7 @@ bool GameData::IsBulletUnlocked(CurrentAttackBullet bullet) const {
 	{
 		case CurrentAttackBullet::Straight:  return true;
 		case CurrentAttackBullet::Penetrate: return penetrateUnlocked;
+		case CurrentAttackBullet::Homing:    return homingUnlocked;
 		default:                             return false;
 	}
 }
@@ -103,6 +105,18 @@ bool GameData::BuyPenetrateUnlock(int cost) {
 	currency -= cost;
 
 	penetrateUnlocked = true;
+
+	return true;
+}
+
+bool GameData::BuyHomingUnlock(int cost) {
+
+	// 手持ちの通貨残高が足りなければ失敗
+	if (currency < cost) return false;
+
+	currency -= cost;
+
+	homingUnlocked = true;
 
 	return true;
 }

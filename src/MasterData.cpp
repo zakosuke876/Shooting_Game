@@ -57,6 +57,15 @@ bool MasterData::Load() {
 			WriteLog("MasterData::Load - penetrateUnlock なし(貫通アンロックなしで続行)");
 		}
 
+		if (j.contains("homingUnlock"))
+		{
+			homingCost = j["homingUnlock"]["cost"].get<int>();
+		}
+		else
+		{
+			WriteLog("MasterData::Load - homingUnlock なし(追尾アンロックなしで続行)");
+		}
+
 		return true;
 	}
 	catch (const nlohmann::json::exception& e)

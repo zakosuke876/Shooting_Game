@@ -14,6 +14,7 @@ namespace {
 		{
 			case GameData::CurrentAttackBullet::Straight:  return PlayerBulletPattern::Straight;
 			case GameData::CurrentAttackBullet::Penetrate: return PlayerBulletPattern::Penetrate;
+			case GameData::CurrentAttackBullet::Homing:    return PlayerBulletPattern::Homing;
 			default:                                       return PlayerBulletPattern::Straight;
 		}
 	}

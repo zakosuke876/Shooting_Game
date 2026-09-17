@@ -98,7 +98,18 @@ void ShopScene::BuySelected(GameData& gameData, const MasterData& masterData) {
 	
 			break;
 		}
-	
+
+		case ShopItem::Homing:
+		{
+			// 解放済みでない時だけ購入
+			if (!gameData.IsHomingUnlocked())
+			{
+				gameData.BuyHomingUnlock(masterData.GetHomingCost());
+			}
+
+			break;
+		}
+			
 		default:
 	
 			break;
@@ -181,6 +192,14 @@ void ShopScene::DrawItemRow(ShopItem item, int x, int y, bool selected, const Ga
 
 			break;
 
+		case ShopScene::ShopItem::Homing:
+
+			name = "HOMING";
+			unlocked = gameData.IsHomingUnlocked();
+			cost = masterData.GetHomingCost();
+
+			break;
+
 		case ShopScene::ShopItem::Equip:
 
 			name = "BULLET";
@@ -242,6 +261,7 @@ ShopScene::UpgradeCategory ShopScene::GetCategory(ShopItem item) const {
 		case ShopItem::ShotCount: return UpgradeCategory::Level;
 		case ShopItem::Attack:    return UpgradeCategory::Level;
 		case ShopItem::Penetrate: return UpgradeCategory::Unlock;
+		case ShopItem::Homing:    return UpgradeCategory::Unlock;
 		case ShopItem::Equip:     return UpgradeCategory::Equip;
 		default: return UpgradeCategory::Level;
 	}
@@ -283,6 +303,7 @@ const char* ShopScene::BulletName(const GameData& gameData) const {
 	{
 		case GameData::CurrentAttackBullet::Straight:  return "STRAIGHT";
 		case GameData::CurrentAttackBullet::Penetrate: return "PENETRATE";
+		case GameData::CurrentAttackBullet::Homing:    return "HOMING";
 		default:                                       return "";
 	}
 }
@@ -315,6 +336,7 @@ const char* ShopScene::Description(ShopItem item) const {
 		case ShopItem::ShotCount: return "同時発射弾数を増加";
 		case ShopItem::Attack:    return "攻撃力を増加";
 		case ShopItem::Penetrate: return "敵を貫通する弾を解放";
+		case ShopItem::Homing:    return "敵を追尾する弾を解放";
 		case ShopItem::Equip:     return "装備する弾を切り替え";
 		default:                  return "";
 	}
@@ -326,6 +348,7 @@ const char* ShopScene::BulletManual(const GameData& gameData) const {
 	{
 		case GameData::CurrentAttackBullet::Straight:  return "装備中：直進弾";
 		case GameData::CurrentAttackBullet::Penetrate: return "装備中：貫通弾";
+		case GameData::CurrentAttackBullet::Homing:    return "装備中：追尾弾";
 		default:                                       return "";
 	}
 }

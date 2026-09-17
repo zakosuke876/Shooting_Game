@@ -22,6 +22,7 @@ private:
 		ShotCount,
 		Attack,
 		Penetrate,
+		Homing,
 		Equip,
 		Count
 	};
@@ -42,12 +43,12 @@ private:
 	// 各列の項目の実体
 	static constexpr ShopItem COL0_ITEMS[] = { ShopItem::Hp, ShopItem::ShotCount, ShopItem::Attack };
 
-	static constexpr ShopItem COL1_ITEMS[] = { ShopItem::Penetrate, ShopItem::Equip };
+	static constexpr ShopItem COL1_ITEMS[] = { ShopItem::Penetrate, ShopItem::Homing, ShopItem::Equip };
 
 	// レイアウト表。列数 = 要素数、各列の行数 = count
 	static constexpr Column COLUMNS[] = {
 		{ COL0_ITEMS, 3, "強化"},
-		{ COL1_ITEMS, 2, "解放・装備"},
+		{ COL1_ITEMS, 3, "解放・装備"},
 	};
 
 	void BuySelected(GameData& gameData, const MasterData& masterData);
@@ -98,9 +99,5 @@ private:
 
 	// 行間隔
 	static constexpr int ITEM_ROW_HEIGHT = 50;
-
-
-
-	static constexpr int ITEM_X = 200;
 };
 

@@ -10,5 +10,8 @@
   },
   "penetrateUnlock": {
     "cost": 2000
+  },
+  "homingUnlock": {
+    "cost": 5000
   }
 }

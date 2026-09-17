@@ -8,6 +8,7 @@ public:
 	enum class CurrentAttackBullet {
 		Straight,  // 直進弾
 		Penetrate, // 貫通弾
+		Homing,    // 追尾弾
 		Count      // 末尾
 	};
 
@@ -24,7 +25,7 @@ public:
 	void SettleScore();
 
 	// セーブデータから永続値を復元する
-	void RestoreSaveData(int savedHighScore, int savedCurrency, int savedHpLevel, int savedShotLevel, int savedAttackLevel, bool savedPenetrateUnlocked);
+	void RestoreSaveData(int savedHighScore, int savedCurrency, int savedHpLevel, int savedShotLevel, int savedAttackLevel, bool savedPenetrateUnlocked, bool savedHomingUnlocked);
 
 	// 装備中の弾を次の解放済みの種類へ切り替える
 	void SetBullet();
@@ -41,6 +42,9 @@ public:
 	// 貫通弾を解放購入する。未所有かつ通貨が足りる時だけ解放し、成否を返す
 	bool BuyPenetrateUnlock(int cost);
 
+	// 追尾弾を解放購入する。未所有かつ通貨が足りる時だけ解放し、成否を返す
+	bool BuyHomingUnlock(int cost);
+
 	int GetScore() const { return score; }
 	int GetCurrency() const { return currency; }
 	int GetHighScore() const { return highScore; }
@@ -48,6 +52,7 @@ public:
 	int GetShotLevel() const { return shotLevel; }
 	int GetAttackLevel() const { return attackLevel; }
 	bool IsPenetrateUnlocked() const { return penetrateUnlocked; }
+	bool IsHomingUnlocked() const { return homingUnlocked; }
 	CurrentAttackBullet GetAttackBullet() const { return attackBullet; }
 	GameResult GetResult() const { return result; }
 	void SetResult(GameResult gameResult) { result = gameResult; }
@@ -83,6 +88,9 @@ private:
 
 	// 貫通弾が解放済みか(永続・JSONに保存)
 	bool penetrateUnlocked = false;
+
+	// 追尾弾が解放済みか(永続・JSONに保存)
+	bool homingUnlocked = false;
 
 	// プレイ結果。初期値はOver
 	GameResult result = GameResult::Over;
