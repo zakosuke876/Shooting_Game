@@ -70,6 +70,8 @@ private:
 
 	const char* Description(ShopItem item) const;
 
+	const char* BulletManual(const GameData& gameData) const;
+
 	// 選択中の行
 	int currentRow = 0;
 
@@ -87,6 +89,9 @@ private:
 
 	// 説明文
 	static constexpr int DESC_Y = 600;
+
+	// 弾の特徴を説明する
+	static constexpr int BULLET_MANUAL_Y = 650;
 
 	// 各列の項目の起点
 	static constexpr int ITEM_BASE_Y = 200;

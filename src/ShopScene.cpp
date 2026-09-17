@@ -109,6 +109,9 @@ void ShopScene::Draw(const GameData& gameData, const MasterData& masterData) con
 
 	DrawFormatString(600, 350, GetColor(255, 255, 255), "COIN: %d", gameData.GetCurrency());
 
+	// カーソル位置の項目を保持(説明・装備テキストで共用)
+	ShopItem selected = ItemAt(currentCol, currentRow);
+
 	// 外 = 列、内 = 行。列ごとに見出しを描き、各セルを配置。選択中(col/row一致)だけ強調色にする
 	for (int col = 0; col < ColCount(); col++)
 	{
@@ -120,6 +123,15 @@ void ShopScene::Draw(const GameData& gameData, const MasterData& masterData) con
 		{
 			DrawItemRow(ItemAt(col, row), colX, ITEM_BASE_Y + (row * ITEM_ROW_HEIGHT), col == currentCol && row == currentRow, gameData, masterData);
 		}
+	}
+
+	// 選択項目の説明を表示
+	DrawStringCentered(DESC_Y, Description(selected), ColorWhite());
+
+	// 装備変更項目を選択している時だけ、装備中の弾の説明を表示
+	if (selected == ShopItem::Equip)
+	{
+		DrawStringCentered(BULLET_MANUAL_Y, BulletManual(gameData), ColorWhite());
 	}
 }
 
@@ -293,4 +305,27 @@ int ShopScene::RowCount(int col) const {
 const char* ShopScene::ColTitle(int col) const {
 
 	return COLUMNS[col].title;	
+}
+
+const char* ShopScene::Description(ShopItem item) const {
+
+	switch (item)
+	{
+		case ShopItem::Hp:        return "最大HPを増加";
+		case ShopItem::ShotCount: return "同時発射弾数を増加";
+		case ShopItem::Attack:    return "攻撃力を増加";
+		case ShopItem::Penetrate: return "敵を貫通する弾を解放";
+		case ShopItem::Equip:     return "装備する弾を切り替え";
+		default:                  return "";
+	}
+}
+
+const char* ShopScene::BulletManual(const GameData& gameData) const {
+
+	switch (gameData.GetAttackBullet())
+	{
+		case GameData::CurrentAttackBullet::Straight:  return "装備中：直進弾";
+		case GameData::CurrentAttackBullet::Penetrate: return "装備中：貫通弾";
+		default:                                       return "";
+	}
 }
