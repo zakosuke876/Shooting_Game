@@ -53,3 +53,29 @@ void EnemyManager::Draw() const {
 		e.Draw();
 	}
 }
+
+// 基準点からrange内で最も近いアクティブな敵を返す。いなければnullptr
+const Enemy* EnemyManager::FindNearEnemy(float x, float y, float range) const {
+
+	const Enemy* nearPtr = nullptr;
+
+	// 上限兼、これまでの最短にする
+	float bestSq = range * range;
+
+	for (const Enemy& e : enemies)
+	{
+		if (!e.IsActive()) continue;
+		float dX = e.GetX() - x;
+		float dY = e.GetY() - y;
+
+		float distanceSq = dX * dX + dY * dY;
+
+		if (distanceSq < bestSq)
+		{
+			bestSq = distanceSq;
+			nearPtr = &e;
+		}
+	}
+
+	return nearPtr;
+}

@@ -1,10 +1,11 @@
 ﻿#pragma once
 
 
-// プレイヤー弾の挙動(種類)。Straight＝通常、Penetrate＝敵に当たっても消えず貫通
+// プレイヤー弾の挙動(種類)。Straight = 通常、Penetrate = 敵に当たっても消えず貫通、Homing = 検知範囲内にいる敵を追尾
 enum class PlayerBulletPattern {
-	Straight,  // 直線
-	Penetrate  // 敵に当たっても貫通する
+	Straight,   // 直線
+	Penetrate,  // 敵に当たっても貫通する
+	Homing      // 検知内にいる敵を追尾する
 };
 
 // 1発の弾。BulletManagerのプールで生成。再利用される
@@ -13,7 +14,7 @@ public:
 
 	// 発射位置・向き(速度)・挙動を指定して弾を起動する。プールから再利用される
 	void Shoot(float startX, float startY, float startVX, float startVY, PlayerBulletPattern pattern, int startAttack);
-	void Update();
+	void Update(float targetX, float targetY, bool hasTarget);
 	void Draw() const;
 
 	bool IsActive() const { return isActive; }
@@ -59,5 +60,11 @@ private:
 	static constexpr int NEXT_HIT_TIME = 3;
 
 	static constexpr float RADIUS = 5.0f;
+
+	// 1フレームの最大旋回量(度)
+	static constexpr float MAX_TURN_DEG = 5.0f;
+
+	// 度→ラジアン変換に使う
+	static constexpr float PI = 3.14159265f;
 };
 

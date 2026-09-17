@@ -18,6 +18,8 @@ public:
 	// 衝突判定用にプール配列を参照で渡す
 	auto& GetEnemies() { return enemies; }
 
+	const Enemy* FindNearEnemy(float x, float y, float range) const;
+
 private:
 
 	void SpawnEnemy(float startX, float startY, Random& random);

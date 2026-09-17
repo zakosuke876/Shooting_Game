@@ -1,4 +1,6 @@
-﻿#include "Bullet.h"
+﻿#include <cmath>
+#include <algorithm>
+#include "Bullet.h"
 #include "GameConfig.h"
 #include "DxLib.h"
 
@@ -18,11 +20,41 @@ void Bullet::Shoot(float startX, float startY, float startVX, float startVY, Pla
 	attack = startAttack;
 }
 
-void Bullet::Update() {
+void Bullet::Update(float targetX, float targetY, bool hasTarget) {
 
 	if (!isActive) return;
 
 	if (lastHitTimer < NEXT_HIT_TIME) lastHitTimer++;
+
+	// 追尾：目標へ「毎フレーム少しずつ」向きを寄せる
+	if (bulletPattern == PlayerBulletPattern::Homing && hasTarget)
+	{
+		// 目標への向き / 今の進行の向き
+		float targetAngle  = atan2f(targetY - y, targetX - x);
+		float currentAngle = atan2f(vY, vX);
+
+		// 回すべき角度差。[-π,π]に正規化して近い方へ回す
+		float diff = targetAngle - currentAngle;
+
+		if (diff > PI)
+		{
+			diff -= 2.0f * PI;
+		}
+		else if (diff < -PI)
+		{
+			diff += 2.0f * PI;
+		}
+
+		// 1フレームの旋回量を上限で制限 = 弧を描いて追尾
+		float maxTurnRad = MAX_TURN_DEG * PI / 180.0f;
+		diff = std::clamp(diff, -maxTurnRad, maxTurnRad);
+
+		// 回した新しい向きへ。速さは保ち向きだけ変更
+		float newAngle = currentAngle + diff;
+		float speed = sqrtf(vX * vX + vY * vY);
+		vX = cosf(newAngle) * speed;
+		vY = sinf(newAngle) * speed;
+	}
 
 	x += vX;
 	y += vY;
