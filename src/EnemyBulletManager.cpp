@@ -64,7 +64,7 @@ void EnemyBulletManager::Draw() const {
 }
 
 // パターンごとに速度ベクトルを決め、最後にShootRequestで1発撃つ。
-void EnemyBulletManager::Fire(AttackPattern pattern, float fromX, float fromY, float targetX, float targetY) {
+void EnemyBulletManager::Fire(AttackPattern pattern, float fromX, float fromY, float targetX, float targetY, Random& random) {
 
 	float vX = 0.0f;
 	float vY = 0.0f;
@@ -105,14 +105,20 @@ void EnemyBulletManager::Fire(AttackPattern pattern, float fromX, float fromY, f
 		}
 
 		case AttackPattern::Reflect:
+		{
+			// 横初速を「大きさ + 符号」でランダムにする
+			int speedX = random.GetRandomNum(REFLECT_SHOT_SPEED_MIN_X, REFLECT_SHOT_SPEED_MAX_X);
+			vX = static_cast<float>(speedX);
 
-			// 斜め初速で撃ち、動き方を反射・回数を初期値に設定する
-			vX = REFLECT_SHOT_SPEED_X;
+			if (random.GetRandomNum(0, 1) == 1) vX = -vX;
+
+			// 下向き速度は固定
 			vY = SHOT_SPEED;
 			bulletPattern = EnemyBulletPattern::Reflect;
 			reflectCount = REFLECT_COUNT;
 
 			break;
+		}
 	}
 
 	ShootRequest(fromX, fromY, vX, vY, bulletPattern, reflectCount, color);

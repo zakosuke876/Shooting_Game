@@ -28,7 +28,7 @@ public:
 	void Draw() const;
 
 	// 攻撃パターンから速度を決めて発射する。撃つ側はパターンと座標を渡すだけ
-	void Fire(AttackPattern pattern, float fromX, float fromY, float targetX, float targetY);
+	void Fire(AttackPattern pattern, float fromX, float fromY, float targetX, float targetY, Random& random);
 
 	// 衝突判定用にプール配列を参照で渡す
 	auto& GetBullets() { return bullets; }
@@ -44,8 +44,10 @@ private:
 	// 弾のスピード
 	static constexpr float SHOT_SPEED = 6.0f;
 
-	// 反射弾の横方向初速。真下だと横壁に当たらず反射しないため斜めにする
-	static constexpr float REFLECT_SHOT_SPEED_X = 3.0f;
+	// 反射弾の横初速の乱数範囲。発射ごとに角度をばらけさせる
+	// MINは1委譲にして真下への発射を防ぐ
+	static constexpr int REFLECT_SHOT_SPEED_MIN_X = 2;
+	static constexpr int REFLECT_SHOT_SPEED_MAX_X = 5;
 
 	// 反射弾が反射する回数(定数+1回目の反射で消える)
 	static constexpr int REFLECT_COUNT = 2;

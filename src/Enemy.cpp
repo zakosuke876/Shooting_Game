@@ -55,7 +55,7 @@ void Enemy::Update(EnemyBulletManager& enemyBulletManager, float playerX, float 
 
 	if (shotTimer >= stats.shotInterval)
 	{
-		enemyBulletManager.Fire(attackPattern, x, y, playerX, playerY);
+		enemyBulletManager.Fire(attackPattern, x, y, playerX, playerY, random);
 		shotTimer = 0;
 	}
 }

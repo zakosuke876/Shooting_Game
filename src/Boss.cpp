@@ -24,7 +24,7 @@ void Boss::Update(EnemyBulletManager& enemyBulletManager, float playerX, float p
 	{
 		// 攻撃パターンを乱数で選ぶ（RandomAttackPatternをEnemyと共用）
 		AttackPattern pattern = RandomAttackPattern(random);
-		enemyBulletManager.Fire(pattern, x, y, playerX, playerY);
+		enemyBulletManager.Fire(pattern, x, y, playerX, playerY, random);
 		shotTimer = 0;
 	}
 }
