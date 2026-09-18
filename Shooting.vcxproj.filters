@@ -87,6 +87,9 @@
     <ClCompile Include="src\Color.cpp">
       <Filter>src</Filter>
     </ClCompile>
+    <ClCompile Include="src\DxLibApp.cpp">
+      <Filter>src</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="src\GameConfig.h">
@@ -165,6 +168,12 @@
       <Filter>src</Filter>
     </ClInclude>
     <ClInclude Include="src\Color.h">
+      <Filter>src</Filter>
+    </ClInclude>
+    <ClInclude Include="src\Background.h">
+      <Filter>src</Filter>
+    </ClInclude>
+    <ClInclude Include="src\DxLibApp.h">
       <Filter>src</Filter>
     </ClInclude>
   </ItemGroup>

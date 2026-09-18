@@ -9,8 +9,6 @@
 class Game {
 public:
 
-	bool Initialize();
-	~Game();
 	void Run();
 
 private:

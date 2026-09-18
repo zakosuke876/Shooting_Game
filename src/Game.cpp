@@ -1,25 +1,5 @@
 ﻿#include "Game.h"
-#include "GameConfig.h"
 #include "DxLib.h"
-
-bool Game::Initialize() {
-	
-	//DxLib_Init の前に設定
-	SetOutApplicationLogValidFlag(FALSE);
-	ChangeWindowMode(TRUE);
-	SetMainWindowText(GameConfig::WINDOW_TITLE);
-	SetGraphMode(GameConfig::SCREEN_WIDTH, GameConfig::SCREEN_HEIGHT, GameConfig::COLOR_BIT);
-	
-	// 垂直同期待ちを切る(自前でfpsを制御するため)
-	SetWaitVSyncFlag(FALSE);
-
-	// 失敗したら中断
-	if (DxLib_Init() == -1) return false;
-
-	SetDrawScreen(DX_SCREEN_BACK);
-
-	return true;
-}
 
 void Game::Run() {
 
@@ -60,9 +40,4 @@ void Game::Run() {
 
 	// 終了時に保存する
 	saveSystem.Save(gameData);
-}
-
-Game::~Game() {
-
-	DxLib_End();
 }
