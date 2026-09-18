@@ -80,7 +80,7 @@ void BattleScene::UpdateEntities(const InputManager& inputManager, Random& rando
 
 	player.Update(inputManager, bulletManager);
 
-	bulletManager.Update(enemyManager);
+	bulletManager.Update(enemyManager, boss, currentPhase == BattlePhase::Boss);
 
 	enemyManager.Update(enemyBulletManager, player.GetX(), player.GetY(), random);
 

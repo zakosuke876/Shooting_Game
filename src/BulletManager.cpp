@@ -1,6 +1,7 @@
 ﻿#include <cmath>
 #include "BulletManager.h"
 #include "EnemyManager.h"
+#include "Boss.h"
 
 // 中央(真上)を基準に、bulletCount 発を左右対称の角度で扇状に発射する。
 void BulletManager::ShootRequest(float startX, float startY, int bulletCount, PlayerBulletPattern pattern, int attack) {
@@ -27,7 +28,7 @@ void BulletManager::ShootRequest(float startX, float startY, int bulletCount, Pl
 }
 
 // 敵情報を受け取り追尾弾へ橋渡しする
-void BulletManager::Update(const EnemyManager& enemyManager) {
+void BulletManager::Update(const EnemyManager& enemyManager, const Boss& boss, bool bossActive) {
 
 	for (auto& b : bullets)
 	{
@@ -36,6 +37,7 @@ void BulletManager::Update(const EnemyManager& enemyManager) {
 		// 既定は「狙う相手無し」追尾弾のみ近い敵を探して上書き
 		float tX = 0.0f;
 		float tY = 0.0f;
+		float bestSq = DETECT_RANGE * DETECT_RANGE;
 		bool hasTarget = false;
 
 		if (b.GetType() == PlayerBulletPattern::Homing)
@@ -43,11 +45,38 @@ void BulletManager::Update(const EnemyManager& enemyManager) {
 			// 弾ごとに自分の位置基準で近い敵を問い合わせ
 			const Enemy* e = enemyManager.FindNearEnemy(b.GetX(), b.GetY(), DETECT_RANGE);
 
+			if (bossActive)
+			{
+				float dX = boss.GetX() - b.GetX();
+				float dY = boss.GetY() - b.GetY();
+
+				float distanceSq = dX * dX + dY * dY;
+
+				if (distanceSq < bestSq)
+				{
+					tX = boss.GetX();
+					tY = boss.GetY();
+					bestSq = distanceSq;
+					hasTarget = true;
+				}
+			}
+
+
+
 			if (e != nullptr)
 			{
-				tX = e->GetX();
-				tY = e->GetY();
-				hasTarget = true;
+				float dX = e->GetX() - b.GetX();
+				float dY = e->GetY() - b.GetY();
+
+				float distanceSq = dX * dX + dY * dY;
+
+				if (distanceSq < bestSq)
+				{
+					tX = e->GetX();
+					tY = e->GetY();
+					bestSq = distanceSq;
+					hasTarget = true;
+				}
 			}
 		}
 
