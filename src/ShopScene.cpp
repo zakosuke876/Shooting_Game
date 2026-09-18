@@ -222,11 +222,11 @@ void ShopScene::DrawItemRow(ShopItem item, int x, int y, bool selected, const Ga
 		{
 			if (maxed)
 			{
-				DrawFormatString(x, y, color, "%s Lv:%d MAX", name, level);
+				DrawFormatString(x, y, color, "%s Lv:%d MAX", name, level + 1);
 			}
 			else
 			{
-				DrawFormatString(x, y, color, "%s Lv:%d (cost %d)", name, level, cost);
+				DrawFormatString(x, y, color, "%s Lv:%d (cost %d)", name, level + 1, cost);
 			}
 
 			break;
