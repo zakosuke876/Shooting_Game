@@ -49,8 +49,6 @@ void Enemy::Update(EnemyBulletManager& enemyBulletManager, float playerX, float 
 
 	if (!isActive) return;
 
-	UpdateMovement(random);
-
 	shotTimer++;
 
 	if (shotTimer >= stats.shotInterval)

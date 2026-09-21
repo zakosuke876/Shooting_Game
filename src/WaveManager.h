@@ -22,9 +22,9 @@ private:
 
 	// ウェーブ0の敵たち
 	static constexpr SpawnEnemy WAVE0[] = {
-		{EnemyType::Straight, 200.0f, 50.0f},
-		{EnemyType::Chaser, 400.0f, 50.0f},
-		{EnemyType::Bouncer, 600.0f, 650.0f},
+		{EnemyType::Straight, 500.0f, 50.0f},
+		{EnemyType::Chaser, 500.0f, 100.0f},
+		{EnemyType::Bouncer, 500.0f, 150.0f},
 	};
 
 	// 1ウェーブ=敵配列の戦闘+個数
