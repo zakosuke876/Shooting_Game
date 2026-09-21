@@ -15,6 +15,12 @@ public:
 	// 新規スポーンを停止する。移行は敵が増えないが、既存の敵は動く
 	void StopSpawn() { spawnStopped = true; }
 
+	// 指定した種類を指定した位置に湧かす
+	void Spawn(EnemyType type, float x, float y);
+
+	// アクティブな敵がいるか
+	bool HasActiveEnemy() const;
+
 	// 衝突判定用にプール配列を参照で渡す
 	auto& GetEnemies() { return enemies; }
 

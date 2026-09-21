@@ -6,7 +6,7 @@
 void EnemyManager::Update(EnemyBulletManager& enemyBulletManager, float playerX, float playerY, Random& random) {
 
 	// 停止中は新規出現が止まる。既存の敵は動かし続ける
-	if (!spawnStopped)
+	/*if (!spawnStopped)
 	{
 		spawnTimer++;
 
@@ -16,7 +16,7 @@ void EnemyManager::Update(EnemyBulletManager& enemyBulletManager, float playerX,
 			SpawnEnemy(GameConfig::SCREEN_WIDTH / 2, 0.0f, random);
 			spawnTimer = 0;
 		}
-	}
+	}*/
 
 	for (auto& e : enemies)
 	{
@@ -40,6 +40,28 @@ void EnemyManager::SpawnEnemy(float startX, float startY, Random& random) {
 		e.Spawn(startX, startY, type);
 
 		// 1回の呼び出しで1体だけ
+		return;
+	}
+}
+
+bool EnemyManager::HasActiveEnemy() const {
+
+	for (const auto& e : enemies)
+	{
+		if (e.IsActive()) return true;
+	}
+
+	return false;
+}
+
+void EnemyManager::Spawn(EnemyType type, float x, float y) {
+
+	for (auto& e : enemies)
+	{
+		if (e.IsActive()) continue;
+
+		e.Spawn(x, y, type);
+
 		return;
 	}
 }

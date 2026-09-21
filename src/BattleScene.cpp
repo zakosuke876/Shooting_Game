@@ -53,7 +53,19 @@ Scene BattleScene::Update(const InputManager& inputManager, GameData& gameData, 
 // ステージの進行を進め、規定時間で通常戦闘→ボス戦へ移行する。
 void BattleScene::UpdatePhase() {
 
-	if (stageTimer < STAGE_DURATION) stageTimer++;
+	// LowEnemy中はウェーブ進行。全ウェーブ終了でボスへ
+	if (currentPhase == BattlePhase::LowEnemy)
+	{
+		waveManager.Update(enemyManager);
+
+		if (waveManager.IsAllWavesCleared())
+		{
+			currentPhase = BattlePhase::Boss;
+			boss.Spawn(640, 150);
+		}
+	}
+
+	/*if (stageTimer < STAGE_DURATION) stageTimer++;
 
 	// ステージ終了で一度だけボス戦へ移行する
 	// currentPhase判定で[LowEnemy]の時だけ実行し、再実行を防ぐ
@@ -62,7 +74,7 @@ void BattleScene::UpdatePhase() {
 		currentPhase = BattlePhase::Boss;
 		boss.Spawn(640, 150);
 		enemyManager.StopSpawn();
-	}
+	}*/
 }
 
 // 当たり判定をまとめて処理し、撃破スコアを加算する
@@ -137,7 +149,7 @@ void BattleScene::Draw(const GameData& gameData, const MasterData& masterData) c
 
 	enemyBulletManager.Draw();
 
-	// ステージ進行度バー全体の描画
+	/*// ステージ進行度バー全体の描画
 	DrawBox(BAR_X, BAR_TOP, BAR_X + BAR_WIDTH, BAR_BOTTOM, GetColor(50, 50, 50), TRUE);
 
 	// ステージ進行度を、レール上を上昇する正方形マーカーで表示
@@ -149,7 +161,7 @@ void BattleScene::Draw(const GameData& gameData, const MasterData& masterData) c
 	// progressが上がるほど上端yを小さく＝下から上へ移動
 	int markerTop = (BAR_BOTTOM - MARKER_H) - static_cast<int>(moveRange * progress);
 
-	DrawBox(BAR_X, markerTop, BAR_X + BAR_WIDTH, markerTop + MARKER_H, GetColor(0, 255, 0), TRUE);
+	DrawBox(BAR_X, markerTop, BAR_X + BAR_WIDTH, markerTop + MARKER_H, GetColor(0, 255, 0), TRUE);*/
 
 	DrawString(600, 300, "Battle", GetColor(255, 255, 255));
 
