@@ -11,6 +11,7 @@
     </ProjectConfiguration>
   </ItemGroup>
   <ItemGroup>
+    <ClCompile Include="src\BackGround.cpp" />
     <ClCompile Include="src\BattleScene.cpp" />
     <ClCompile Include="src\Boss.cpp" />
     <ClCompile Include="src\Bullet.cpp" />

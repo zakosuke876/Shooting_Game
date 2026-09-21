@@ -2,6 +2,7 @@
 #include "InputManager.h"
 #include "GameData.h"
 #include "MasterData.h"
+#include "Background.h"
 #include "DxLib.h"
 
 // このcpp内だけで使う変換関数
@@ -38,6 +39,9 @@ Scene BattleScene::Update(const InputManager& inputManager, GameData& gameData, 
 	}
 
 	UpdatePhase();
+
+	backGround.Update();
+
 
 	UpdateEntities(inputManager, random);
 
@@ -117,6 +121,10 @@ Scene BattleScene::JudgeResult(GameData& gameData) {
 }
 
 void BattleScene::Draw(const GameData& gameData, const MasterData& masterData) const {
+
+
+	backGround.Draw();
+
 
 	bulletManager.Draw();
 
