@@ -22,6 +22,7 @@ private:
 	enum class MenuButton {
 		Play,
 		Shop,
+		Exit,
 		Count // 末尾(項目数)
 	};
 

@@ -23,6 +23,13 @@ void SceneManager::Update(const InputManager& inputManager, GameData& gameData, 
 	// ESCキーが押されたら遷移先をタイトルにする
 	if (inputManager.IsPressed(KEY_INPUT_ESCAPE)) next = Scene::Title;
 
+	// Exitはゲーム終了
+	if (next == Scene::Exit)
+	{
+		isGameFinished = true;
+		return;
+	}
+
 	// 行き先が現在と違う時だけ遷移
 	if (currentScene != next) SceneChange(next);
 }

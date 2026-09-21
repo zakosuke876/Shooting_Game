@@ -14,7 +14,7 @@ void Game::Run() {
 	constexpr LONGLONG FRAME_MICRO_SEC = 1000000 / 60;
 
 	// ゲームループ
-	while (ProcessMessage() == 0)
+	while (ProcessMessage() == 0 && (!sceneManager.IsGameFinished()))
 	{
 		// このフレームの開始時刻㎲で記録
 		LONGLONG frameStart = GetNowHiPerformanceCount();

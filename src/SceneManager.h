@@ -17,6 +17,9 @@ public:
 	~SceneManager();
 	void Update(const InputManager& inputManager, GameData& gameData, const MasterData& masterData, Random& random);
 	void Draw(const GameData& gameData, const MasterData& masterData) const;
+
+	// ゲーム終了判定に使用する
+	bool IsGameFinished() const { return isGameFinished; }
 	
 private:
 
@@ -28,4 +31,7 @@ private:
 
 	// 現在のシーンをunique_ptrで所有。切り替え時に古い実体は自動破棄される
 	std::unique_ptr<SceneBase> activeScene;
+
+	// ゲーム終了要求フラグ
+	bool isGameFinished = false;
 };

@@ -27,6 +27,7 @@ Scene TitleScene::Update(const InputManager& inputManager, GameData& gameData, c
 		{
 			case MenuButton::Play: return Scene::Battle;
 			case MenuButton::Shop: return Scene::Shop;
+			case MenuButton::Exit: return Scene::Exit;
 		}
 	}
 
@@ -69,6 +70,12 @@ void TitleScene::DrawMenuRow(int num, int y, bool selected) const {
 		case MenuButton::Shop:
 
 			name = "SHOP";
+
+			break;
+
+		case MenuButton::Exit:
+
+			name = "EXIT";
 
 			break;
 	}

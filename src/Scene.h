@@ -5,5 +5,6 @@ enum class Scene {
 	Title,
 	Battle,
 	Shop,
-	Result
+	Result,
+	Exit
 };
