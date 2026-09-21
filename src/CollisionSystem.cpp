@@ -138,8 +138,6 @@ void CollisionSystem::CheckPlayerEnemyCollision(Player& player, EnemyManager& en
 
 		if (IsCircleHit(player.GetX(), player.GetY(), player.GetRadius(), e.GetX(), e.GetY(), e.GetRadius()))
 		{
-			e.Deactivate();
-
 			// 敵の攻撃力分ダメージ
 			player.TakeDamage(e.GetAttack());
 		}
