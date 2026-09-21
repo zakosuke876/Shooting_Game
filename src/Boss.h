@@ -61,8 +61,8 @@ private:
 	// 待機時間の計測
 	int moveWaitTimer = 0;
 
-	// 到着後に停止する時間（5秒）
-	static constexpr int WAIT_DURATION = 60 * 3;
+	// 到着後に停止する時間（2秒）
+	static constexpr int WAIT_DURATION = 60 * 2;
 
 	// 移動できる領域の上限(HPゲージの下端より下に留める)
 	static constexpr int MOVE_AREA_TOP = GAUGE_BOTTOM + 20;
