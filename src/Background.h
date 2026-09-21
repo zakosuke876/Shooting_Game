@@ -17,6 +17,6 @@ private:
 
 	float scrollY = 0.0f;
 
-	static constexpr float SCROLL_SPEED = 5.0f;
+	static constexpr float SCROLL_SPEED = 3.0f;
 	static constexpr const char* BG_PATH = "assets/bg.png";
 };
