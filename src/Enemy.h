@@ -80,7 +80,7 @@ private:
 	int moveWaitTimer = 0;
 
 	// 到着後に停止する時間（5秒）
-	static constexpr int WAIT_DURATION = 60 * 5;
+	static constexpr int WAIT_DURATION = 60 * 2;
 
 	// 移動できる領域の下限（画面上部1/3に留める）
 	static constexpr int MOVE_AREA_BOTTOM = GameConfig::SCREEN_HEIGHT / 3;
