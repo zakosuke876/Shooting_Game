@@ -9,11 +9,8 @@ class Random;
 class EnemyManager {
 public:
 
-	void Update(EnemyBulletManager& enemyBulletManager, float playerX, float playerY, Random& random, int level);
+	void Update(EnemyBulletManager& enemyBulletManager, float playerX, float playerY, Random& random, int level, bool bossActive);
 	void Draw() const;
-
-	// 新規スポーンを停止する。移行は敵が増えないが、既存の敵は動く
-	void StopSpawn() { spawnStopped = true; }
 
 	// 指定した種類を指定した位置に湧かす
 	//void Spawn(EnemyType type, float x, float y);
@@ -30,9 +27,6 @@ private:
 
 	void SpawnEnemy(Random& random, int level);
 
-	// スポーン停止フラグ
-	bool spawnStopped = false;
-
 	// プールの最大同時出現数
 	static constexpr int ENEMY_MAX = 16;
 
@@ -46,8 +40,10 @@ private:
 	// 1レベル上昇ごとに縮める間隔
 	static constexpr int SPAWN_INTERVAL_GROW_RATE = 10;
 
-	// 最短の湧き時間。下限0.5秒
-	static constexpr int SPAWN_INTERVAL_MIN = 30;
+	// 最短の湧き時間
+	static constexpr int SPAWN_INTERVAL_MIN = 40;
+
+	static constexpr int BOSS_SPAWN_LEVEL = 2;
 
 	// 降下時の到着点
 	static constexpr float ENTRY_LINE_Y = 100.0f;

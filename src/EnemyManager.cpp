@@ -4,23 +4,21 @@
 #include "Random.h"
 #include "DxLib.h"
 
-void EnemyManager::Update(EnemyBulletManager& enemyBulletManager, float playerX, float playerY, Random& random, int level) {
+void EnemyManager::Update(EnemyBulletManager& enemyBulletManager, float playerX, float playerY, Random& random, int level, bool bossActive) {
 
-	// レベルで湧き時間を短縮。下限でクランプ
-	int spawnInterval = SPAWN_INTERVAL - (SPAWN_INTERVAL_GROW_RATE * level);
+	// ボス戦中は湧きを緩める(LV2相当の頻度)
+	int spawnLevel = bossActive ? BOSS_SPAWN_LEVEL : level;
+
+	int spawnInterval = SPAWN_INTERVAL - (SPAWN_INTERVAL_GROW_RATE * spawnLevel);
 	spawnInterval = std::clamp(spawnInterval, SPAWN_INTERVAL_MIN, SPAWN_INTERVAL);
 
-	// 停止中は新規出現が止まる。既存の敵は動かし続ける
-	if (!spawnStopped)
-	{
-		spawnTimer++;
+	spawnTimer++;
 
-		// 一定フレーム経過ごとに1体出現させる
-		if (spawnTimer >= spawnInterval)
-		{
-			SpawnEnemy(random, level);
-			spawnTimer = 0;
-		}
+	// 一定フレーム経過ごとに1体出現させる
+	if (spawnTimer >= spawnInterval)
+	{
+		SpawnEnemy(random, level);
+		spawnTimer = 0;
 	}
 
 	for (auto& e : enemies)

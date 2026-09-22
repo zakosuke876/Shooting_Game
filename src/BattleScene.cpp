@@ -60,7 +60,6 @@ void BattleScene::UpdatePhase() {
 	{
 		currentPhase = BattlePhase::Boss;
 		boss.Spawn(640, 150);
-		enemyManager.StopSpawn();
 	}
 }
 
@@ -88,7 +87,7 @@ void BattleScene::UpdateEntities(const InputManager& inputManager, Random& rando
 	// 経過時間からレベルを算出し、EnemyManagerへ渡す
 	int level = stageTimer / ENEMY_GROW_INTERVAL;
 
-	enemyManager.Update(enemyBulletManager, player.GetX(), player.GetY(), random, level);
+	enemyManager.Update(enemyBulletManager, player.GetX(), player.GetY(), random, level, currentPhase == BattlePhase::Boss);
 
 	// ボス戦の間だけ更新する。狙い撃ちのため自機座標を渡す
 	if (currentPhase == BattlePhase::Boss) boss.Update(enemyBulletManager, player.GetX(), player.GetY(), random);
