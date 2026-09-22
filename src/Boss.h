@@ -12,7 +12,13 @@ public:
 
 	void Spawn(float startX, float startY);
 	void Update(EnemyBulletManager& enemyBulletManager, float playerX, float playerY, Random& random);
+	
+	// ボス本体を描画
 	void Draw() const;
+
+	// HPゲージを描画
+	void DrawGauge() const;
+
 	void TakeDamage(int damage);
 
 	bool IsDead() const { return hp <= 0; }

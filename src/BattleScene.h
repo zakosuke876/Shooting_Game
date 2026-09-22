@@ -45,6 +45,9 @@ private:
 	// 当たり判定を処理し撃破スコアを加算する
 	void HandleCollisions(GameData& gameData);
 
+	// ステージ進行度バーを描画
+	void DrawProgressBar() const;
+
 	// 敵を倒した際に加算するスコア
 	static constexpr int SCORE_PER_ENEMY = 10;
 
@@ -62,7 +65,7 @@ private:
 
 	// ボス出現までの時間
 	// 60fps ボスまで90秒
-	static constexpr int STAGE_DURATION = 60 * 90;
+	static constexpr int STAGE_DURATION = 60 * 9;
 
 	// 20秒ごとに敵を強くする
 	static constexpr int ENEMY_GROW_INTERVAL = 60 * 20;

@@ -31,6 +31,11 @@ void Boss::Update(EnemyBulletManager& enemyBulletManager, float playerX, float p
 
 void Boss::Draw() const {
 
+	DrawCircle(static_cast<int>(x), static_cast<int>(y), static_cast<int>(RADIUS), GetColor(255, 0, 255), TRUE);
+}
+
+void Boss::DrawGauge() const {
+
 	// HPゲージ全体の描画
 	DrawBox(GAUGE_LEFT_X, GAUGE_TOP, GAUGE_LEFT_X + GAUGE_WIDTH, GAUGE_BOTTOM, GetColor(255, 0, 0), TRUE);
 
@@ -39,8 +44,6 @@ void Boss::Draw() const {
 	int gaugeWidth = static_cast<int>(GAUGE_WIDTH * progress);
 
 	DrawBox(GAUGE_LEFT_X, GAUGE_TOP, GAUGE_LEFT_X + gaugeWidth, GAUGE_BOTTOM, GetColor(0, 255, 0), TRUE);
-
-	DrawCircle(static_cast<int>(x), static_cast<int>(y), static_cast<int>(RADIUS), GetColor(255, 0, 255), TRUE);
 }
 
 void Boss::TakeDamage(int damage) {

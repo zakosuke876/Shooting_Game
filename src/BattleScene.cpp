@@ -123,9 +123,7 @@ Scene BattleScene::JudgeResult(GameData& gameData) {
 
 void BattleScene::Draw(const GameData& gameData, const MasterData& masterData) const {
 
-
 	backGround.Draw();
-
 
 	bulletManager.Draw();
 
@@ -137,6 +135,21 @@ void BattleScene::Draw(const GameData& gameData, const MasterData& masterData) c
 	player.Draw();
 
 	enemyBulletManager.Draw();
+
+	// 進行度バー描画は雑魚フェーズのみ行う
+	if (currentPhase == BattlePhase::LowEnemy) DrawProgressBar();
+
+	DrawString(600, 300, "Battle", GetColor(255, 255, 255));
+
+	DrawString(600, 650, "Press SPACE", GetColor(255, 255, 255));
+
+	DrawFormatString(10, 30, GetColor(255, 255, 255), "SCORE:%d", gameData.GetScore());
+
+	// ボスHPゲージはボスフェーズのみ行う
+	if (currentPhase == BattlePhase::Boss) boss.DrawGauge();
+}
+
+void BattleScene::DrawProgressBar() const {
 
 	// ステージ進行度バー全体の描画
 	DrawBox(BAR_X, BAR_TOP, BAR_X + BAR_WIDTH, BAR_BOTTOM, GetColor(50, 50, 50), TRUE);
@@ -151,10 +164,4 @@ void BattleScene::Draw(const GameData& gameData, const MasterData& masterData) c
 	int markerTop = (BAR_BOTTOM - MARKER_H) - static_cast<int>(moveRange * progress);
 
 	DrawBox(BAR_X, markerTop, BAR_X + BAR_WIDTH, markerTop + MARKER_H, GetColor(0, 255, 0), TRUE);
-
-	DrawString(600, 300, "Battle", GetColor(255, 255, 255));
-
-	DrawString(600, 650, "Press SPACE", GetColor(255, 255, 255));
-
-	DrawFormatString(10, 30, GetColor(255, 255, 255), "SCORE:%d", gameData.GetScore());
 }
