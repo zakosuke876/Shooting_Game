@@ -29,7 +29,7 @@ EnemyType RandomEnemyType(Random& random) {
 }
 
 // 出現時に種類を適用。位置は目的地を受け取り、画面外から降下で画面内に出現させる
-void Enemy::Spawn(float targetX, float targetY, EnemyType type) {
+void Enemy::Spawn(float targetX, float targetY, EnemyType type, int level) {
 
 	// プールの使用されていない敵を、出現位置にセットして起動する
 	isActive = true;
@@ -44,8 +44,8 @@ void Enemy::Spawn(float targetX, float targetY, EnemyType type) {
 	attackPattern = TypeToPattern(enemyType);
 	bodyColor = GetPatternColor(attackPattern);
 	stats = GetEnemyStats(enemyType);
-	moveState = MoveState::Moving;
-	hp = stats.hp;
+	moveState = MoveState::Descending;
+	hp = stats.hp + (level * HP_GROW_RATE);
 	vY = stats.speed;
 }
 

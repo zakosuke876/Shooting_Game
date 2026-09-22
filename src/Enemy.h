@@ -29,8 +29,7 @@ EnemyType RandomEnemyType(Random& random);
 class Enemy {
 public:
 
-	//void Spawn(float startX, float startY, EnemyType type);
-	void Spawn(float targetX, float targetY, EnemyType type);
+	void Spawn(float targetX, float targetY, EnemyType type, int level);
 	void Update(EnemyBulletManager& enemyBulletManager, float playerX, float playerY, Random& random);
 	void Draw() const;
 	void TakeDamage(int damage);
@@ -87,6 +86,9 @@ private:
 
 	// 現在HP(stats.hpは初期値)
 	int hp = 0;
+
+	// 1段階強化で上昇するHP量(level * HP_GROW_RATE)
+	static constexpr int HP_GROW_RATE = 3;
 
 	// この敵の種別ステータス（Spawnで設定）
 	EnemyStats stats{};

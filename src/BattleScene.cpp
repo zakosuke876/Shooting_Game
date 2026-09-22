@@ -42,7 +42,6 @@ Scene BattleScene::Update(const InputManager& inputManager, GameData& gameData, 
 
 	backGround.Update();
 
-
 	UpdateEntities(inputManager, random);
 
 	HandleCollisions(gameData);
@@ -86,7 +85,9 @@ void BattleScene::UpdateEntities(const InputManager& inputManager, Random& rando
 
 	bulletManager.Update(enemyManager, boss, currentPhase == BattlePhase::Boss);
 
-	enemyManager.Update(enemyBulletManager, player.GetX(), player.GetY(), random);
+	int level = stageTimer / ENEMY_GROW_INTERVAL;
+
+	enemyManager.Update(enemyBulletManager, player.GetX(), player.GetY(), random, level);
 
 	// ボス戦の間だけ更新する。狙い撃ちのため自機座標を渡す
 	if (currentPhase == BattlePhase::Boss) boss.Update(enemyBulletManager, player.GetX(), player.GetY(), random);

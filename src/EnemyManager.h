@@ -9,14 +9,14 @@ class Random;
 class EnemyManager {
 public:
 
-	void Update(EnemyBulletManager& enemyBulletManager, float playerX, float playerY, Random& random);
+	void Update(EnemyBulletManager& enemyBulletManager, float playerX, float playerY, Random& random, int level);
 	void Draw() const;
 
 	// 新規スポーンを停止する。移行は敵が増えないが、既存の敵は動く
 	void StopSpawn() { spawnStopped = true; }
 
 	// 指定した種類を指定した位置に湧かす
-	void Spawn(EnemyType type, float x, float y);
+	//void Spawn(EnemyType type, float x, float y);
 
 	// アクティブな敵がいるか
 	bool HasActiveEnemy() const;
@@ -28,7 +28,7 @@ public:
 
 private:
 
-	void SpawnEnemy(Random& random);
+	void SpawnEnemy(Random& random, int level);
 
 	// スポーン停止フラグ
 	bool spawnStopped = false;
@@ -40,8 +40,14 @@ private:
 
 	int spawnTimer = 0;
 
-	// 60fpsのため、60で1秒
+	// 60fpsのため、90 = 1.5秒
 	static constexpr int SPAWN_INTERVAL = 90;
+
+	// 1レベル上昇ごとに縮める間隔
+	static constexpr int SPAWN_INTERVAL_GROW_RATE = 10;
+
+	// 最短の湧き時間。下限0.5秒
+	static constexpr int SPAWN_INTERVAL_MIN = 30;
 
 	// 降下時の到着点
 	static constexpr float ENTRY_LINE_Y = 100.0f;
