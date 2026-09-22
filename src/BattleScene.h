@@ -61,8 +61,8 @@ private:
 	BattlePhase currentPhase = BattlePhase::LowEnemy;
 
 	// ボス出現までの時間
-	// 60fps ボスまで120秒
-	static constexpr int STAGE_DURATION = 60 * 120;
+	// 60fps ボスまで90秒
+	static constexpr int STAGE_DURATION = 60 * 90;
 
 	// 20秒ごとに敵を強くする
 	static constexpr int ENEMY_GROW_INTERVAL = 60 * 20;
