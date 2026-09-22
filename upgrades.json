@@ -1,17 +1,17 @@
 {
   "hpUpgrade": {
-    "costs": [ 5, 10, 20, 40 ]
+    "costs": [ 10, 50, 100, 200 ]
   },
   "shotUpgrade": {
-    "costs": [ 2000 ] 
+    "costs": [ 100 ] 
   },
   "attackUpgrade": {
-    "costs": [ 50, 200, 500, 1000 ]
+    "costs": [ 20, 40, 80, 160 ]
   },
   "penetrateUnlock": {
-    "cost": 2000
+    "cost": 80
   },
   "homingUnlock": {
-    "cost": 5000
+    "cost": 250
   }
 }
