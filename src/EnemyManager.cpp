@@ -21,13 +21,6 @@ void EnemyManager::Update(EnemyBulletManager& enemyBulletManager, float playerX,
 			SpawnEnemy(random, level);
 			spawnTimer = 0;
 		}
-
-		/*// 一定フレーム経過ごとに1体出現させる
-		if (spawnTimer >= SPAWN_INTERVAL)
-		{
-			SpawnEnemy(random);
-			spawnTimer = 0;
-		}*/
 	}
 
 	for (auto& e : enemies)
