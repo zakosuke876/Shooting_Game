@@ -93,9 +93,6 @@
     <ClCompile Include="src\BackGround.cpp">
       <Filter>src</Filter>
     </ClCompile>
-    <ClCompile Include="src\WaveManager.cpp">
-      <Filter>src</Filter>
-    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="src\GameConfig.h">
@@ -180,9 +177,6 @@
       <Filter>src</Filter>
     </ClInclude>
     <ClInclude Include="src\DxLibApp.h">
-      <Filter>src</Filter>
-    </ClInclude>
-    <ClInclude Include="src\WaveManager.h">
       <Filter>src</Filter>
     </ClInclude>
   </ItemGroup>

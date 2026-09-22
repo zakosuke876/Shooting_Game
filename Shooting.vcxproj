@@ -36,7 +36,6 @@
     <ClCompile Include="src\SceneManager.cpp" />
     <ClCompile Include="src\ShopScene.cpp" />
     <ClCompile Include="src\TitleScene.cpp" />
-    <ClCompile Include="src\WaveManager.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="src\Background.h" />
@@ -67,7 +66,6 @@
     <ClInclude Include="src\SceneManager.h" />
     <ClInclude Include="src\ShopScene.h" />
     <ClInclude Include="src\TitleScene.h" />
-    <ClInclude Include="src\WaveManager.h" />
   </ItemGroup>
   <PropertyGroup Label="Globals">
     <VCProjectVersion>17.0</VCProjectVersion>
