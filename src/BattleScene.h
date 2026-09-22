@@ -7,7 +7,6 @@
 #include "Boss.h"
 #include "EnemyBulletManager.h"
 #include "Background.h"
-#include "WaveManager.h"
 
 // 前方宣言
 class InputManager;
@@ -86,5 +85,4 @@ private:
 	Boss boss;
 	EnemyBulletManager enemyBulletManager;
 	BackGround backGround;
-	WaveManager waveManager;
 };

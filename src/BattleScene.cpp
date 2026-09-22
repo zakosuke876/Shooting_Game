@@ -53,19 +53,7 @@ Scene BattleScene::Update(const InputManager& inputManager, GameData& gameData, 
 // ステージの進行を進め、規定時間で通常戦闘→ボス戦へ移行する。
 void BattleScene::UpdatePhase() {
 
-	// LowEnemy中はウェーブ進行。全ウェーブ終了でボスへ
-	if (currentPhase == BattlePhase::LowEnemy)
-	{
-		waveManager.Update(enemyManager);
-
-		if (waveManager.IsAllWavesCleared())
-		{
-			currentPhase = BattlePhase::Boss;
-			boss.Spawn(640, 150);
-		}
-	}
-
-	/*if (stageTimer < STAGE_DURATION) stageTimer++;
+	if (stageTimer < STAGE_DURATION) stageTimer++;
 
 	// ステージ終了で一度だけボス戦へ移行する
 	// currentPhase判定で[LowEnemy]の時だけ実行し、再実行を防ぐ
@@ -74,7 +62,7 @@ void BattleScene::UpdatePhase() {
 		currentPhase = BattlePhase::Boss;
 		boss.Spawn(640, 150);
 		enemyManager.StopSpawn();
-	}*/
+	}
 }
 
 // 当たり判定をまとめて処理し、撃破スコアを加算する
