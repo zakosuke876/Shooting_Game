@@ -82,6 +82,9 @@ void Player::Fire(BulletManager& bulletManager) {
 	// まだ間隔が経っていなければ撃たない
 	if (!CanFire()) return;
 
-	bulletManager.ShootRequest(x, y, shotCount, currentPattern, attack);
+	// 追尾弾は自動照準で強力なため発射方向を1方向に固定。それ以外の弾はレベルを参照
+	int shotWayCount = (currentPattern == PlayerBulletPattern::Homing) ? 1 : shotCount;
+
+	bulletManager.ShootRequest(x, y, shotWayCount, currentPattern, attack);
 	ResetTimer();
 }
