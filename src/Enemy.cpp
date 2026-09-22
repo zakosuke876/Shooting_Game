@@ -45,6 +45,8 @@ void Enemy::Spawn(float targetX, float targetY, EnemyType type, int level) {
 	bodyColor = GetPatternColor(attackPattern);
 	stats = GetEnemyStats(enemyType);
 	moveState = MoveState::Descending;
+
+	// レベル分HPを強化
 	hp = stats.hp + (level * HP_GROW_RATE);
 	vY = stats.speed;
 }

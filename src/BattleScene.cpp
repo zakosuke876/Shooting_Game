@@ -85,6 +85,7 @@ void BattleScene::UpdateEntities(const InputManager& inputManager, Random& rando
 
 	bulletManager.Update(enemyManager, boss, currentPhase == BattlePhase::Boss);
 
+	// 経過時間からレベルを算出し、EnemyManagerへ渡す
 	int level = stageTimer / ENEMY_GROW_INTERVAL;
 
 	enemyManager.Update(enemyBulletManager, player.GetX(), player.GetY(), random, level);

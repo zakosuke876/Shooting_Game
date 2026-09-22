@@ -6,6 +6,7 @@
 
 void EnemyManager::Update(EnemyBulletManager& enemyBulletManager, float playerX, float playerY, Random& random, int level) {
 
+	// レベルで湧き時間を短縮。下限でクランプ
 	int spawnInterval = SPAWN_INTERVAL - (SPAWN_INTERVAL_GROW_RATE * level);
 	spawnInterval = std::clamp(spawnInterval, SPAWN_INTERVAL_MIN, SPAWN_INTERVAL);
 
