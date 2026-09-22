@@ -43,5 +43,6 @@ private:
 	// 60fpsのため、60で1秒
 	static constexpr int SPAWN_INTERVAL = 90;
 
+	// 降下時の到着点
 	static constexpr float ENTRY_LINE_Y = 100.0f;
 };

@@ -28,28 +28,14 @@ EnemyType RandomEnemyType(Random& random) {
 	}
 }
 
-// 出現時に種類を適用。攻撃パターン・色は不変なのでここで1回だけ導出して保持する
-/*void Enemy::Spawn(float startX, float startY, EnemyType type) {
-	
-	// プールの使用されていない敵を、出現位置にセットして起動する
-	isActive = true;
-	x = startX;
-	y = startY;
-	moveWaitTimer = WAIT_DURATION;
-	enemyType = type;
-	attackPattern = TypeToPattern(enemyType);
-	bodyColor = GetPatternColor(attackPattern);
-	stats = GetEnemyStats(enemyType);
-	hp = stats.hp;
-	vY = stats.speed;
-}*/
-
-// 出現時に種類を適用。攻撃パターン・色は不変なのでここで1回だけ導出して保持する
+// 出現時に種類を適用。位置は目的地を受け取り、画面外から降下で画面内に出現させる
 void Enemy::Spawn(float targetX, float targetY, EnemyType type) {
 
 	// プールの使用されていない敵を、出現位置にセットして起動する
 	isActive = true;
 	x = targetX;
+
+	// 画面上端の外から登場させて降下させる
 	y = START_Y;
 	targetPosX = targetX;
 	targetPosY = targetY;
@@ -68,15 +54,25 @@ void Enemy::Update(EnemyBulletManager& enemyBulletManager, float playerX, float 
 
 	if (!isActive) return;
 
-	if (moveState == MoveState::Moving) y += vY;
-
-	if (y >= targetPosY && moveState == MoveState::Moving)
+	// 降下中は移動のみ。到着したら徘徊へ遷移
+	if (moveState == MoveState::Descending)
 	{
-		y = targetPosY;
-		moveState = MoveState::Arrived;
+		y += vY;
+
+		if (y >= targetPosY && moveState == MoveState::Descending)
+		{
+			y = targetPosY;
+			moveState = MoveState::Waiting;
+		}
+	}
+	else
+	{
+		// 徘徊中だけ移動を進める
+		UpdateMovement(random);
 	}
 
-	if (moveState == MoveState::Arrived)
+	// 降下中は撃たせない。徘徊に入ってから発射する
+	if (moveState != MoveState::Descending)
 	{
 		shotTimer++;
 
@@ -102,7 +98,7 @@ void Enemy::TakeDamage(int damage) {
 }
 
 // 領域内をランダムに移動する（目標点方式）。
-/*void Enemy::UpdateMovement(Random& random) {
+void Enemy::UpdateMovement(Random& random) {
 
 	// 領域内をランダムに移動。Waiting(停止)→目標抽選→Moving(移動)→到着→Waiting を繰り返す
 	if (moveState == MoveState::Waiting)
@@ -143,7 +139,7 @@ void Enemy::TakeDamage(int damage) {
 			y += vY;
 		}
 	}
-}*/
+}
 
 bool Enemy::IsOutOfScreen() const {
 

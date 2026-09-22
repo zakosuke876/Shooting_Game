@@ -37,6 +37,7 @@ void EnemyManager::SpawnEnemy(Random& random) {
 		// 種類を抽選する
 		EnemyType type = RandomEnemyType(random);
 
+		// X座標はランダム。端で画面外へめり込まないように半径分内側にする
 		float posX = random.GetRandomNum(static_cast<int>(e.GetRadius()), GameConfig::SCREEN_WIDTH - static_cast<int>(e.GetRadius()));
 
 		e.Spawn(posX, ENTRY_LINE_Y, type);

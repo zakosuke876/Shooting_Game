@@ -49,19 +49,15 @@ private:
 
 	void UpdateMovement(Random& random);
 
-	// 移動状態
-	/*enum class MoveState {
-		Moving,   // 目標へ移動中
-		Waiting   // 停止して次の移動を待機中
-	};*/
-
+	// 移動状態(降下)→徘徊(待機・移動)と遷移する
 	enum class MoveState {
-		Moving,   // 目標へ移動中
-		Arrived    // 目標点に到着
+		Descending,  // 降下中
+		Moving,      // 目標へ移動中
+		Waiting,     // 停止して次の移動を待機中
 	};
 
 	// 現在の移動状態
-	MoveState moveState = MoveState::Moving;
+	MoveState moveState = MoveState::Descending;
 
 	// 敵が画面外に出たかどうかを判定する
 	bool IsOutOfScreen() const;

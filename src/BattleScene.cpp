@@ -50,7 +50,7 @@ Scene BattleScene::Update(const InputManager& inputManager, GameData& gameData, 
 	return JudgeResult(gameData);
 }
 
-// ステージの進行を進め、規定時間で通常戦闘→ボス戦へ移行する。
+// 時間経過でステージ進行を進め、規定時間でボス戦へ移行する
 void BattleScene::UpdatePhase() {
 
 	if (stageTimer < STAGE_DURATION) stageTimer++;
