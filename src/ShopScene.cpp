@@ -336,7 +336,7 @@ const char* ShopScene::Description(ShopItem item) const {
 		case ShopItem::ShotCount: return "同時発射弾数を増加";
 		case ShopItem::Attack:    return "攻撃力を増加";
 		case ShopItem::Penetrate: return "敵を貫通する弾を解放";
-		case ShopItem::Homing:    return "敵を追尾する弾を解放";
+		case ShopItem::Homing:    return "敵を追尾する弾を解放(ショットは1方向に固定)";
 		case ShopItem::Equip:     return "装備する弾を切り替え";
 		default:                  return "";
 	}
@@ -348,7 +348,7 @@ const char* ShopScene::BulletManual(const GameData& gameData) const {
 	{
 		case GameData::CurrentAttackBullet::Straight:  return "装備中：直進弾";
 		case GameData::CurrentAttackBullet::Penetrate: return "装備中：貫通弾";
-		case GameData::CurrentAttackBullet::Homing:    return "装備中：追尾弾";
+		case GameData::CurrentAttackBullet::Homing:    return "装備中：追尾弾(ショット1方向)";
 		default:                                       return "";
 	}
 }
