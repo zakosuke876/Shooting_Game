@@ -22,12 +22,12 @@ private:
 
 	// ウェーブ0の敵たち
 	static constexpr SpawnEnemy WAVE0[] = {
-		{EnemyType::Straight, 500.0f, 50.0f},
-		{EnemyType::Chaser, 500.0f, 100.0f},
-		{EnemyType::Bouncer, 500.0f, 150.0f},
+		{EnemyType::Straight, 300.0f, 50.0f},
+		{EnemyType::Straight, 300.0f, 100.0f},
+		{EnemyType::Straight, 300.0f, 150.0f},
 	};
 
-	// 1ウェーブ=敵配列の戦闘+個数
+	// 1ウェーブ=敵配列の先頭+個数
 	struct Wave {
 		const SpawnEnemy* enemies;
 		int count;
