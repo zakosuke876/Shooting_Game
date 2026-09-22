@@ -28,7 +28,7 @@ public:
 
 private:
 
-	void SpawnEnemy(float startX, float startY, Random& random);
+	void SpawnEnemy(Random& random);
 
 	// スポーン停止フラグ
 	bool spawnStopped = false;
@@ -42,4 +42,6 @@ private:
 
 	// 60fpsのため、60で1秒
 	static constexpr int SPAWN_INTERVAL = 90;
+
+	static constexpr float ENTRY_LINE_Y = 100.0f;
 };
