@@ -29,7 +29,8 @@ EnemyType RandomEnemyType(Random& random);
 class Enemy {
 public:
 
-	void Spawn(float startX, float startY, EnemyType type);
+	//void Spawn(float startX, float startY, EnemyType type);
+	void Spawn(float targetX, float targetY, EnemyType type);
 	void Update(EnemyBulletManager& enemyBulletManager, float playerX, float playerY, Random& random);
 	void Draw() const;
 	void TakeDamage(int damage);
@@ -49,13 +50,18 @@ private:
 	void UpdateMovement(Random& random);
 
 	// 移動状態
-	enum class MoveState {
+	/*enum class MoveState {
 		Moving,   // 目標へ移動中
 		Waiting   // 停止して次の移動を待機中
+	};*/
+
+	enum class MoveState {
+		Moving,   // 目標へ移動中
+		Arrived    // 目標点に到着
 	};
 
 	// 現在の移動状態
-	MoveState moveState = MoveState::Waiting;
+	MoveState moveState = MoveState::Moving;
 
 	// 敵が画面外に出たかどうかを判定する
 	bool IsOutOfScreen() const;
@@ -64,6 +70,8 @@ private:
 
 	float x = 0.0f;
 	float y = 0.0f;
+
+	static constexpr float START_Y = -100.0f;
 
 	float vX = 0.0f;
 	float vY = 0.0f;  // 敵は上から下に動くため正で動かす

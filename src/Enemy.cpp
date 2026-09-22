@@ -29,7 +29,7 @@ EnemyType RandomEnemyType(Random& random) {
 }
 
 // 出現時に種類を適用。攻撃パターン・色は不変なのでここで1回だけ導出して保持する
-void Enemy::Spawn(float startX, float startY, EnemyType type) {
+/*void Enemy::Spawn(float startX, float startY, EnemyType type) {
 	
 	// プールの使用されていない敵を、出現位置にセットして起動する
 	isActive = true;
@@ -42,6 +42,25 @@ void Enemy::Spawn(float startX, float startY, EnemyType type) {
 	stats = GetEnemyStats(enemyType);
 	hp = stats.hp;
 	vY = stats.speed;
+}*/
+
+// 出現時に種類を適用。攻撃パターン・色は不変なのでここで1回だけ導出して保持する
+void Enemy::Spawn(float targetX, float targetY, EnemyType type) {
+
+	// プールの使用されていない敵を、出現位置にセットして起動する
+	isActive = true;
+	x = targetX;
+	y = START_Y;
+	targetPosX = targetX;
+	targetPosY = targetY;
+	moveWaitTimer = WAIT_DURATION;
+	enemyType = type;
+	attackPattern = TypeToPattern(enemyType);
+	bodyColor = GetPatternColor(attackPattern);
+	stats = GetEnemyStats(enemyType);
+	moveState = MoveState::Moving;
+	hp = stats.hp;
+	vY = stats.speed;
 }
 
 // 移動しつつ、一定間隔で自分の種別のパターンを発射する
@@ -49,12 +68,23 @@ void Enemy::Update(EnemyBulletManager& enemyBulletManager, float playerX, float 
 
 	if (!isActive) return;
 
-	shotTimer++;
+	if (moveState == MoveState::Moving) y += vY;
 
-	if (shotTimer >= stats.shotInterval)
+	if (y >= targetPosY && moveState == MoveState::Moving)
 	{
-		enemyBulletManager.Fire(attackPattern, x, y, playerX, playerY, random);
-		shotTimer = 0;
+		y = targetPosY;
+		moveState = MoveState::Arrived;
+	}
+
+	if (moveState == MoveState::Arrived)
+	{
+		shotTimer++;
+
+		if (shotTimer >= stats.shotInterval)
+		{
+			enemyBulletManager.Fire(attackPattern, x, y, playerX, playerY, random);
+			shotTimer = 0;
+		}
 	}
 }
 
@@ -72,7 +102,7 @@ void Enemy::TakeDamage(int damage) {
 }
 
 // 領域内をランダムに移動する（目標点方式）。
-void Enemy::UpdateMovement(Random& random) {
+/*void Enemy::UpdateMovement(Random& random) {
 
 	// 領域内をランダムに移動。Waiting(停止)→目標抽選→Moving(移動)→到着→Waiting を繰り返す
 	if (moveState == MoveState::Waiting)
@@ -113,7 +143,7 @@ void Enemy::UpdateMovement(Random& random) {
 			y += vY;
 		}
 	}
-}
+}*/
 
 bool Enemy::IsOutOfScreen() const {
 
