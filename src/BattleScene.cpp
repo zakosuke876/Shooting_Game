@@ -174,10 +174,6 @@ void BattleScene::Draw(const GameData& gameData, const MasterData& masterData) c
 	// 進行度バー描画は雑魚フェーズのみ行う
 	if (currentPhase == BattlePhase::LowEnemy) DrawProgressBar();
 
-	//DrawString(600, 300, "Battle", GetColor(255, 255, 255));
-
-	//DrawString(600, 650, "Press SPACE", GetColor(255, 255, 255));
-
 	DrawFormatString(10, 30, GetColor(255, 255, 255), "SCORE:%d", gameData.GetScore());
 
 	// ボスHPゲージはボスフェーズのみ行う
