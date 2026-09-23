@@ -6,3 +6,5 @@ unsigned int SelectColor(bool selected);
 unsigned int ColorWhite();
 
 unsigned int ColorYellow();
+
+unsigned int ColorRed();

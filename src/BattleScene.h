@@ -65,7 +65,7 @@ private:
 
 	// ボス出現までの時間
 	// 60fps ボスまで90秒
-	static constexpr int STAGE_DURATION = 60 * 9;
+	static constexpr int STAGE_DURATION = 60 * 90;
 
 	// 20秒ごとに敵を強くする
 	static constexpr int ENEMY_GROW_INTERVAL = 60 * 20;
@@ -83,6 +83,35 @@ private:
 	// バーの縦幅
 	static constexpr int BAR_TOP = 120;
 	static constexpr int BAR_BOTTOM = 600;
+
+	// ポーズ中かどうか
+	bool isPaused = false;
+
+	// ポーズメニューの選択肢
+	enum class PauseMenu {
+		Close,     // 再開(ポーズを閉じる)
+		TitleBack  // タイトルへ戻る
+	};
+
+	// 現在選んでいる選択肢
+	PauseMenu pauseMenu = PauseMenu::Close;
+
+	Scene UpdatePause(const InputManager& inputManager);
+	void DrawPause() const;
+
+	static constexpr const char* PAUSE_HEADER          = "PAUSE";
+	static constexpr const char* PAUSE_CLOSE_TEXT      = "閉じる";
+	static constexpr const char* PAUSE_TITLE_BACK_TEXT = "タイトルへ戻る";
+
+	static constexpr const int PAUSE_HEADER_Y = 100;
+	static constexpr const int PAUSE_CLOSE_TEXT_Y = 450;
+	static constexpr const int PAUSE_TITLE_BACK_TEXT_Y = 550;
+
+	// 不透明度。ポーズの下のゲーム画面を薄暗くする
+	static constexpr int OVERLAY_ALPHA = 160;
+
+	static constexpr int HEADER_FONT_SIZE = 32;
+	static constexpr const int MENU_FONT_SIZE = 20;
 
 	Player player;
 	BulletManager bulletManager;

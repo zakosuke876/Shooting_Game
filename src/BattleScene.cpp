@@ -3,6 +3,8 @@
 #include "GameData.h"
 #include "MasterData.h"
 #include "Background.h"
+#include "DrawUtil.h"
+#include "Color.h"
 #include "DxLib.h"
 
 // このcpp内だけで使う変換関数
@@ -38,6 +40,15 @@ Scene BattleScene::Update(const InputManager& inputManager, GameData& gameData, 
 		isInitialized = true;
 	}
 
+	// ESCでポーズを開閉する
+	if (inputManager.IsPressed(KEY_INPUT_ESCAPE)) isPaused = !isPaused;
+
+	// ポーズ中はゲーム更新しない
+	if (isPaused)
+	{
+		return UpdatePause(inputManager);
+	}
+
 	UpdatePhase();
 
 	backGround.Update();
@@ -61,6 +72,30 @@ void BattleScene::UpdatePhase() {
 		currentPhase = BattlePhase::Boss;
 		boss.Spawn(640, 150);
 	}
+}
+
+// ポーズメニューの入力処理をする
+Scene BattleScene::UpdatePause(const InputManager& inputManager) {
+
+	if (inputManager.IsPressed(KEY_INPUT_UP))
+	{
+		pauseMenu = PauseMenu::Close;
+	}
+
+	if (inputManager.IsPressed(KEY_INPUT_DOWN))
+	{
+		pauseMenu = PauseMenu::TitleBack;
+	}
+
+	if (inputManager.IsPressed(KEY_INPUT_RETURN))
+	{
+		// タイトルへ戻るが選択されていれば遷移。それ以外はポーズを解除
+		if (pauseMenu == PauseMenu::TitleBack) return Scene::Title;
+
+		isPaused = false;
+	}
+
+	return Scene::Battle;
 }
 
 // 当たり判定をまとめて処理し、撃破スコアを加算する
@@ -139,14 +174,42 @@ void BattleScene::Draw(const GameData& gameData, const MasterData& masterData) c
 	// 進行度バー描画は雑魚フェーズのみ行う
 	if (currentPhase == BattlePhase::LowEnemy) DrawProgressBar();
 
-	DrawString(600, 300, "Battle", GetColor(255, 255, 255));
+	//DrawString(600, 300, "Battle", GetColor(255, 255, 255));
 
-	DrawString(600, 650, "Press SPACE", GetColor(255, 255, 255));
+	//DrawString(600, 650, "Press SPACE", GetColor(255, 255, 255));
 
 	DrawFormatString(10, 30, GetColor(255, 255, 255), "SCORE:%d", gameData.GetScore());
 
 	// ボスHPゲージはボスフェーズのみ行う
 	if (currentPhase == BattlePhase::Boss) boss.DrawGauge();
+
+	if (isPaused)
+	{
+		DrawPause();
+	}
+}
+
+void BattleScene::DrawPause() const {
+
+	SetDrawBlendMode(DX_BLENDMODE_ALPHA, OVERLAY_ALPHA);
+
+	DrawBox(0, 0, GameConfig::SCREEN_WIDTH, GameConfig::SCREEN_HEIGHT, GetColor(0, 0, 0), TRUE);
+
+	// ブレンドモードを通常へ戻す
+	SetDrawBlendMode(DX_BLENDMODE_NOBLEND, 0);
+
+	SetFontSize(HEADER_FONT_SIZE);
+
+	DrawStringCentered(PAUSE_HEADER_Y, PAUSE_HEADER, ColorRed());
+
+	SetFontSize(MENU_FONT_SIZE);
+
+	// 選択中の項目は色を変えて強調する
+	DrawStringCentered(PAUSE_CLOSE_TEXT_Y, PAUSE_CLOSE_TEXT, SelectColor(pauseMenu == PauseMenu::Close));
+	DrawStringCentered(PAUSE_TITLE_BACK_TEXT_Y, PAUSE_TITLE_BACK_TEXT, SelectColor(pauseMenu == PauseMenu::TitleBack));
+
+	// フォントサイズを基準へ戻す
+	SetFontSize(GameConfig::BASE_FONT_SIZE);
 }
 
 void BattleScene::DrawProgressBar() const {

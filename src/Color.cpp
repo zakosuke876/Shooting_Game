@@ -16,3 +16,8 @@ unsigned int ColorYellow() {
 
 	return GetColor(255, 255, 0);
 }
+
+unsigned int ColorRed() {
+
+	return GetColor(255, 0, 0);
+}
