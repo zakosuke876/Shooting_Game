@@ -33,6 +33,7 @@ void Player::Draw(const SpriteManager& spriteManager) const {
 	// 無敵中はBLINK_TIMEごとに点滅
 	if (IsInvincible() && (invincibleTimer / BLINK_TIME) % 2 == 0) return;
 
+	// 中心原点で自機スプライトを描画
 	DrawRotaGraph(static_cast<int>(x), static_cast<int>(y), 1.0, 0.0, spriteManager.GetPlayerHandle(), TRUE);
 }
 
@@ -65,6 +66,7 @@ void Player::ApplyAttackLevel(int level) {
 	attack = BASE_ATTACK + (level * ATTACK_PER_LEVEL);
 }
 
+// 装備中の弾の挙動を設定する
 void Player::ApplyBulletPattern(PlayerBulletPattern pattern) {
 
 	currentPattern = pattern;

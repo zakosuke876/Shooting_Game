@@ -2,6 +2,7 @@
 #include "Enemy.h"
 #include "GameConfig.h"
 #include "Random.h"
+#include "SpriteManager.h"
 #include "DxLib.h"
 
 AttackPattern TypeToPattern(EnemyType type) {
@@ -86,12 +87,13 @@ void Enemy::Update(EnemyBulletManager& enemyBulletManager, float playerX, float 
 	}
 }
 
-// 種別ごとの色で描画（弾と同じGetPatternColorを使い色を揃える）
-void Enemy::Draw() const {
+// 種別ごとのスプライトを中心原点で描画する
+void Enemy::Draw(const SpriteManager& spriteManager) const {
 
 	if (!isActive) return;
 
-	DrawCircle(static_cast<int>(x), static_cast<int>(y), static_cast<int>(RADIUS), bodyColor, TRUE);
+	// 種別ごとのスプライトで描画
+	DrawRotaGraph(static_cast<int>(x), static_cast<int>(y), 1.0, 0.0, spriteManager.GetEnemyHandle(enemyType), TRUE);
 }
 
 void Enemy::TakeDamage(int damage) {

@@ -163,7 +163,7 @@ void BattleScene::Draw(const GameData& gameData, const MasterData& masterData, c
 
 	bulletManager.Draw();
 
-	enemyManager.Draw();
+	enemyManager.Draw(spriteManager);
 
 	// ボス戦の間だけ描画する
 	if (currentPhase == BattlePhase::Boss) boss.Draw();

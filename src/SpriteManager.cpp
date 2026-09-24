@@ -3,11 +3,19 @@
 
 SpriteManager::SpriteManager() : playerHandle(LoadGraph(PLAYER_PATH))
 {
+	// パスと同じ並びで種別ごとに読み込む
+	for (int i = 0; i < static_cast<int>(EnemyType::Count); i++)
+	{
+		enemyHandles[i] = LoadGraph(ENEMY_PATHS[i]);
+	}
 }
 
 SpriteManager::~SpriteManager() {
 
-	if (playerHandle == -1) return;
+	if (playerHandle != -1) DeleteGraph(playerHandle);
 
-	DeleteGraph(playerHandle);
+	for (int i = 0; i < static_cast<int>(EnemyType::Count); i++)
+	{
+		if (enemyHandles[i] != -1) DeleteGraph(enemyHandles[i]);
+	}
 }

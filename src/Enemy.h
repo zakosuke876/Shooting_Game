@@ -25,13 +25,16 @@ AttackPattern TypeToPattern(EnemyType type);
 // 乱数から種類を1つ返す（EnemyManagerがスポーンで使用）
 EnemyType RandomEnemyType(Random& random);
 
+// 前方宣言
+class SpriteManager;
+
 // 1体の敵。EnemyManagerのプールで管理される
 class Enemy {
 public:
 
 	void Spawn(float targetX, float targetY, EnemyType type, int level);
 	void Update(EnemyBulletManager& enemyBulletManager, float playerX, float playerY, Random& random);
-	void Draw() const;
+	void Draw(const SpriteManager& spriteManager) const;
 	void TakeDamage(int damage);
 
 	bool IsDead() const { return hp <= 0; }

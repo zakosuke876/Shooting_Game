@@ -4,13 +4,14 @@
 
 // 前方宣言
 class Random;
+class SpriteManager;
 
 // 敵のオブジェクトプール。起動時に固定数を確保し、一定間隔で出現させる
 class EnemyManager {
 public:
 
 	void Update(EnemyBulletManager& enemyBulletManager, float playerX, float playerY, Random& random, int level, bool bossActive);
-	void Draw() const;
+	void Draw(const SpriteManager& spriteManager) const;
 
 	// 指定した種類を指定した位置に湧かす
 	//void Spawn(EnemyType type, float x, float y);

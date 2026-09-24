@@ -60,25 +60,13 @@ bool EnemyManager::HasActiveEnemy() const {
 	return false;
 }
 
-/*void EnemyManager::Spawn(EnemyType type, float x, float y) {
-
-	for (auto& e : enemies)
-	{
-		if (e.IsActive()) continue;
-
-		e.Spawn(x, y, type);
-
-		return;
-	}
-}*/
-
-void EnemyManager::Draw() const {
+void EnemyManager::Draw(const SpriteManager& spriteManager) const {
 
 	for (const auto& e : enemies)
 	{
 		if (!e.IsActive()) continue;
 
-		e.Draw();
+		e.Draw(spriteManager);
 	}
 }
 
