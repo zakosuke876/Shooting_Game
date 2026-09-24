@@ -11,6 +11,7 @@ public:
 	SpriteManager& operator = (const SpriteManager&) = delete;
 
 	int GetPlayerHandle() const { return playerHandle; }
+	int GetBossHandle() const { return bossHandle; }
 
 	int GetEnemyHandle(EnemyType type) const { return enemyHandles[static_cast<int>(type)]; }
 
@@ -24,4 +25,7 @@ private:
 
 	int playerHandle = -1;
 	static constexpr const char* PLAYER_PATH = "assets/Player.png";
+
+	int bossHandle = -1;
+	static constexpr const char* BOSS_PATH = "assets/Boss.png";
 };

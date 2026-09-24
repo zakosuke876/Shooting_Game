@@ -4,6 +4,7 @@
 // 前方宣言
 class EnemyBulletManager;
 class Random;
+class SpriteManager;
 enum class AttackPattern;
 
 // ステージ終盤に出現するボス。HP制で、移動しながら攻撃パターンをランダムに撃つ
@@ -14,7 +15,7 @@ public:
 	void Update(EnemyBulletManager& enemyBulletManager, float playerX, float playerY, Random& random);
 	
 	// ボス本体を描画
-	void Draw() const;
+	void Draw(const SpriteManager& spriteManager) const;
 
 	// HPゲージを描画
 	void DrawGauge() const;

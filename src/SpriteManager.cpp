@@ -1,7 +1,8 @@
 ﻿#include "SpriteManager.h"
 #include "DxLib.h"
 
-SpriteManager::SpriteManager() : playerHandle(LoadGraph(PLAYER_PATH))
+SpriteManager::SpriteManager()
+	: playerHandle(LoadGraph(PLAYER_PATH)), bossHandle(LoadGraph(BOSS_PATH))
 {
 	// パスと同じ並びで種別ごとに読み込む
 	for (int i = 0; i < static_cast<int>(EnemyType::Count); i++)
@@ -13,6 +14,8 @@ SpriteManager::SpriteManager() : playerHandle(LoadGraph(PLAYER_PATH))
 SpriteManager::~SpriteManager() {
 
 	if (playerHandle != -1) DeleteGraph(playerHandle);
+
+	if (bossHandle != -1) DeleteGraph(bossHandle);
 
 	for (int i = 0; i < static_cast<int>(EnemyType::Count); i++)
 	{

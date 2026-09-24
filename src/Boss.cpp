@@ -3,6 +3,7 @@
 #include "Boss.h"
 #include "EnemyBulletManager.h"
 #include "Random.h"
+#include "SpriteManager.h"
 #include "Dxlib.h"
 
 void Boss::Spawn(float startX, float startY) {
@@ -29,9 +30,10 @@ void Boss::Update(EnemyBulletManager& enemyBulletManager, float playerX, float p
 	}
 }
 
-void Boss::Draw() const {
+void Boss::Draw(const SpriteManager& spriteManager) const {
 
-	DrawCircle(static_cast<int>(x), static_cast<int>(y), static_cast<int>(RADIUS), GetColor(255, 0, 255), TRUE);
+	// 中心原点でボススプライトを描画
+	DrawRotaGraph(static_cast<int>(x), static_cast<int>(y), 1.0, 0.0, spriteManager.GetBossHandle(), TRUE);
 }
 
 void Boss::DrawGauge() const {
