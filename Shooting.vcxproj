@@ -39,6 +39,7 @@
     <ClCompile Include="src\TitleScene.cpp" />
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="src\AttackPattern.h" />
     <ClInclude Include="src\Background.h" />
     <ClInclude Include="src\BattleScene.h" />
     <ClInclude Include="src\Boss.h" />

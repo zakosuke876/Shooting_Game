@@ -1,6 +1,7 @@
 ﻿#pragma once
 #include <array>
 #include "Enemy.h"
+#include "AttackPattern.h"
 
 class SpriteManager {
 public:

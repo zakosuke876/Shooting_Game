@@ -1,4 +1,5 @@
 ﻿#pragma once
+#include "AttackPattern.h"
 
 // 弾の動き方（直進か反射か）
 enum class EnemyBulletPattern {

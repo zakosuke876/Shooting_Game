@@ -185,5 +185,8 @@
     <ClInclude Include="src\SpriteManager.h">
       <Filter>src</Filter>
     </ClInclude>
+    <ClInclude Include="src\AttackPattern.h">
+      <Filter>src</Filter>
+    </ClInclude>
   </ItemGroup>
 </Project>

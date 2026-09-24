@@ -5,7 +5,6 @@
 class EnemyBulletManager;
 class Random;
 class SpriteManager;
-enum class AttackPattern;
 
 // ステージ終盤に出現するボス。HP制で、移動しながら攻撃パターンをランダムに撃つ
 class Boss {
