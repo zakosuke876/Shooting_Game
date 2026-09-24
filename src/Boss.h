@@ -24,7 +24,11 @@ public:
 	bool IsDead() const { return hp <= 0; }
 	float GetX() const { return x; }
 	float GetY() const { return y; }
-	float GetRadius() const { return RADIUS; }
+	float GetHalfWidth() const { return HALF_WIDTH; }
+	float GetHalfHeight() const { return HALF_HEIGHT; }
+
+	float GetHitBoxOffsetY() const { return HITBOX_OFFSET_Y; }
+
 	int GetAttack() const { return ATTACK; }
 
 private:
@@ -91,4 +95,10 @@ private:
 	static constexpr int SHOT_INTERVAL = 60 * 3;
 
 	static constexpr float RADIUS = 30.0f;
+
+	// 矩形の当たり判定に使う
+	static constexpr float HALF_WIDTH = 55.0f;
+	static constexpr float HALF_HEIGHT = 35.0f;
+
+	static constexpr float HITBOX_OFFSET_Y = -20.0f;
 };

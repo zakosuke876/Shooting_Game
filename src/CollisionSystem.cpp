@@ -1,4 +1,5 @@
-﻿#include "CollisionSystem.h"
+﻿#include <algorithm>
+#include "CollisionSystem.h"
 #include "BulletManager.h"
 #include "Bullet.h"
 #include "EnemyManager.h"
@@ -21,12 +22,20 @@ int CollisionSystem::Update(BulletManager& bulletManager, EnemyManager& enemyMan
 
 void CollisionSystem::CheckBossCollision(BulletManager& bulletManager, Player& player, Boss& boss) {
 
+	float cx = boss.GetX();
+	float cy = boss.GetY() + boss.GetHitBoxOffsetY();
+
+	float left   = cx - boss.GetHalfWidth();
+	float right  = cx + boss.GetHalfWidth();
+	float top    = cy - boss.GetHalfHeight();
+	float bottom = cy + boss.GetHalfHeight();
+
 	// 弾とボスとの当たり判定
 	for (auto& b : bulletManager.GetBullets())
 	{
 		if (!b.IsActive()) continue;
 
-		if (IsCircleHit(b.GetX(), b.GetY(), b.GetRadius(), boss.GetX(), boss.GetY(), boss.GetRadius()))
+		if (IsRectCircleHit(left, right, top, bottom, b.GetX(), b.GetY(), b.GetRadius()))
 		{
 			// 貫通は間隔中だけ飛ばす
 			if (b.GetType() == PlayerBulletPattern::Penetrate && !b.IsAttackHit()) continue;
@@ -47,7 +56,7 @@ void CollisionSystem::CheckBossCollision(BulletManager& bulletManager, Player& p
 	}
 
 	// 自機とボスとの当たり判定
-	if (IsCircleHit(player.GetX(), player.GetY(), player.GetRadius(), boss.GetX(), boss.GetY(), boss.GetRadius()))
+	if (IsRectCircleHit(left, right, top, bottom, player.GetX(), player.GetY(), player.GetRadius()))
 	{
 		// 自機に衝突攻撃力分のダメージ
 		player.TakeDamage(boss.GetAttack());
@@ -155,4 +164,15 @@ bool CollisionSystem::IsCircleHit(float x1, float y1, float r1, float x2, float 
 	float totalRadius = r1 + r2;
 
 	return (distanceSq < totalRadius * totalRadius);
+}
+
+bool CollisionSystem::IsRectCircleHit(float left, float right, float top, float bottom, float x, float y, float radius) const {
+
+	float closestX = std::clamp(x, left, right);
+	float closestY = std::clamp(y, top, bottom);
+
+	float dX = x - closestX;
+	float dY = y - closestY;
+
+	return (dX * dX + dY * dY < radius * radius);
 }
