@@ -170,7 +170,7 @@ void BattleScene::Draw(const GameData& gameData, const MasterData& masterData, c
 
 	player.Draw(spriteManager);
 
-	enemyBulletManager.Draw();
+	enemyBulletManager.Draw(spriteManager);
 
 	// 進行度バー描画は雑魚フェーズのみ行う
 	if (currentPhase == BattlePhase::LowEnemy) DrawProgressBar();

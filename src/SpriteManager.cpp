@@ -9,6 +9,11 @@ SpriteManager::SpriteManager()
 	{
 		enemyHandles[i] = LoadGraph(ENEMY_PATHS[i]);
 	}
+
+	for (int i = 0; i < static_cast<int>(AttackPattern::Count); i++)
+	{
+		enemyBulletHandles[i] = LoadGraph(ENEMY_BULLET_PATHS[i]);
+	}
 }
 
 SpriteManager::~SpriteManager() {
@@ -22,5 +27,10 @@ SpriteManager::~SpriteManager() {
 	for (int i = 0; i < static_cast<int>(EnemyType::Count); i++)
 	{
 		if (enemyHandles[i] != -1) DeleteGraph(enemyHandles[i]);
+	}
+
+	for (int i = 0; i < static_cast<int>(AttackPattern::Count); i++)
+	{
+		if (enemyBulletHandles[i] != -1) DeleteGraph(enemyBulletHandles[i]);
 	}
 }

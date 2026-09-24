@@ -29,14 +29,14 @@ AttackPattern RandomAttackPattern(Random& random) {
 	}
 }
 
-void EnemyBulletManager::ShootRequest(float startX, float startY, float startVX, float startVY, EnemyBulletPattern pattern, int reflectCount, int color) {
+void EnemyBulletManager::ShootRequest(float startX, float startY, float startVX, float startVY, EnemyBulletPattern pattern, int reflectCount, AttackPattern startAttackPattern) {
 
 	// 非アクティブな弾を1つ探して発射する。無ければ何もしない
 	for (auto& b : bullets)
 	{
 		if (b.IsActive()) continue;
 
-		b.Shoot(startX, startY, startVX, startVY, pattern, reflectCount, color);
+		b.Shoot(startX, startY, startVX, startVY, pattern, reflectCount, startAttackPattern);
 
 		// 1回の発射要求で1発だけ発射するため、撃ったら終了
 		return;
@@ -53,13 +53,13 @@ void EnemyBulletManager::Update() {
 	}
 }
 
-void EnemyBulletManager::Draw() const {
+void EnemyBulletManager::Draw(const SpriteManager& spriteManager) const {
 
 	for (const auto& b : bullets)
 	{
 		if (!b.IsActive()) continue;
 
-		b.Draw();
+		b.Draw(spriteManager);
 	}
 }
 
@@ -70,9 +70,6 @@ void EnemyBulletManager::Fire(AttackPattern pattern, float fromX, float fromY, f
 	float vY = 0.0f;
 	EnemyBulletPattern bulletPattern = EnemyBulletPattern::Straight;
 	int reflectCount = 0;
-
-	// 色はパターンだけで決まるのでswitchの外で一度に決める
-	int color = GetPatternColor(pattern);
 
 	switch (pattern)
 	{
@@ -121,5 +118,5 @@ void EnemyBulletManager::Fire(AttackPattern pattern, float fromX, float fromY, f
 		}
 	}
 
-	ShootRequest(fromX, fromY, vX, vY, bulletPattern, reflectCount, color);
+	ShootRequest(fromX, fromY, vX, vY, bulletPattern, reflectCount, pattern);
 }

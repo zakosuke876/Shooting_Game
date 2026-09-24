@@ -1,22 +1,24 @@
 ﻿#pragma once
 #include "AttackPattern.h"
 
+// 前方宣言
+class SpriteManager;
+
 // 弾の動き方（直進か反射か）
 enum class EnemyBulletPattern {
 	Straight, // 直進
 	Reflect   // 壁で反射する
 };
 
-
 // 1発の敵弾。EnemyBulletManagerのプールで管理され、自機に当たる。
 // 発射時に速度ベクトルを受け取り、任意方向へ飛ぶ（まっすぐ/自機狙いを向きで表現）
 class EnemyBullet {
 public:
 
-	// 動き方・残り反射回数・色を受け取る（反射や色分けのために発射時に渡される）
-	void Shoot(float startX, float startY, float startVX, float startVY, EnemyBulletPattern pattern, int startReflectCount, int color);
+	// 動き方・残り反射回数・攻撃種別を受け取る（反射やスプライト選択のために発射時に渡される）
+	void Shoot(float startX, float startY, float startVX, float startVY, EnemyBulletPattern pattern, int startReflectCount, AttackPattern startAttackPattern);
 	void Update();
-	void Draw() const;
+	void Draw(const SpriteManager& spriteManager) const;
 
 	bool IsActive() const { return isActive; }
 	float GetX() const { return x; }
@@ -50,6 +52,5 @@ private:
 	// この弾の動き方。既定は直進（未初期化を避ける）
 	EnemyBulletPattern bulletPattern = EnemyBulletPattern::Straight;
 
-	// 弾の色。パターン別にFireで決めた値を発射時に受け取る
-	int bulletColor = 0;
+	AttackPattern attackPattern = AttackPattern::Straight;
 };

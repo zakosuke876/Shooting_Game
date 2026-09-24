@@ -5,15 +5,15 @@
 
 // 前方宣言
 class Random;
+class SpriteManager;
 
 // 敵弾のオブジェクトプール。ボスと雑魚が共用する。
 // 起動時に固定数を確保し、生存フラグで使いまわす。実行中に生成/破棄しない
 class EnemyBulletManager {
 public:
 
-
 	void Update();
-	void Draw() const;
+	void Draw(const SpriteManager& spriteManager) const;
 
 	// 攻撃パターンから速度を決めて発射する。撃つ側はパターンと座標を渡すだけ
 	void Fire(AttackPattern pattern, float fromX, float fromY, float targetX, float targetY, Random& random);
@@ -24,7 +24,7 @@ public:
 private:
 
 	// 動き方・反射回数・色を弾へ渡す内部処理（Fireから呼ぶ）
-	void ShootRequest(float startX, float startY, float startVX, float startVY, EnemyBulletPattern pattern, int startReflectCount, int color);
+	void ShootRequest(float startX, float startY, float startVX, float startVY, EnemyBulletPattern pattern, int startReflectCount, AttackPattern startAttackPattern);
 
 	// プールの最大同時弾数
 	static constexpr int BULLET_MAX = 128;

@@ -16,6 +16,7 @@ public:
 	int GetBossHandle() const { return bossHandle; }
 
 	int GetEnemyHandle(EnemyType type) const { return enemyHandles[static_cast<int>(type)]; }
+	int GetEnemyBulletHandle(AttackPattern pattern) const { return enemyBulletHandles[static_cast<int>(pattern)]; }
 
 private:
 
@@ -30,6 +31,12 @@ private:
 
 	int playerBulletHandle = -1;
 	static constexpr const char* PLAYER_BULLET_PATH = "assets/PlayerBullet.png";
+
+	// 攻撃種別ごとの画像ハンドル。AttackPatternの値を添え字にする
+	std::array<int, static_cast<int>(AttackPattern::Count)> enemyBulletHandles{};
+
+	// enemyBulletHandlesと同じ並び(AttackPatternの宣言順)で対応させる
+	static constexpr const char* ENEMY_BULLET_PATHS[] = { "assets/EnemyBulletStraight.png", "assets/EnemyBulletAimed.png", "assets/EnemyBulletReflect.png" };
 
 	int bossHandle = -1;
 	static constexpr const char* BOSS_PATH = "assets/Boss.png";

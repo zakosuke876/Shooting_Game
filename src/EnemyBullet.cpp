@@ -1,10 +1,12 @@
 ﻿#include <algorithm>
+#include <cmath>
 #include "EnemyBullet.h"
+#include "SpriteManager.h"
 #include "GameConfig.h"
 #include "DxLib.h"
 
-// 発射位置・速度・動き方・回数・色をセットして起動する
-void EnemyBullet::Shoot(float startX, float startY, float startVX, float startVY, EnemyBulletPattern pattern, int startReflectCount, int color) {
+// 発射位置・速度・動き方・回数・攻撃種別をセットして起動する
+void EnemyBullet::Shoot(float startX, float startY, float startVX, float startVY, EnemyBulletPattern pattern, int startReflectCount, AttackPattern startAttackPattern) {
 
 	// プールの使用されていない弾を、発射位置にセットして起動する
 	isActive = true;
@@ -14,7 +16,7 @@ void EnemyBullet::Shoot(float startX, float startY, float startVX, float startVY
 	vY = startVY;
 	bulletPattern = pattern;
 	reflectCount = startReflectCount;
-	bulletColor = color;
+	attackPattern = startAttackPattern;
 }
 
 // 動き方で分岐。直進は画面外で消滅、反射は4辺で跳ね返り、回数で消滅する
@@ -71,11 +73,13 @@ void EnemyBullet::Update() {
 	}
 }
 
-void EnemyBullet::Draw() const {
+void EnemyBullet::Draw(const SpriteManager& spriteManager) const {
 
 	if (!isActive) return;
 
-	DrawCircle(static_cast<int>(x), static_cast<int>(y), static_cast<int>(RADIUS), bulletColor, TRUE);
+	float angle = atan2f(vX, -vY);
+
+	DrawRotaGraph(static_cast<int>(x), static_cast<int>(y), 1.0, angle, spriteManager.GetEnemyBulletHandle(attackPattern), TRUE);
 }
 
 bool EnemyBullet::IsOutOfScreen() const {
