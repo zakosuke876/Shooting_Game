@@ -35,7 +35,7 @@ Scene TitleScene::Update(const InputManager& inputManager, GameData& gameData, c
 	return Scene::Title;
 }
 
-void TitleScene::Draw(const GameData& gameData, const MasterData& masterData) const {
+void TitleScene::Draw(const GameData& gameData, const MasterData& masterData, const SpriteManager& spriteManager) const {
 
 	const int buttonCount = static_cast<int>(MenuButton::Count);
 

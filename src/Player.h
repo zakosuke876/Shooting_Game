@@ -5,6 +5,7 @@
 // 前方宣言
 class InputManager;
 class BulletManager;
+class SpriteManager;
 
 // 自機。WASDで移動し画面内に制限される。HPを持ち0で死亡する
 class Player {
@@ -12,7 +13,7 @@ public:
 
 	// 毎フレーム更新：移動と発射を行う
 	void Update(const InputManager& inputManager, BulletManager& bulletManager);
-	void Draw() const;
+	void Draw(const SpriteManager& spriteManager) const;
 	void TakeDamage(int damage);
 
 	// 強化レベルに応じて、最大HPを設定し、満タンにする

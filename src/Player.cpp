@@ -2,6 +2,7 @@
 #include "Player.h"
 #include "InputManager.h"
 #include "BulletManager.h"
+#include "SpriteManager.h"
 #include "Dxlib.h"
 
 void Player::Update(const InputManager& inputManager, BulletManager& bulletManager) {
@@ -24,7 +25,7 @@ void Player::Update(const InputManager& inputManager, BulletManager& bulletManag
 	if (inputManager.IsDown(KEY_INPUT_SPACE)) Fire(bulletManager);
 }
 
-void Player::Draw() const {
+void Player::Draw(const SpriteManager& spriteManager) const {
 
 	// 画面下に残HP表示
 	DrawFormatString(300, 700, GetColor(255, 255, 255), "残HP : %d", hp);
@@ -32,7 +33,7 @@ void Player::Draw() const {
 	// 無敵中はBLINK_TIMEごとに点滅
 	if (IsInvincible() && (invincibleTimer / BLINK_TIME) % 2 == 0) return;
 
-	DrawCircle(static_cast<int>(x), static_cast<int>(y), static_cast<int>(HALF_BODY), GetColor(255, 255, 255), TRUE);
+	DrawRotaGraph(static_cast<int>(x), static_cast<int>(y), 1.0, 0.0, spriteManager.GetPlayerHandle(), TRUE);
 }
 
 void Player::TakeDamage(int damage) {

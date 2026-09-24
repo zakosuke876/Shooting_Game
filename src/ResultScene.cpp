@@ -13,7 +13,7 @@ Scene ResultScene::Update(const InputManager& inputManager, GameData& gameData, 
 	return Scene::Result;
 }
 
-void ResultScene::Draw(const GameData& gameData, const MasterData& masterData) const {
+void ResultScene::Draw(const GameData& gameData, const MasterData& masterData, const SpriteManager& spriteManager) const {
 
 	const char* title = (gameData.GetResult() == GameData::GameResult::Clear) ? "GAME CLEAR" : "GAME OVER";
 

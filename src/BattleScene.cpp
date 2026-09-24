@@ -3,6 +3,7 @@
 #include "GameData.h"
 #include "MasterData.h"
 #include "Background.h"
+#include "SpriteManager.h"
 #include "DrawUtil.h"
 #include "Color.h"
 #include "DxLib.h"
@@ -156,7 +157,7 @@ Scene BattleScene::JudgeResult(GameData& gameData) {
 	return Scene::Battle;
 }
 
-void BattleScene::Draw(const GameData& gameData, const MasterData& masterData) const {
+void BattleScene::Draw(const GameData& gameData, const MasterData& masterData, const SpriteManager& spriteManager) const {
 
 	backGround.Draw();
 
@@ -167,7 +168,7 @@ void BattleScene::Draw(const GameData& gameData, const MasterData& masterData) c
 	// ボス戦の間だけ描画する
 	if (currentPhase == BattlePhase::Boss) boss.Draw();
 
-	player.Draw();
+	player.Draw(spriteManager);
 
 	enemyBulletManager.Draw();
 

@@ -5,6 +5,7 @@
 #include "SaveSystem.h"
 #include "MasterData.h"
 #include "Random.h"
+#include  "SpriteManager.h"
 
 class Game {
 public:
@@ -19,5 +20,6 @@ private:
 	SaveSystem saveSystem;
 	MasterData masterData;
 	Random random;
+	SpriteManager spriteManager;
 };
 

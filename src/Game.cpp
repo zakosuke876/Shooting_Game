@@ -22,7 +22,7 @@ void Game::Run() {
 		inputManager.Update();
 		ClearDrawScreen();
 		sceneManager.Update(inputManager, gameData, masterData, random);
-		sceneManager.Draw(gameData, masterData);
+		sceneManager.Draw(gameData, masterData, spriteManager);
 		ScreenFlip();
 
 		// 目標時間まで待って1フレームを一定長に保つ

@@ -8,6 +8,7 @@ class SceneBase;
 class GameData;
 class MasterData;
 class Random;
+class SpriteManager;
 
 // シーンの生成・切り替え・更新/描画の委譲を担う
 class SceneManager {
@@ -16,7 +17,7 @@ public:
 	SceneManager();
 	~SceneManager();
 	void Update(const InputManager& inputManager, GameData& gameData, const MasterData& masterData, Random& random);
-	void Draw(const GameData& gameData, const MasterData& masterData) const;
+	void Draw(const GameData& gameData, const MasterData& masterData, const SpriteManager& spriteManager) const;
 
 	// ゲーム終了判定に使用する
 	bool IsGameFinished() const { return isGameFinished; }

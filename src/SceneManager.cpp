@@ -31,9 +31,9 @@ void SceneManager::Update(const InputManager& inputManager, GameData& gameData, 
 	if (currentScene != next) SceneChange(next);
 }
 
-void SceneManager::Draw(const GameData& gameData, const MasterData& masterData) const {
+void SceneManager::Draw(const GameData& gameData, const MasterData& masterData, const SpriteManager& spriteManager) const {
 
-	activeScene->Draw(gameData, masterData);
+	activeScene->Draw(gameData, masterData, spriteManager);
 }
 
 void SceneManager::SceneChange(Scene nextScene) {

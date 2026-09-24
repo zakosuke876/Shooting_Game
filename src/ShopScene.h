@@ -7,13 +7,14 @@ class InputManager;
 class GameData;
 class MasterData;
 class Random;
+class SpriteManager;
 
 class ShopScene : public SceneBase {
 public:
 
 	~ShopScene() override = default;
 	Scene Update(const InputManager& inputManager, GameData& gameData, const MasterData& masterData, Random& random) override;
-	void Draw(const GameData& gameData, const MasterData& masterData) const override;
+	void Draw(const GameData& gameData, const MasterData& masterData, const SpriteManager& spriteManager) const override;
 
 private:
 

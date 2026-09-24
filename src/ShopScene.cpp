@@ -116,7 +116,7 @@ void ShopScene::BuySelected(GameData& gameData, const MasterData& masterData) {
 	}
 }
 
-void ShopScene::Draw(const GameData& gameData, const MasterData& masterData) const {
+void ShopScene::Draw(const GameData& gameData, const MasterData& masterData, const SpriteManager& spriteManager) const {
 
 	DrawFormatString(600, 350, GetColor(255, 255, 255), "COIN: %d", gameData.GetCurrency());
 
