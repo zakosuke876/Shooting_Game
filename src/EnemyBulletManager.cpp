@@ -3,18 +3,6 @@
 #include "Random.h"
 #include "Dxlib.h"
 
-// 攻撃パターンごとの色。直線 = 黄/エイム = 赤/反射 = 水色。敵本体の色付けでも再利用する
-int GetPatternColor(AttackPattern pattern) {
-
-	switch (pattern)
-	{
-		case AttackPattern::Straight: return GetColor(255, 255, 0);   // 黄
-		case AttackPattern::Aimed:    return GetColor(255, 0, 0);     // 赤
-		case AttackPattern::Reflect:  return GetColor(0, 200, 255);   // 水色
-		default:                      return GetColor(255, 255, 255); // 白
-	}
-}
-
 // 乱数から攻撃パターンを1つ返す。ボスと敵で共有し、乱数引きと変換を集約
 AttackPattern RandomAttackPattern(Random& random) {
 

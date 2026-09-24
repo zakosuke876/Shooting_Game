@@ -11,6 +11,4 @@ enum class AttackPattern {
 	Count      // 末尾   
 };
 
-int GetPatternColor(AttackPattern pattern);
-
 AttackPattern RandomAttackPattern(Random& random);
