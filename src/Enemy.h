@@ -102,9 +102,6 @@ private:
 	// 種類から導出した攻撃パターン
 	AttackPattern attackPattern = AttackPattern::Straight;
 
-	// 種類から導出した本体色
-	int bodyColor = 0;
-
 	// false = 死亡
 	bool isActive = false;
 

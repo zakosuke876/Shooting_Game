@@ -43,7 +43,6 @@ void Enemy::Spawn(float targetX, float targetY, EnemyType type, int level) {
 	moveWaitTimer = WAIT_DURATION;
 	enemyType = type;
 	attackPattern = TypeToPattern(enemyType);
-	bodyColor = GetPatternColor(attackPattern);
 	stats = GetEnemyStats(enemyType);
 	moveState = MoveState::Descending;
 
