@@ -84,12 +84,12 @@ void BulletManager::Update(const EnemyManager& enemyManager, const Boss& boss, b
 	}
 }
 
-void BulletManager::Draw() const {
+void BulletManager::Draw(const SpriteManager& spriteManager) const {
 
 	for (const auto& b : bullets)
 	{
 		if (!b.IsActive()) continue;
 
-		b.Draw();
+		b.Draw(spriteManager);
 	}
 }

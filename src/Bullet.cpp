@@ -1,6 +1,7 @@
 ﻿#include <cmath>
 #include <algorithm>
 #include "Bullet.h"
+#include "SpriteManager.h"
 #include "GameConfig.h"
 #include "DxLib.h"
 
@@ -63,11 +64,15 @@ void Bullet::Update(float targetX, float targetY, bool hasTarget) {
 	if (IsOutOfScreen()) isActive = false;
 }
 
-void Bullet::Draw() const {
+void Bullet::Draw(const SpriteManager& spriteManager) const {
 
 	if (!isActive) return;
 
-	DrawCircle(static_cast<int>(x), static_cast<int>(y), static_cast<int>(RADIUS), GetColor(255, 255, 255), TRUE);
+	// 速度ベクトルから進行方向の角度を求める
+	float angle = atan2f(vX, -vY);
+
+	// 中心原点でスプライトを描画
+	DrawRotaGraph(static_cast<int>(x), static_cast<int>(y), 1.0, angle, spriteManager.GetPlayerBulletHandle(), TRUE);
 }
 
 bool Bullet::IsOutOfScreen() const {

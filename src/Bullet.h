@@ -1,5 +1,7 @@
 ﻿#pragma once
 
+// 前方宣言
+class SpriteManager;
 
 // プレイヤー弾の挙動(種類)。Straight = 通常、Penetrate = 敵に当たっても消えず貫通、Homing = 検知範囲内にいる敵を追尾
 enum class PlayerBulletPattern {
@@ -15,7 +17,7 @@ public:
 	// 発射位置・向き(速度)・挙動を指定して弾を起動する。プールから再利用される
 	void Shoot(float startX, float startY, float startVX, float startVY, PlayerBulletPattern pattern, int startAttack);
 	void Update(float targetX, float targetY, bool hasTarget);
-	void Draw() const;
+	void Draw(const SpriteManager& spriteManager) const;
 
 	bool IsActive() const { return isActive; }
 	float GetX() const { return x; }

@@ -161,7 +161,7 @@ void BattleScene::Draw(const GameData& gameData, const MasterData& masterData, c
 
 	backGround.Draw();
 
-	bulletManager.Draw();
+	bulletManager.Draw(spriteManager);
 
 	enemyManager.Draw(spriteManager);
 

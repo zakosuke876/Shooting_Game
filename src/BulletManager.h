@@ -5,6 +5,7 @@
 // 前方宣言
 class EnemyManager;
 class Boss;
+class SpriteManager;
 
 // 弾のオブジェクトプール。起動時に固定数を確保し、生存フラグで使いまわす。
 // 実行中に生成/破棄しないため処理が軽く、安定する
@@ -14,7 +15,7 @@ public:
 	// 発射位置から bulletCount 発を扇状に撃つ(方向数は呼び出し側が指定)
 	void ShootRequest(float startX, float startY, int bulletCount, PlayerBulletPattern pattern, int attack);
 	void Update(const EnemyManager& enemyManager, const Boss& boss, bool bossActive);
-	void Draw() const;
+	void Draw(const SpriteManager& spriteManager) const;
 
 	// 衝突判定用にプール配列を参照で渡す
 	auto& GetBullets() { return bullets; }
