@@ -108,6 +108,10 @@ private:
 	static constexpr const int PAUSE_CLOSE_TEXT_Y = 450;
 	static constexpr const int PAUSE_TITLE_BACK_TEXT_Y = 550;
 
+	static constexpr const char* MANUAL_TEXT = "↑↓ : 選択    Enter : 決定    Esc : 再開";
+
+	static constexpr int MANUAL_TEXT_Y = 690;
+
 	// 不透明度。ポーズの下のゲーム画面を薄暗くする
 	static constexpr int OVERLAY_ALPHA = 160;
 

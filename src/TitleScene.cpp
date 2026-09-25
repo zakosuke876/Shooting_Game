@@ -52,6 +52,8 @@ void TitleScene::Draw(const GameData& gameData, const MasterData& masterData, co
 
 	// 既定サイズへ戻し他シーンへ影響させない
 	SetFontSize(GameConfig::BASE_FONT_SIZE);
+
+	DrawStringCentered(MANUAL_TEXT_Y, MANUAL_TEXT, ColorWhite());
 }
 
 // num = 描く項目、selected = それが選択中か。numでラベル・selectedで色を決める

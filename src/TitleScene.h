@@ -37,4 +37,8 @@ private:
 	static constexpr int MENU_BUTTON_Y = 400;
 
 	static constexpr int MENU_SPACE = 50;
+
+	static constexpr const char* MANUAL_TEXT = "↑↓ : 選択    Enter : 決定";
+
+	static constexpr int MANUAL_TEXT_Y = 690;
 };

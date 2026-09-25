@@ -207,6 +207,8 @@ void BattleScene::DrawPause() const {
 
 	// フォントサイズを基準へ戻す
 	SetFontSize(GameConfig::BASE_FONT_SIZE);
+
+	DrawStringCentered(MANUAL_TEXT_Y, MANUAL_TEXT, ColorWhite());
 }
 
 void BattleScene::DrawProgressBar() const {

@@ -28,5 +28,7 @@ private:
 	static constexpr int INFO_FONT_SIZE = 20;
 
 	// 操作ガイドのY座標
-	static constexpr int GUIDE_BASE_Y = 650;
+	static constexpr int MANUAL_TEXT_Y = 650;
+
+	static constexpr const char* MANUAL_TEXT = "Enter : 次へ";
 };

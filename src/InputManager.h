@@ -12,7 +12,10 @@ public:
 	// 押した瞬間だけ true
 	bool IsPressed(int keyCode) const;
 
+	// 決定 = Enter
 	bool IsDecidePressed() const;
+
+	// キャンセル = Esc
 	bool IsCancelPressed() const;
 
 private:

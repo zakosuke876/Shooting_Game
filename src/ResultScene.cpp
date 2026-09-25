@@ -31,5 +31,5 @@ void ResultScene::Draw(const GameData& gameData, const MasterData& masterData, c
 
 	// 基底サイズへ戻す
 	SetFontSize(GameConfig::BASE_FONT_SIZE);
-	DrawStringCentered(GUIDE_BASE_Y, "PRESS ENTER", ColorWhite());
+	DrawStringCentered(MANUAL_TEXT_Y, MANUAL_TEXT, ColorWhite());
 }
