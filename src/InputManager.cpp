@@ -30,3 +30,13 @@ bool InputManager::IsPressed(int keyCode) const {
 
 	return false;
 }
+
+bool InputManager::IsDecidePressed() const {
+
+	return IsPressed(KEY_INPUT_RETURN);
+}
+
+bool InputManager::IsCancelPressed() const {
+
+	return IsPressed(KEY_INPUT_ESCAPE);
+}

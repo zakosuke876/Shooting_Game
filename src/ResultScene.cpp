@@ -9,7 +9,7 @@
 
 Scene ResultScene::Update(const InputManager& inputManager, GameData& gameData, const MasterData& masterData, Random& random) {
 
-	if (inputManager.IsPressed(KEY_INPUT_SPACE)) return Scene::Shop;
+	if (inputManager.IsDecidePressed()) return Scene::Shop;
 	return Scene::Result;
 }
 
@@ -31,5 +31,5 @@ void ResultScene::Draw(const GameData& gameData, const MasterData& masterData, c
 
 	// 基底サイズへ戻す
 	SetFontSize(GameConfig::BASE_FONT_SIZE);
-	DrawStringCentered(GUIDE_BASE_Y, "PRESS SPACE", ColorWhite());
+	DrawStringCentered(GUIDE_BASE_Y, "PRESS ENTER", ColorWhite());
 }

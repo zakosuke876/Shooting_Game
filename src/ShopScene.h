@@ -100,5 +100,15 @@ private:
 
 	// 行間隔
 	static constexpr int ITEM_ROW_HEIGHT = 50;
+
+	static constexpr const char* MANUAL_TEXT = "Enter : 決定　Esc : 戻る";
+
+	static constexpr int MANUAL_TEXT_Y = 690;
+
+	static constexpr int COIN_X = 40;
+
+	static constexpr int COIN_Y = 30;
+
+	static constexpr int COIN_FONT_SIZE = 25;
 };
 

@@ -12,6 +12,9 @@ public:
 	// 押した瞬間だけ true
 	bool IsPressed(int keyCode) const;
 
+	bool IsDecidePressed() const;
+	bool IsCancelPressed() const;
+
 private:
 
 	// キーの総数
@@ -20,6 +23,5 @@ private:
 	// 前フレームと比較して押した瞬間を判定する
 	char prevKey[KEY_COUNT]{};
 	char currentKey[KEY_COUNT]{};
-
 };
 

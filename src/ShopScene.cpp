@@ -3,11 +3,12 @@
 #include "InputManager.h"
 #include "GameData.h"
 #include "MasterData.h"
+#include "GameConfig.h"
 #include "DrawUtil.h"
 #include "Color.h"
 #include "DxLib.h"
 
-// ショップ操作：↑↓で項目選択、Enterで購入、SPACEでタイトルへ戻る
+// ショップ操作：↑↓で項目選択、Enterで購入、Escでタイトルへ戻る
 Scene ShopScene::Update(const InputManager& inputManager, GameData& gameData, const MasterData& masterData, Random& random) {
 
 	// ↑↓行移動 / ←→列移動
@@ -37,10 +38,10 @@ Scene ShopScene::Update(const InputManager& inputManager, GameData& gameData, co
 	currentRow = std::clamp(currentRow, 0, RowCount(currentCol) - 1);
 
 	// Enterキーで選択中の項目を購入
-	if (inputManager.IsPressed(KEY_INPUT_RETURN)) BuyOrEquip(gameData, masterData);
+	if (inputManager.IsDecidePressed()) BuyOrEquip(gameData, masterData);
 
-	// Spaceでタイトルへ
-	if (inputManager.IsPressed(KEY_INPUT_SPACE)) return Scene::Title;
+	// Escキーp\でタイトルへ
+	if (inputManager.IsCancelPressed()) return Scene::Title;
 	return Scene::Shop;
 }
 
@@ -118,7 +119,9 @@ void ShopScene::BuySelected(GameData& gameData, const MasterData& masterData) {
 
 void ShopScene::Draw(const GameData& gameData, const MasterData& masterData, const SpriteManager& spriteManager) const {
 
-	DrawFormatString(600, 350, GetColor(255, 255, 255), "COIN: %d", gameData.GetCurrency());
+	SetFontSize(COIN_FONT_SIZE);
+	DrawFormatString(COIN_X, COIN_Y, ColorWhite(), "COIN: %d", gameData.GetCurrency());
+	SetFontSize(GameConfig::BASE_FONT_SIZE);
 
 	// カーソル位置の項目を保持(説明・装備テキストで共用)
 	ShopItem selected = ItemAt(currentCol, currentRow);
@@ -144,6 +147,8 @@ void ShopScene::Draw(const GameData& gameData, const MasterData& masterData, con
 	{
 		DrawStringCentered(BULLET_MANUAL_Y, BulletManual(gameData), ColorWhite());
 	}
+
+	DrawStringCentered(MANUAL_TEXT_Y, MANUAL_TEXT, ColorWhite());
 }
 
 void ShopScene::DrawItemRow(ShopItem item, int x, int y, bool selected, const GameData& gameData, const MasterData& masterData) const {

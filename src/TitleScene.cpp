@@ -21,7 +21,7 @@ Scene TitleScene::Update(const InputManager& inputManager, GameData& gameData, c
 	}
 
 	// 決定時、選択中の項目に応じた遷移先を返す
-	if (inputManager.IsPressed(KEY_INPUT_RETURN))
+	if (inputManager.IsDecidePressed())
 	{
 		switch (static_cast<MenuButton>(currentIndex))
 		{

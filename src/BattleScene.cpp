@@ -42,7 +42,7 @@ Scene BattleScene::Update(const InputManager& inputManager, GameData& gameData, 
 	}
 
 	// ESCでポーズを開閉する
-	if (inputManager.IsPressed(KEY_INPUT_ESCAPE)) isPaused = !isPaused;
+	if (inputManager.IsCancelPressed()) isPaused = !isPaused;
 
 	// ポーズ中はゲーム更新しない
 	if (isPaused)
@@ -88,7 +88,7 @@ Scene BattleScene::UpdatePause(const InputManager& inputManager) {
 		pauseMenu = PauseMenu::TitleBack;
 	}
 
-	if (inputManager.IsPressed(KEY_INPUT_RETURN))
+	if (inputManager.IsDecidePressed())
 	{
 		// タイトルへ戻るが選択されていれば遷移。それ以外はポーズを解除
 		if (pauseMenu == PauseMenu::TitleBack) return Scene::Title;
