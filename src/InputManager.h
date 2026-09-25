@@ -15,7 +15,7 @@ public:
 	// 決定 = Enter
 	bool IsDecidePressed() const;
 
-	// キャンセル = Esc
+	// 戻る(キャンセル) = Esc
 	bool IsCancelPressed() const;
 
 private:
