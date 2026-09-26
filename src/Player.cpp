@@ -38,7 +38,7 @@ void Player::Draw(const SpriteManager& spriteManager) const {
 	if (IsInvincible() && (invincibleTimer / BLINK_TIME) % 2 == 0) return;
 
 	// タイマーからコマ番号を計算し、自機の下にループ再生
-	int index = (thrusterTimer / THRUSTER_FRAME_DURATION) % spriteManager.GetThrusterFrameCount();
+	int index = (thrusterTimer / spriteManager.GetThrusterFrameDuration()) % spriteManager.GetThrusterFrameCount();
 
 	// 左右2つの噴射口に同じコマを描画。機体より先に描いて後ろへ回す
 	DrawRotaGraph(static_cast<int>(x - THRUSTER_OFFSET_X), static_cast<int>(y + THRUSTER_OFFSET_Y), 1.0, 0.0, spriteManager.GetThrusterHandle(index), TRUE);

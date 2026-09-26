@@ -110,9 +110,6 @@ private:
 
 	// 噴射アニメの経過フレーム
 	int thrusterTimer = 0;
-		
-	// 1コマの表示時間
-	static constexpr int THRUSTER_FRAME_DURATION = 6;
 
 	// 噴射を機体から左右へずらす値
 	static constexpr float THRUSTER_OFFSET_X = 13.0f;

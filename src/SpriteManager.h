@@ -18,6 +18,7 @@ public:
 	int GetEnemyHandle(EnemyType type) const { return enemyHandles[static_cast<int>(type)]; }
 	int GetEnemyBulletHandle(AttackPattern pattern) const { return enemyBulletHandles[static_cast<int>(pattern)]; }
 	int GetThrusterFrameCount() const { return THRUSTER_FRAME_COUNT; }
+	int GetThrusterFrameDuration() const { return THRUSTER_FRAME_DURATION; }
 	int GetThrusterHandle(int index) const { return thrusters[index]; }
 
 private:
@@ -36,6 +37,9 @@ private:
 
 	// ジェット噴射アニメーションのコマ数
 	static constexpr int THRUSTER_FRAME_COUNT = 6;
+
+	// 1コマの表示時間
+	static constexpr int THRUSTER_FRAME_DURATION = 6;
 
 	// ジェット噴射の画像ハンドル
 	std::array<int, THRUSTER_FRAME_COUNT> thrusters{};

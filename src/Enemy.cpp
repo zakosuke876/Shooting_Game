@@ -44,6 +44,7 @@ void Enemy::Spawn(float targetX, float targetY, EnemyType type, int level) {
 	enemyType = type;
 	attackPattern = TypeToPattern(enemyType);
 	stats = GetEnemyStats(enemyType);
+	thrusterLayout = GetThrusterLayout(enemyType);
 	moveState = MoveState::Descending;
 
 	// レベル分HPを強化
@@ -55,6 +56,9 @@ void Enemy::Spawn(float targetX, float targetY, EnemyType type, int level) {
 void Enemy::Update(EnemyBulletManager& enemyBulletManager, float playerX, float playerY, Random& random) {
 
 	if (!isActive) return;
+
+	// 噴射アニメのタイマーを進める
+	thrusterTimer++;
 
 	// 降下中は移動のみ。到着したら徘徊へ遷移
 	if (moveState == MoveState::Descending)
@@ -86,13 +90,35 @@ void Enemy::Update(EnemyBulletManager& enemyBulletManager, float playerX, float 
 	}
 }
 
-// 種別ごとのスプライトを中心原点で描画する
+// 噴射→機体の順に描画する
 void Enemy::Draw(const SpriteManager& spriteManager) const {
 
 	if (!isActive) return;
 
+	DrawThruster(spriteManager);
+
 	// 種別ごとのスプライトで描画
 	DrawRotaGraph(static_cast<int>(x), static_cast<int>(y), 1.0, 0.0, spriteManager.GetEnemyHandle(enemyType), TRUE);
+}
+
+// 機体の後ろにジェット噴射をループ再生。描画数はcountに従う
+void Enemy::DrawThruster(const SpriteManager& spriteManager) const {
+
+	// タイマーからコマ番号を算出
+	int index = (thrusterTimer / spriteManager.GetThrusterFrameDuration()) % spriteManager.GetThrusterFrameCount();
+
+	// 1本(中央)
+	if (thrusterLayout.count == 1)
+	{
+		DrawRotaGraph(static_cast<int>(x), static_cast<int>(y - thrusterLayout.offsetY), 1.0, DX_PI, spriteManager.GetThrusterHandle(index), TRUE);
+	}
+
+	// 2本(左右対称)
+	if (thrusterLayout.count == 2)
+	{
+		DrawRotaGraph(static_cast<int>(x - thrusterLayout.offsetX), static_cast<int>(y - thrusterLayout.offsetY), 1.0, DX_PI, spriteManager.GetThrusterHandle(index), TRUE);
+		DrawRotaGraph(static_cast<int>(x + thrusterLayout.offsetX), static_cast<int>(y - thrusterLayout.offsetY), 1.0, DX_PI, spriteManager.GetThrusterHandle(index), TRUE);
+	}
 }
 
 void Enemy::TakeDamage(int damage) {
@@ -151,7 +177,7 @@ bool Enemy::IsOutOfScreen() const {
 }
 
 // 種類→ステータスの対応表。
-EnemyStats Enemy::GetEnemyStats(EnemyType type) {
+EnemyStats Enemy::GetEnemyStats(EnemyType type) const {
 
 	switch (type)
 	{
@@ -160,5 +186,17 @@ EnemyStats Enemy::GetEnemyStats(EnemyType type) {
 		case EnemyType::Chaser:   return EnemyStats{ 15, 1, 70, 200, 5.0f };
 		case EnemyType::Bouncer:  return EnemyStats{ 15, 1, 90, 300, 4.0f };
 		default:                  return EnemyStats{ 3, 1, 60, 100, 3.0f };
+	}
+}
+
+Enemy::ThrusterLayout Enemy::GetThrusterLayout(EnemyType type) const {
+
+	switch (type)
+	{
+		// ThrusterLayout{ count, offsetX, offsetY }
+		case EnemyType::Straight: return ThrusterLayout{ 1, 0.0f, 40.0f };
+		case EnemyType::Chaser:   return ThrusterLayout{ 2, 10.0f, 43.0f };
+		case EnemyType::Bouncer:  return ThrusterLayout{ 2, 10.0f, 40.0f };
+		default:                  return ThrusterLayout{ 1, 0.0f, 20.0f };
 	}
 }

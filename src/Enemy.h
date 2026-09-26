@@ -50,6 +50,7 @@ private:
 
 
 	void UpdateMovement(Random& random);
+	void DrawThruster(const SpriteManager& spriteManager) const;
 
 	// 移動状態(降下)→徘徊(待機・移動)と遷移する
 	enum class MoveState {
@@ -64,7 +65,7 @@ private:
 	// 敵が画面外に出たかどうかを判定する
 	bool IsOutOfScreen() const;
 
-	EnemyStats GetEnemyStats(EnemyType type);
+	EnemyStats GetEnemyStats(EnemyType type) const;
 
 	float x = 0.0f;
 	float y = 0.0f;
@@ -109,4 +110,18 @@ private:
 
 	// 発射間隔を計測するタイマー
 	int shotTimer = 0;
+
+	// 噴射アニメの経過フレーム
+	int thrusterTimer = 0;
+
+	// この敵の噴射配置
+	struct ThrusterLayout {
+		int count;     // 噴射口の数
+		float offsetX; // 噴射を機体から左右へずらす値
+		float offsetY; // 噴射を機体から上へずらす値
+	};
+
+	ThrusterLayout thrusterLayout{};
+
+	ThrusterLayout GetThrusterLayout(EnemyType type) const;
 };
