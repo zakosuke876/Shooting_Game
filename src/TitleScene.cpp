@@ -39,10 +39,10 @@ void TitleScene::Draw(const GameData& gameData, const MasterData& masterData, co
 
 	const int buttonCount = static_cast<int>(MenuButton::Count);
 
-	SetFontSize(32);
-	DrawStringCentered(TITLE_LABEL_Y, TITLE_LABEL, GetColor(255, 255, 255));
+	SetFontSize(TITLE_LABEL_FONT_SIZE);
+	DrawStringCentered(TITLE_LABEL_Y, TITLE_LABEL, ColorWhite());
 
-	SetFontSize(20);
+	SetFontSize(MENU_FONT_SIZE);
 
 	// 各項目を1行ずつ、選択中(i == currentIndex)を強調して描画
 	for (int i = 0; i < buttonCount; i++)

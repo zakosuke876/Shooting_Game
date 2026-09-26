@@ -8,3 +8,9 @@ unsigned int ColorWhite();
 unsigned int ColorYellow();
 
 unsigned int ColorRed();
+
+unsigned int ColorBlack();
+
+unsigned int ColorGray();
+
+unsigned int ColorGreen();

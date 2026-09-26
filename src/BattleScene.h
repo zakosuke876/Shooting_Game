@@ -55,6 +55,9 @@ private:
 	// ボスを倒した(クリアした)際に加算するスコア
 	static constexpr int BOSS_CLEAR_BONUS = 100;
 
+	static constexpr int SCORE_X = 10;
+	static constexpr int SCORE_Y = 30;
+
 	// 初期化処理をしたかどうか
 	bool isInitialized = false;
 
@@ -67,6 +70,10 @@ private:
 	// ボス出現までの時間
 	// 60fps ボスまで90秒
 	static constexpr int STAGE_DURATION = 60 * 90;
+
+	// ボスの出現位置
+	static constexpr int BOSS_SPAWN_X = GameConfig::SCREEN_WIDTH / 2;
+	static constexpr int BOSS_SPAWN_Y = 150;
 
 	// 20秒ごとに敵を強くする
 	static constexpr int ENEMY_GROW_INTERVAL = 60 * 20;

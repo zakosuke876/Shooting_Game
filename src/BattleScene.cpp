@@ -71,7 +71,7 @@ void BattleScene::UpdatePhase() {
 	if (stageTimer >= STAGE_DURATION && currentPhase == BattlePhase::LowEnemy)
 	{
 		currentPhase = BattlePhase::Boss;
-		boss.Spawn(640, 150);
+		boss.Spawn(BOSS_SPAWN_X, BOSS_SPAWN_Y);
 	}
 }
 
@@ -175,7 +175,7 @@ void BattleScene::Draw(const GameData& gameData, const MasterData& masterData, c
 	// 進行度バー描画は雑魚フェーズのみ行う
 	if (currentPhase == BattlePhase::LowEnemy) DrawProgressBar();
 
-	DrawFormatString(10, 30, GetColor(255, 255, 255), "SCORE:%d", gameData.GetScore());
+	DrawFormatString(SCORE_X, SCORE_Y, ColorWhite(), "SCORE:%d", gameData.GetScore());
 
 	// ボスHPゲージはボスフェーズのみ行う
 	if (currentPhase == BattlePhase::Boss) boss.DrawGauge();
@@ -190,7 +190,7 @@ void BattleScene::DrawPause() const {
 
 	SetDrawBlendMode(DX_BLENDMODE_ALPHA, OVERLAY_ALPHA);
 
-	DrawBox(0, 0, GameConfig::SCREEN_WIDTH, GameConfig::SCREEN_HEIGHT, GetColor(0, 0, 0), TRUE);
+	DrawBox(0, 0, GameConfig::SCREEN_WIDTH, GameConfig::SCREEN_HEIGHT, ColorBlack(), TRUE);
 
 	// ブレンドモードを通常へ戻す
 	SetDrawBlendMode(DX_BLENDMODE_NOBLEND, 0);
@@ -214,7 +214,7 @@ void BattleScene::DrawPause() const {
 void BattleScene::DrawProgressBar() const {
 
 	// ステージ進行度バー全体の描画
-	DrawBox(BAR_X, BAR_TOP, BAR_X + BAR_WIDTH, BAR_BOTTOM, GetColor(50, 50, 50), TRUE);
+	DrawBox(BAR_X, BAR_TOP, BAR_X + BAR_WIDTH, BAR_BOTTOM, ColorGray(), TRUE);
 
 	// ステージ進行度を、レール上を上昇する正方形マーカーで表示
 	float progress = static_cast<float>(stageTimer) / STAGE_DURATION;
@@ -225,5 +225,5 @@ void BattleScene::DrawProgressBar() const {
 	// progressが上がるほど上端yを小さく＝下から上へ移動
 	int markerTop = (BAR_BOTTOM - MARKER_H) - static_cast<int>(moveRange * progress);
 
-	DrawBox(BAR_X, markerTop, BAR_X + BAR_WIDTH, markerTop + MARKER_H, GetColor(0, 255, 0), TRUE);
+	DrawBox(BAR_X, markerTop, BAR_X + BAR_WIDTH, markerTop + MARKER_H, ColorGreen(), TRUE);
 }

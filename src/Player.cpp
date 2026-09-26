@@ -3,6 +3,7 @@
 #include "InputManager.h"
 #include "BulletManager.h"
 #include "SpriteManager.h"
+#include "Color.h"
 #include "Dxlib.h"
 
 void Player::Update(const InputManager& inputManager, BulletManager& bulletManager) {
@@ -28,7 +29,7 @@ void Player::Update(const InputManager& inputManager, BulletManager& bulletManag
 void Player::Draw(const SpriteManager& spriteManager) const {
 
 	// 画面下に残HP表示
-	DrawFormatString(300, 700, GetColor(255, 255, 255), "残HP : %d", hp);
+	DrawFormatString(HP_GAUGE_X, HP_GAUGE_Y, ColorWhite(), "残HP : %d", hp);
 	
 	// 無敵中はBLINK_TIMEごとに点滅
 	if (IsInvincible() && (invincibleTimer / BLINK_TIME) % 2 == 0) return;

@@ -21,3 +21,18 @@ unsigned int ColorRed() {
 
 	return GetColor(255, 0, 0);
 }
+
+unsigned int ColorBlack() {
+
+	return GetColor(0, 0, 0);
+}
+
+unsigned int ColorGray() {
+
+	return GetColor(50, 50, 50);
+}
+
+unsigned int ColorGreen() {
+
+	return GetColor(0, 255, 0);
+}

@@ -34,9 +34,13 @@ private:
 
 	static constexpr int TITLE_LABEL_Y = 200;
 
+	static constexpr int TITLE_LABEL_FONT_SIZE = 32;
+
 	static constexpr int MENU_BUTTON_Y = 400;
 
 	static constexpr int MENU_SPACE = 50;
+
+	static constexpr int MENU_FONT_SIZE = 20;
 
 	static constexpr const char* MANUAL_TEXT = "↑↓ : 選択    Enter : 決定";
 

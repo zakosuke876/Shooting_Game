@@ -59,6 +59,9 @@ private:
 	// 強化無しの初期HP
 	static constexpr int BASE_HP = 3;
 
+	static constexpr int HP_GAUGE_X = 300;
+	static constexpr int HP_GAUGE_Y = 700;
+
 	// 1レベルごとの増加量
 	static constexpr int HP_PER_LEVEL = 2;
 

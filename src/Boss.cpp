@@ -4,6 +4,7 @@
 #include "EnemyBulletManager.h"
 #include "Random.h"
 #include "SpriteManager.h"
+#include "Color.h"
 #include "Dxlib.h"
 
 void Boss::Spawn(float startX, float startY) {
@@ -39,13 +40,13 @@ void Boss::Draw(const SpriteManager& spriteManager) const {
 void Boss::DrawGauge() const {
 
 	// HPゲージ全体の描画
-	DrawBox(GAUGE_LEFT_X, GAUGE_TOP, GAUGE_LEFT_X + GAUGE_WIDTH, GAUGE_BOTTOM, GetColor(255, 0, 0), TRUE);
+	DrawBox(GAUGE_LEFT_X, GAUGE_TOP, GAUGE_LEFT_X + GAUGE_WIDTH, GAUGE_BOTTOM, ColorRed(), TRUE);
 
 	// 残HPの割合。整数除算を避けるためfloatにキャストしてから割る(clampで0～1に収める)
 	float progress = std::clamp(static_cast<float> (hp) / MAX_HP, 0.0f, 1.0f);
 	int gaugeWidth = static_cast<int>(GAUGE_WIDTH * progress);
 
-	DrawBox(GAUGE_LEFT_X, GAUGE_TOP, GAUGE_LEFT_X + gaugeWidth, GAUGE_BOTTOM, GetColor(0, 255, 0), TRUE);
+	DrawBox(GAUGE_LEFT_X, GAUGE_TOP, GAUGE_LEFT_X + gaugeWidth, GAUGE_BOTTOM, ColorGreen(), TRUE);
 }
 
 void Boss::TakeDamage(int damage) {
