@@ -107,4 +107,16 @@ private:
 
 	// 無敵中の点滅間隔(フレーム)
 	static constexpr int BLINK_TIME = 10;
+
+	// 噴射アニメの経過フレーム
+	int thrusterTimer = 0;
+		
+	// 1コマの表示時間
+	static constexpr int THRUSTER_FRAME_DURATION = 6;
+
+	// 噴射を機体から左右へずらす値
+	static constexpr float THRUSTER_OFFSET_X = 13.0f;
+
+	// 噴射を機体から下へずらす値
+	static constexpr float THRUSTER_OFFSET_Y = 42.0f;
 };

@@ -17,6 +17,8 @@ public:
 
 	int GetEnemyHandle(EnemyType type) const { return enemyHandles[static_cast<int>(type)]; }
 	int GetEnemyBulletHandle(AttackPattern pattern) const { return enemyBulletHandles[static_cast<int>(pattern)]; }
+	int GetThrusterFrameCount() const { return THRUSTER_FRAME_COUNT; }
+	int GetThrusterHandle(int index) const { return thrusters[index]; }
 
 private:
 
@@ -31,6 +33,15 @@ private:
 
 	int playerBulletHandle = -1;
 	static constexpr const char* PLAYER_BULLET_PATH = "assets/PlayerBullet.png";
+
+	// ジェット噴射アニメーションのコマ数
+	static constexpr int THRUSTER_FRAME_COUNT = 6;
+
+	// ジェット噴射の画像ハンドル
+	std::array<int, THRUSTER_FRAME_COUNT> thrusters{};
+
+	// コマ順に並べる
+	static constexpr const char* THRUSTERS_PATHS[] = { "assets/Thruster_1.png", "assets/Thruster_2.png", "assets/Thruster_3.png", "assets/Thruster_4.png","assets/Thruster_5.png", "assets/Thruster_6.png" };
 
 	// 攻撃種別ごとの画像ハンドル。AttackPatternの値を添え字にする
 	std::array<int, static_cast<int>(AttackPattern::Count)> enemyBulletHandles{};

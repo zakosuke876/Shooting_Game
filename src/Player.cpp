@@ -14,6 +14,9 @@ void Player::Update(const InputManager& inputManager, BulletManager& bulletManag
 	// 無敵の残り時間を進める
 	if (invincibleTimer > 0) invincibleTimer--;
 
+	// 噴射アニメのタイマーを進める
+	thrusterTimer++;
+
 	// WASDキーで自機の移動
 	if (inputManager.IsDown(KEY_INPUT_W)) y -= SPEED; // 上移動。DxLibはY軸が下向き
 	if (inputManager.IsDown(KEY_INPUT_S)) y += SPEED; // 下移動
@@ -34,7 +37,14 @@ void Player::Draw(const SpriteManager& spriteManager) const {
 	// 無敵中はBLINK_TIMEごとに点滅
 	if (IsInvincible() && (invincibleTimer / BLINK_TIME) % 2 == 0) return;
 
-	// 中心原点で自機スプライトを描画
+	// タイマーからコマ番号を計算し、自機の下にループ再生
+	int index = (thrusterTimer / THRUSTER_FRAME_DURATION) % spriteManager.GetThrusterFrameCount();
+
+	// 左右2つの噴射口に同じコマを描画。機体より先に描いて後ろへ回す
+	DrawRotaGraph(static_cast<int>(x - THRUSTER_OFFSET_X), static_cast<int>(y + THRUSTER_OFFSET_Y), 1.0, 0.0, spriteManager.GetThrusterHandle(index), TRUE);
+	DrawRotaGraph(static_cast<int>(x + THRUSTER_OFFSET_X), static_cast<int>(y + THRUSTER_OFFSET_Y), 1.0, 0.0, spriteManager.GetThrusterHandle(index), TRUE);
+
+	// 中心原点で自機スプライトを噴射の上に描画
 	DrawRotaGraph(static_cast<int>(x), static_cast<int>(y), 1.0, 0.0, spriteManager.GetPlayerHandle(), TRUE);
 }
 
