@@ -1,6 +1,7 @@
 ﻿#pragma once
 #include <iterator>
 #include "SceneBase.h"
+#include "Background.h"
 
 // 前方宣言
 class InputManager;
@@ -110,5 +111,7 @@ private:
 	static constexpr int COIN_Y = 30;
 
 	static constexpr int COIN_FONT_SIZE = 25;
+
+	BackGround backGround;
 };
 

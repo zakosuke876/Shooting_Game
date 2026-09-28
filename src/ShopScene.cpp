@@ -119,6 +119,8 @@ void ShopScene::BuySelected(GameData& gameData, const MasterData& masterData) {
 
 void ShopScene::Draw(const GameData& gameData, const MasterData& masterData, const SpriteManager& spriteManager) const {
 
+	backGround.Draw(spriteManager);
+
 	SetFontSize(COIN_FONT_SIZE);
 	DrawFormatString(COIN_X, COIN_Y, ColorWhite(), "COIN: %d", gameData.GetCurrency());
 	SetFontSize(GameConfig::BASE_FONT_SIZE);
