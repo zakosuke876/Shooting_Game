@@ -1,5 +1,6 @@
 ﻿#pragma once
 #include "SceneBase.h"
+#include "Background.h"
 
 // 前方宣言
 class InputManager;
@@ -38,11 +39,13 @@ private:
 
 	static constexpr int MENU_BUTTON_Y = 400;
 
-	static constexpr int MENU_SPACE = 50;
+	static constexpr int MENU_SPACE = 80;
 
 	static constexpr int MENU_FONT_SIZE = 20;
 
 	static constexpr const char* MANUAL_TEXT = "↑↓ : 選択    Enter : 決定";
 
 	static constexpr int MANUAL_TEXT_Y = 690;
+
+	BackGround backGround;
 };

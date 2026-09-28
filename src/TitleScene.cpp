@@ -37,6 +37,8 @@ Scene TitleScene::Update(const InputManager& inputManager, GameData& gameData, c
 
 void TitleScene::Draw(const GameData& gameData, const MasterData& masterData, const SpriteManager& spriteManager) const {
 
+	backGround.Draw(spriteManager);
+
 	const int buttonCount = static_cast<int>(MenuButton::Count);
 
 	SetFontSize(TITLE_LABEL_FONT_SIZE);
@@ -84,5 +86,9 @@ void TitleScene::DrawMenuRow(int num, int y, bool selected) const {
 
 	int color = SelectColor(selected);
 
+	SetFontSize(32);
+
 	DrawStringCentered(y, name, color);
+
+	SetFontSize(GameConfig::BASE_FONT_SIZE);
 }
