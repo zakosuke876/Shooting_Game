@@ -41,6 +41,12 @@ Scene BattleScene::Update(const InputManager& inputManager, GameData& gameData, 
 		isInitialized = true;
 	}
 
+	// 死亡演出中だけ時間を進める
+	if (currentPhase == BattlePhase::GameOver)
+	{
+		deathTimer++;
+	}
+
 	// ESCでポーズを開閉する
 	if (inputManager.IsCancelPressed()) isPaused = !isPaused;
 
@@ -147,15 +153,24 @@ Scene BattleScene::JudgeResult(GameData& gameData) {
 		return Scene::Result;
 	}
 
-	// 自機死亡でゲームオーバー。清算し、結果を記録してリザルトへ
-	if (player.IsDead())
+	// 初めて死んだフレーム:爆発をだして死亡演出へ移る
+	if (player.IsDead() && currentPhase != BattlePhase::GameOver)
+	{
+		deathTimer = 0;
+		currentPhase = BattlePhase::GameOver;
+		effectManager.Spawn(player.GetX(), player.GetY());
+		return Scene::Battle;
+	}
+
+	// 演出が終ったらリザルトへ遷移
+	if (deathTimer >= DEATH_DURATION)
 	{
 		// スコアを通貨に換算し、ハイスコアを更新
 		gameData.SettleScore();
 		gameData.SetResult(GameData::GameResult::Over);
 		return Scene::Result;
 	}
-
+	
 	return Scene::Battle;
 }
 
@@ -170,7 +185,8 @@ void BattleScene::Draw(const GameData& gameData, const MasterData& masterData, c
 	// ボス戦の間だけ描画する
 	if (currentPhase == BattlePhase::Boss) boss.Draw(spriteManager);
 
-	player.Draw(spriteManager);
+	// 死亡演出中は自機を消す
+	if (currentPhase != BattlePhase::GameOver) player.Draw(spriteManager);
 
 	enemyBulletManager.Draw(spriteManager);
 

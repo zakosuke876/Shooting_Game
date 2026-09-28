@@ -62,6 +62,12 @@ private:
 	// 初期化処理をしたかどうか
 	bool isInitialized = false;
 
+	// プレイヤーが死亡してからの時間を計測する
+	int deathTimer = 0;
+
+	// 死亡演出の長さ
+	static constexpr int DEATH_DURATION = 80;
+
 	// ステージの進行度を表すのに使う
 	int stageTimer = 0;
 
