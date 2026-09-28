@@ -2,6 +2,7 @@
 #include "InputManager.h"
 #include "GameData.h"
 #include "MasterData.h"
+#include "SpriteManager.h"
 #include "GameConfig.h"
 #include "DrawUtil.h"
 #include "Color.h"
@@ -15,11 +16,9 @@ Scene ResultScene::Update(const InputManager& inputManager, GameData& gameData, 
 
 void ResultScene::Draw(const GameData& gameData, const MasterData& masterData, const SpriteManager& spriteManager) const {
 
-	const char* title = (gameData.GetResult() == GameData::GameResult::Clear) ? "GAME CLEAR" : "GAME OVER";
+	backGround.Draw(spriteManager);
 
-	// 見出し
-	SetFontSize(TITLE_FONT_SIZE);
-	DrawStringCentered(TITLE_LABEL_Y, title, ColorWhite());
+	DrawRotaGraph(RESULT_LOGO_X, RESULT_LOGO_Y, 1.0, 0.0, spriteManager.GetResultLogoHandle(gameData.GetResult()), TRUE);
 
 	// 情報行
 	SetFontSize(INFO_FONT_SIZE);

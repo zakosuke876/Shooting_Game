@@ -1,6 +1,7 @@
 ﻿#pragma once
 #include <array>
 #include "Enemy.h"
+#include "GameData.h"
 #include "AttackPattern.h"
 
 class SpriteManager {
@@ -14,6 +15,7 @@ public:
 	int GetPlayerHandle() const { return playerHandle; }
 	int GetPlayerBulletHandle() const { return playerBulletHandle; }
 	int GetBossHandle() const { return bossHandle; }
+	int GetBgHandle() const { return bgHandle; }
 
 	int GetEnemyHandle(EnemyType type) const { return enemyHandles[static_cast<int>(type)]; }
 	int GetEnemyBulletHandle(AttackPattern pattern) const { return enemyBulletHandles[static_cast<int>(pattern)]; }
@@ -26,6 +28,7 @@ public:
 	int GetExplosionFrameDuration() const { return EXPLOSION_FRAME_DURATION; }
 	int GetExplosionHandle(int index) const { return explosionHandles[index]; }
 
+	int GetResultLogoHandle(GameData::GameResult result) const { return resultLogoHandles[static_cast<int>(result)]; }
 	//Effectが寿命判定で使うためpublic
 	// 爆発エフェクトのコマ数
 	static constexpr int EXPLOSION_FRAME_COUNT = 12;
@@ -46,6 +49,9 @@ private:
 
 	int playerBulletHandle = -1;
 	static constexpr const char* PLAYER_BULLET_PATH = "assets/PlayerBullet.png";
+
+	int bgHandle = -1;
+	static constexpr const char* BG_PATH = "assets/bg.png";
 
 	// ジェット噴射アニメーションのコマ数
 	static constexpr int THRUSTER_FRAME_COUNT = 6;
@@ -73,4 +79,8 @@ private:
 
 	// コマ順に並べる
 	static constexpr const char* EXPLOSION_PATHS[] = { "assets/Explosion_1.png", "assets/Explosion_2.png", "assets/Explosion_3.png", "assets/Explosion_4.png", "assets/Explosion_5.png", "assets/Explosion_6.png", "assets/Explosion_7.png", "assets/Explosion_8.png", "assets/Explosion_9.png", "assets/Explosion_10.png", "assets/Explosion_11.png", "assets/Explosion_12.png" };
+
+	std::array<int, static_cast<int>(GameData::GameResult::Count)> resultLogoHandles{};
+
+	static constexpr const char* RESULT_LOGO_PATHS[] = { "assets/GameClear.png", "assets/GameOver.png" };
 };

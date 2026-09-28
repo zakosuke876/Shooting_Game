@@ -14,8 +14,9 @@ public:
 
 	// プレイ結果。BattleSceneが記録、ResultSceneが見出しの出し分けに使う
 	enum class GameResult {
-		Clear, // ボス撃破
-		Over   // 自機死亡
+		Clear,  // ボス撃破
+		Over,   // 自機死亡
+		Count   // 末尾
 	};
 
 	void AddScore(int amount);
