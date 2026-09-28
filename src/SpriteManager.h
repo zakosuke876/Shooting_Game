@@ -79,8 +79,10 @@ private:
 
 	// コマ順に並べる
 	static constexpr const char* EXPLOSION_PATHS[] = { "assets/Explosion_1.png", "assets/Explosion_2.png", "assets/Explosion_3.png", "assets/Explosion_4.png", "assets/Explosion_5.png", "assets/Explosion_6.png", "assets/Explosion_7.png", "assets/Explosion_8.png", "assets/Explosion_9.png", "assets/Explosion_10.png", "assets/Explosion_11.png", "assets/Explosion_12.png" };
-
+	
+	// 結果ごとのロゴ画像ハンドル
 	std::array<int, static_cast<int>(GameData::GameResult::Count)> resultLogoHandles{};
 
+	// GameResultの宣言順で対応させる
 	static constexpr const char* RESULT_LOGO_PATHS[] = { "assets/GameClear.png", "assets/GameOver.png" };
 };

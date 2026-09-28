@@ -17,5 +17,6 @@ private:
 
 	static constexpr float SCROLL_SPEED = 3.0f;
 
+	// 画像の実ピクセル高さ
 	static constexpr int BG_HEIGHT = 941;
 };

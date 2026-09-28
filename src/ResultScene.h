@@ -19,6 +19,7 @@ public:
 
 private:
 
+	// 結果ロゴの表示位置
 	static constexpr int RESULT_LOGO_X = 650;
 	static constexpr int RESULT_LOGO_Y = 200;
 
