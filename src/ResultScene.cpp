@@ -10,7 +10,7 @@
 
 Scene ResultScene::Update(const InputManager& inputManager, GameData& gameData, const MasterData& masterData, Random& random) {
 
-	if (inputManager.IsDecidePressed()) return Scene::Shop;
+	if (inputManager.IsDecidePressed()) return Scene::Title;
 	return Scene::Result;
 }
 

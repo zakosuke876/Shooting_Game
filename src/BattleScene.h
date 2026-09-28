@@ -76,7 +76,7 @@ private:
 
 	// ボス出現までの時間
 	// 60fps ボスまで90秒
-	static constexpr int STAGE_DURATION = 60 * 1;
+	static constexpr int STAGE_DURATION = 60 * 90;
 
 	// ボスの出現位置
 	static constexpr int BOSS_SPAWN_X = GameConfig::SCREEN_WIDTH / 2;

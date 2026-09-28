@@ -30,7 +30,7 @@ private:
 	// 操作ガイドのY座標
 	static constexpr int MANUAL_TEXT_Y = 650;
 
-	static constexpr const char* MANUAL_TEXT = "Enter : 次へ";
+	static constexpr const char* MANUAL_TEXT = "Enter : タイトルへ";
 
 	BackGround backGround;
 };
