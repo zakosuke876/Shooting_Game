@@ -82,7 +82,7 @@ private:
 	static constexpr int MOVE_AREA_BOTTOM = GameConfig::SCREEN_HEIGHT / 2;
 
 	// 最大HP
-	static constexpr int MAX_HP = 100;
+	static constexpr int MAX_HP = 1;
 	int hp = MAX_HP;
 
 	// 自機接触した時に与えるダメージ

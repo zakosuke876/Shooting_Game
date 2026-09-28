@@ -42,7 +42,7 @@ Scene BattleScene::Update(const InputManager& inputManager, GameData& gameData, 
 	}
 
 	// 死亡演出中だけ時間を進める
-	if (currentPhase == BattlePhase::GameOver)
+	if (currentPhase == BattlePhase::GameOver || currentPhase == BattlePhase::Clear)
 	{
 		deathTimer++;
 	}
@@ -54,6 +54,12 @@ Scene BattleScene::Update(const InputManager& inputManager, GameData& gameData, 
 	if (isPaused)
 	{
 		return UpdatePause(inputManager);
+	}
+
+	if (currentPhase == BattlePhase::GameOver || currentPhase == BattlePhase::Clear)
+	{
+		effectManager.Update();
+		return JudgeResult(gameData);
 	}
 
 	UpdatePhase();
@@ -143,10 +149,18 @@ void BattleScene::UpdateEntities(const InputManager& inputManager, Random& rando
 // 死亡判定は当たり判定の結果を見るため、Updateの末尾で呼ぶ
 Scene BattleScene::JudgeResult(GameData& gameData) {
 
-	// ボス撃破でクリア。ボーナス加算・精算をし、結果を記録してリザルトへ
-	if (currentPhase == BattlePhase::Boss && boss.IsDead())
+	// ボス撃破:爆発を出してクリア演出へ移る
+	if (boss.IsDead() && currentPhase == BattlePhase::Boss)
 	{
+		deathTimer = 0;
 		currentPhase = BattlePhase::Clear;
+		effectManager.Spawn(boss.GetX(), boss.GetY());
+		return Scene::Battle;
+	}
+
+	// 演出が終わったらリザルトへ遷移
+	if (deathTimer >= DEATH_DURATION && currentPhase == BattlePhase::Clear)
+	{
 		gameData.AddScore(BOSS_CLEAR_BONUS);
 		gameData.SettleScore();
 		gameData.SetResult(GameData::GameResult::Clear);
@@ -154,7 +168,7 @@ Scene BattleScene::JudgeResult(GameData& gameData) {
 	}
 
 	// 初めて死んだフレーム:爆発をだして死亡演出へ移る
-	if (player.IsDead() && currentPhase != BattlePhase::GameOver)
+	if (player.IsDead() && currentPhase != BattlePhase::GameOver && currentPhase != BattlePhase::Clear)
 	{
 		deathTimer = 0;
 		currentPhase = BattlePhase::GameOver;
@@ -162,8 +176,8 @@ Scene BattleScene::JudgeResult(GameData& gameData) {
 		return Scene::Battle;
 	}
 
-	// 演出が終ったらリザルトへ遷移
-	if (deathTimer >= DEATH_DURATION)
+	// 演出が終わったらリザルトへ遷移
+	if (deathTimer >= DEATH_DURATION && currentPhase == BattlePhase::GameOver)
 	{
 		// スコアを通貨に換算し、ハイスコアを更新
 		gameData.SettleScore();
