@@ -17,9 +17,21 @@ public:
 
 	int GetEnemyHandle(EnemyType type) const { return enemyHandles[static_cast<int>(type)]; }
 	int GetEnemyBulletHandle(AttackPattern pattern) const { return enemyBulletHandles[static_cast<int>(pattern)]; }
+
 	int GetThrusterFrameCount() const { return THRUSTER_FRAME_COUNT; }
 	int GetThrusterFrameDuration() const { return THRUSTER_FRAME_DURATION; }
-	int GetThrusterHandle(int index) const { return thrusters[index]; }
+	int GetThrusterHandle(int index) const { return thrusterHandles[index]; }
+
+	int GetExplosionFrameCount() const { return EXPLOSION_FRAME_COUNT; }
+	int GetExplosionFrameDuration() const { return EXPLOSION_FRAME_DURATION; }
+	int GetExplosionHandle(int index) const { return explosionHandles[index]; }
+
+	//Effectが寿命判定で使うためpublic
+	// 爆発エフェクトのコマ数
+	static constexpr int EXPLOSION_FRAME_COUNT = 12;
+
+	// 1コマの表示時間
+	static constexpr int EXPLOSION_FRAME_DURATION = 4;
 
 private:
 
@@ -42,10 +54,10 @@ private:
 	static constexpr int THRUSTER_FRAME_DURATION = 6;
 
 	// ジェット噴射の画像ハンドル
-	std::array<int, THRUSTER_FRAME_COUNT> thrusters{};
+	std::array<int, THRUSTER_FRAME_COUNT> thrusterHandles{};
 
 	// コマ順に並べる
-	static constexpr const char* THRUSTERS_PATHS[] = { "assets/Thruster_1.png", "assets/Thruster_2.png", "assets/Thruster_3.png", "assets/Thruster_4.png","assets/Thruster_5.png", "assets/Thruster_6.png" };
+	static constexpr const char* THRUSTER_PATHS[] = { "assets/Thruster_1.png", "assets/Thruster_2.png", "assets/Thruster_3.png", "assets/Thruster_4.png","assets/Thruster_5.png", "assets/Thruster_6.png" };
 
 	// 攻撃種別ごとの画像ハンドル。AttackPatternの値を添え字にする
 	std::array<int, static_cast<int>(AttackPattern::Count)> enemyBulletHandles{};
@@ -55,4 +67,10 @@ private:
 
 	int bossHandle = -1;
 	static constexpr const char* BOSS_PATH = "assets/Boss.png";
+
+	// 爆発の画像ハンドル
+	std::array<int, EXPLOSION_FRAME_COUNT> explosionHandles{};
+
+	// コマ順に並べる
+	static constexpr const char* EXPLOSION_PATHS[] = { "assets/Explosion_1.png", "assets/Explosion_2.png", "assets/Explosion_3.png", "assets/Explosion_4.png", "assets/Explosion_5.png", "assets/Explosion_6.png", "assets/Explosion_7.png", "assets/Explosion_8.png", "assets/Explosion_9.png", "assets/Explosion_10.png", "assets/Explosion_11.png", "assets/Explosion_12.png" };
 };

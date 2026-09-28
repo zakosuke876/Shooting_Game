@@ -20,6 +20,8 @@
     <ClCompile Include="src\Color.cpp" />
     <ClCompile Include="src\DrawUtil.cpp" />
     <ClCompile Include="src\DxLibApp.cpp" />
+    <ClCompile Include="src\Effect.cpp" />
+    <ClCompile Include="src\EffectManager.cpp" />
     <ClCompile Include="src\Enemy.cpp" />
     <ClCompile Include="src\EnemyBullet.cpp" />
     <ClCompile Include="src\EnemyBulletManager.cpp" />
@@ -49,6 +51,8 @@
     <ClInclude Include="src\Color.h" />
     <ClInclude Include="src\DrawUtil.h" />
     <ClInclude Include="src\DxLibApp.h" />
+    <ClInclude Include="src\Effect.h" />
+    <ClInclude Include="src\EffectManager.h" />
     <ClInclude Include="src\Enemy.h" />
     <ClInclude Include="src\EnemyBullet.h" />
     <ClInclude Include="src\EnemyBulletManager.h" />

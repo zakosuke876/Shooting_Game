@@ -102,7 +102,7 @@ Scene BattleScene::UpdatePause(const InputManager& inputManager) {
 // 当たり判定をまとめて処理し、撃破スコアを加算する
 void BattleScene::HandleCollisions(GameData& gameData) {
 
-	int score = collisionSystem.Update(bulletManager, enemyManager, player);
+	int score = collisionSystem.Update(bulletManager, enemyManager, player, effectManager);
 
 	// 撃破スコア合計をそのまま加算
 	gameData.AddScore(score);
@@ -129,6 +129,8 @@ void BattleScene::UpdateEntities(const InputManager& inputManager, Random& rando
 	if (currentPhase == BattlePhase::Boss) boss.Update(enemyBulletManager, player.GetX(), player.GetY(), random);
 
 	enemyBulletManager.Update();
+
+	effectManager.Update();
 }
 
 // 勝敗を判定して次のシーンを返す。ボス撃破でクリア、自機死亡でゲームオーバー
@@ -145,7 +147,7 @@ Scene BattleScene::JudgeResult(GameData& gameData) {
 		return Scene::Result;
 	}
 
-	// 自機志望でゲームオーバー。清算し、結果を記録してリザルトへ
+	// 自機死亡でゲームオーバー。清算し、結果を記録してリザルトへ
 	if (player.IsDead())
 	{
 		// スコアを通貨に換算し、ハイスコアを更新
@@ -171,6 +173,8 @@ void BattleScene::Draw(const GameData& gameData, const MasterData& masterData, c
 	player.Draw(spriteManager);
 
 	enemyBulletManager.Draw(spriteManager);
+
+	effectManager.Draw(spriteManager);
 
 	// 進行度バー描画は雑魚フェーズのみ行う
 	if (currentPhase == BattlePhase::LowEnemy) DrawProgressBar();

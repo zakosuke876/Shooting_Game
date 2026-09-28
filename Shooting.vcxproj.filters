@@ -96,6 +96,12 @@
     <ClCompile Include="src\SpriteManager.cpp">
       <Filter>src</Filter>
     </ClCompile>
+    <ClCompile Include="src\Effect.cpp">
+      <Filter>src</Filter>
+    </ClCompile>
+    <ClCompile Include="src\EffectManager.cpp">
+      <Filter>src</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="src\GameConfig.h">
@@ -186,6 +192,12 @@
       <Filter>src</Filter>
     </ClInclude>
     <ClInclude Include="src\AttackPattern.h">
+      <Filter>src</Filter>
+    </ClInclude>
+    <ClInclude Include="src\EffectManager.h">
+      <Filter>src</Filter>
+    </ClInclude>
+    <ClInclude Include="src\Effect.h">
       <Filter>src</Filter>
     </ClInclude>
   </ItemGroup>

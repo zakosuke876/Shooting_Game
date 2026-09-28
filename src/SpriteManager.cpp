@@ -17,7 +17,12 @@ SpriteManager::SpriteManager()
 
 	for (int i = 0; i < THRUSTER_FRAME_COUNT; i++)
 	{
-		thrusters[i] = LoadGraph(THRUSTERS_PATHS[i]);
+		thrusterHandles[i] = LoadGraph(THRUSTER_PATHS[i]);
+	}
+
+	for (int i = 0; i < EXPLOSION_FRAME_COUNT; i++)
+	{
+		explosionHandles[i] = LoadGraph(EXPLOSION_PATHS[i]);
 	}
 }
 
@@ -41,6 +46,11 @@ SpriteManager::~SpriteManager() {
 
 	for (int i = 0; i < THRUSTER_FRAME_COUNT; i++)
 	{
-		if (thrusters[i] != -1) DeleteGraph(thrusters[i]);
+		if (thrusterHandles[i] != -1) DeleteGraph(thrusterHandles[i]);
+	}
+
+	for (int i = 0; i < EXPLOSION_FRAME_COUNT; i++)
+	{
+		if (explosionHandles[i] != -1) DeleteGraph(explosionHandles[i]);
 	}
 }

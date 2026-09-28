@@ -7,6 +7,7 @@
 #include "Boss.h"
 #include "EnemyBulletManager.h"
 #include "Background.h"
+#include "EffectManager.h"
 
 // 前方宣言
 class InputManager;
@@ -132,4 +133,5 @@ private:
 	Boss boss;
 	EnemyBulletManager enemyBulletManager;
 	BackGround backGround;
+	EffectManager effectManager;
 };

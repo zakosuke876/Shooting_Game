@@ -7,12 +7,13 @@
 #include "Player.h"
 #include "Boss.h"
 #include "EnemyBulletManager.h"
+#include "EffectManager.h"
 
 // 弾×敵・自機×敵の判定をまとめ、撃破スコアを返す
-int CollisionSystem::Update(BulletManager& bulletManager, EnemyManager& enemyManager, Player& player) {
+int CollisionSystem::Update(BulletManager& bulletManager, EnemyManager& enemyManager, Player& player, EffectManager& effectManager) {
 
 	// 弾×敵：撃破スコアを受け取る
-	int score = CheckBulletEnemyCollision(bulletManager, enemyManager);
+	int score = CheckBulletEnemyCollision(bulletManager, enemyManager, effectManager);
 
 	// 自機×敵：接触ダメージ
 	CheckPlayerEnemyCollision(player, enemyManager);
@@ -82,7 +83,7 @@ void CollisionSystem::CheckEnemyBulletCollision(EnemyBulletManager& enemyBulletM
 }
 
 // 弾×敵の判定。被弾でHPを減らし、撃破時のみスコアを加算して合計を返す
-int CollisionSystem::CheckBulletEnemyCollision(BulletManager& bulletManager, EnemyManager& enemyManager) {
+int CollisionSystem::CheckBulletEnemyCollision(BulletManager& bulletManager, EnemyManager& enemyManager, EffectManager& effectManager) {
 
 	// このフレームで敵を撃破して得たスコアの合計
 	int scoreEarned = 0;
@@ -110,6 +111,9 @@ int CollisionSystem::CheckBulletEnemyCollision(BulletManager& bulletManager, Ene
 				if (e.IsDead())
 				{
 					e.Deactivate();
+
+					// 撃破位置に爆発を生成
+					effectManager.Spawn(e.GetX(), e.GetY());
 
 					scoreEarned += e.GetScore();
 				}
