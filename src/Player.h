@@ -53,6 +53,8 @@ private:
 	// 無敵中か
 	bool IsInvincible() const { return invincibleTimer > 0; }
 
+	void DrawThruster(const SpriteManager& spriteManager) const;
+
 	float x = GameConfig::SCREEN_WIDTH / 2.0f;
 	float y = GameConfig::SCREEN_HEIGHT / 2.0f;
 

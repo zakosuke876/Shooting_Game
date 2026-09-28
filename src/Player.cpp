@@ -29,6 +29,7 @@ void Player::Update(const InputManager& inputManager, BulletManager& bulletManag
 	if (inputManager.IsDown(KEY_INPUT_SPACE)) Fire(bulletManager);
 }
 
+// HPゲージ→噴射→機体の順に描画する
 void Player::Draw(const SpriteManager& spriteManager) const {
 
 	// 画面下に残HP表示
@@ -37,15 +38,21 @@ void Player::Draw(const SpriteManager& spriteManager) const {
 	// 無敵中はBLINK_TIMEごとに点滅
 	if (IsInvincible() && (invincibleTimer / BLINK_TIME) % 2 == 0) return;
 
-	// タイマーからコマ番号を計算し、自機の下にループ再生
-	int index = (thrusterTimer / spriteManager.GetThrusterFrameDuration()) % spriteManager.GetThrusterFrameCount();
-
-	// 左右2つの噴射口に同じコマを描画。機体より先に描いて後ろへ回す
-	DrawRotaGraph(static_cast<int>(x - THRUSTER_OFFSET_X), static_cast<int>(y + THRUSTER_OFFSET_Y), 1.0, 0.0, spriteManager.GetThrusterHandle(index), TRUE);
-	DrawRotaGraph(static_cast<int>(x + THRUSTER_OFFSET_X), static_cast<int>(y + THRUSTER_OFFSET_Y), 1.0, 0.0, spriteManager.GetThrusterHandle(index), TRUE);
+	DrawThruster(spriteManager);
 
 	// 中心原点で自機スプライトを噴射の上に描画
 	DrawRotaGraph(static_cast<int>(x), static_cast<int>(y), 1.0, 0.0, spriteManager.GetPlayerHandle(), TRUE);
+}
+
+// 機体の後ろにジェット噴射をループ再生
+void Player::DrawThruster(const SpriteManager& spriteManager) const {
+
+	// タイマーからコマ番号を算出
+	int index = (thrusterTimer / spriteManager.GetThrusterFrameDuration()) % spriteManager.GetThrusterFrameCount();
+
+	// 左右2つの噴射口に同じコマを描画
+	DrawRotaGraph(static_cast<int>(x - THRUSTER_OFFSET_X), static_cast<int>(y + THRUSTER_OFFSET_Y), 1.0, 0.0, spriteManager.GetThrusterHandle(index), TRUE);
+	DrawRotaGraph(static_cast<int>(x + THRUSTER_OFFSET_X), static_cast<int>(y + THRUSTER_OFFSET_Y), 1.0, 0.0, spriteManager.GetThrusterHandle(index), TRUE);
 }
 
 void Player::TakeDamage(int damage) {

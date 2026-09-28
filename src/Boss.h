@@ -35,6 +35,7 @@ private:
 
 
 	void UpdateMovement(Random& random);
+	void DrawThruster(const SpriteManager& spriteManager) const;
 
 	// 移動状態
 	enum class MoveState {
@@ -101,4 +102,16 @@ private:
 	static constexpr float HALF_HEIGHT = 35.0f;
 
 	static constexpr float HITBOX_OFFSET_Y = -20.0f;
+
+	// 噴射アニメの経過フレーム
+	int thrusterTimer = 0;
+
+	// 噴射を機体から左右へずらす値
+	static constexpr float THRUSTER_OFFSET_X = 13.0f;
+
+	// 噴射を機体から上へずらす値
+	static constexpr float THRUSTER_OFFSET_Y = 63.0f;
+
+	// 噴射スプライトの拡大倍率
+	static constexpr float THRUSTER_SCALE = 1.2f;
 };

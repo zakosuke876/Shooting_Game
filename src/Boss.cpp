@@ -21,6 +21,9 @@ void Boss::Update(EnemyBulletManager& enemyBulletManager, float playerX, float p
 
 	shotTimer++;
 
+	// 噴射アニメのタイマーを進める
+	thrusterTimer++;
+
 	// 一定間隔で発射。パターンは乱数で選び、生成はFireに任せる
 	if (shotTimer >= SHOT_INTERVAL)
 	{
@@ -31,10 +34,24 @@ void Boss::Update(EnemyBulletManager& enemyBulletManager, float playerX, float p
 	}
 }
 
+// 噴射→機体の順に描画する
 void Boss::Draw(const SpriteManager& spriteManager) const {
+
+	DrawThruster(spriteManager);
 
 	// 中心原点でボススプライトを描画
 	DrawRotaGraph(static_cast<int>(x), static_cast<int>(y), 1.0, 0.0, spriteManager.GetBossHandle(), TRUE);
+}
+
+// 機体の後ろにジェット噴射をループ再生
+void Boss::DrawThruster(const SpriteManager& spriteManager) const {
+
+	// タイマーからコマ番号を算出
+	int index = (thrusterTimer / spriteManager.GetThrusterFrameDuration()) % spriteManager.GetThrusterFrameCount();
+
+	// 左右2つの噴射口に同じコマを描画
+	DrawRotaGraph(static_cast<int>(x - THRUSTER_OFFSET_X), static_cast<int>(y - THRUSTER_OFFSET_Y), THRUSTER_SCALE, DX_PI, spriteManager.GetThrusterHandle(index), TRUE);
+	DrawRotaGraph(static_cast<int>(x + THRUSTER_OFFSET_X), static_cast<int>(y - THRUSTER_OFFSET_Y), THRUSTER_SCALE, DX_PI, spriteManager.GetThrusterHandle(index), TRUE);
 }
 
 void Boss::DrawGauge() const {
