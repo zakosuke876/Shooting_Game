@@ -190,7 +190,7 @@ Scene BattleScene::JudgeResult(GameData& gameData) {
 
 void BattleScene::Draw(const GameData& gameData, const MasterData& masterData, const SpriteManager& spriteManager) const {
 
-	backGround.Draw();
+	backGround.Draw(spriteManager);
 
 	bulletManager.Draw(spriteManager);
 
