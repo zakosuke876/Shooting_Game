@@ -113,7 +113,7 @@ private:
 	// 現在選んでいる選択肢
 	PauseMenu pauseMenu = PauseMenu::Close;
 
-	Scene UpdatePause(const InputManager& inputManager);
+	Scene UpdatePause(const InputManager& inputManager, SoundManager& soundManager);
 	void DrawPause() const;
 
 	static constexpr const char* PAUSE_HEADER          = "PAUSE";

@@ -1,6 +1,7 @@
 ﻿#include "TitleScene.h"
 #include "InputManager.h"
 #include "MasterData.h"
+#include "SoundManager.h"
 #include "GameConfig.h"
 #include "DrawUtil.h"
 #include "Color.h"
@@ -13,16 +14,22 @@ Scene TitleScene::Update(const InputManager& inputManager, GameData& gameData, c
 	if (inputManager.IsPressed(KEY_INPUT_UP))
 	{
 		currentIndex = (currentIndex - 1 + itemCount) % itemCount;
+
+		// 循環メニューなので押下 = 必ず選択が変わる。無条件でSEを鳴らす
+		soundManager.PlaySe(SoundManager::SeType::Cursor);
 	}
 
 	if (inputManager.IsPressed(KEY_INPUT_DOWN))
 	{
 		currentIndex = (currentIndex + 1) % itemCount;
+		soundManager.PlaySe(SoundManager::SeType::Cursor);
 	}
 
 	// 決定時、選択中の項目に応じた遷移先を返す
 	if (inputManager.IsDecidePressed())
 	{
+		soundManager.PlaySe(SoundManager::SeType::Decide);
+
 		switch (static_cast<MenuButton>(currentIndex))
 		{
 			case MenuButton::Play: return Scene::Battle;

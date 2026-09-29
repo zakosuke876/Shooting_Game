@@ -3,6 +3,7 @@
 #include "InputManager.h"
 #include "GameData.h"
 #include "MasterData.h"
+#include "SoundManager.h"
 #include "GameConfig.h"
 #include "DrawUtil.h"
 #include "Color.h"
@@ -10,6 +11,10 @@
 
 // ショップ操作：↑↓で項目選択、Enterで購入、Escでタイトルへ戻る
 Scene ShopScene::Update(const InputManager& inputManager, GameData& gameData, const MasterData& masterData, Random& random, SoundManager& soundManager) {
+
+	// カーソル位置を保持
+	int colIndex = currentCol;
+	int rowIndex = currentRow;
 
 	// ↑↓行移動 / ←→列移動
 	if (inputManager.IsPressed(KEY_INPUT_UP))
@@ -37,10 +42,18 @@ Scene ShopScene::Update(const InputManager& inputManager, GameData& gameData, co
 	// 上下のはみだしと、短い列へ移った際のはみだしもまとめてクランプする
 	currentRow = std::clamp(currentRow, 0, RowCount(currentCol) - 1);
 
-	// Enterキーで選択中の項目を購入
-	if (inputManager.IsDecidePressed()) BuyOrEquip(gameData, masterData);
+	// カーソル位置が変わっていればSEを鳴らす
+	// 両軸のクランプ後に判定。端でカーソルが動かないときに鳴らさない
+	if (colIndex != currentCol || rowIndex != currentRow) soundManager.PlaySe(SoundManager::SeType::Cursor);
 
-	// Escキーp\でタイトルへ
+	// Enterキーで選択中の項目を購入
+	if (inputManager.IsDecidePressed())
+	{
+		soundManager.PlaySe(SoundManager::SeType::Decide);
+		BuyOrEquip(gameData, masterData);
+	}
+
+	// Escキーでタイトルへ
 	if (inputManager.IsCancelPressed()) return Scene::Title;
 	return Scene::Shop;
 }

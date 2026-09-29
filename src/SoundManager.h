@@ -30,7 +30,7 @@ private:
 	BgmType currentBgm = BgmType::Silent;
 
 	// 各SEハンドル
-	std::array<int, static_cast<int>(SeType::Count)> seHandles{};
+	std::array<int, static_cast<int>(SeType::Count)> seHandles{ -1 };
 
 	// SeTypeと同じ並びで対応させる
 	//static constexpr const char* SE_PATHS[] = {};

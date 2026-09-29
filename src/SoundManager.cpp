@@ -48,6 +48,7 @@ void SoundManager::StopBgm() {
 }
 
 void SoundManager::PlaySe(SeType type) {
-
+	
+	// SEは重ねて鳴らすため停止せず再生
 	PlaySoundMem(seHandles[static_cast<int>(type)], DX_PLAYTYPE_BACK);
 }

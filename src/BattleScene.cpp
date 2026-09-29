@@ -4,6 +4,7 @@
 #include "MasterData.h"
 #include "Background.h"
 #include "SpriteManager.h"
+#include "SoundManager.h"
 #include "DrawUtil.h"
 #include "Color.h"
 #include "DxLib.h"
@@ -53,7 +54,7 @@ Scene BattleScene::Update(const InputManager& inputManager, GameData& gameData, 
 	// ポーズ中はゲーム更新しない
 	if (isPaused)
 	{
-		return UpdatePause(inputManager);
+		return UpdatePause(inputManager, soundManager);
 	}
 
 	if (currentPhase == BattlePhase::GameOver || currentPhase == BattlePhase::Clear)
@@ -88,20 +89,31 @@ void BattleScene::UpdatePhase() {
 }
 
 // ポーズメニューの入力処理をする
-Scene BattleScene::UpdatePause(const InputManager& inputManager) {
+Scene BattleScene::UpdatePause(const InputManager& inputManager, SoundManager& soundManager) {
+
+	// カーソル位置を保持
+	int cursorIndex = static_cast<int>(pauseMenu);
 
 	if (inputManager.IsPressed(KEY_INPUT_UP))
 	{
 		pauseMenu = PauseMenu::Close;
+
+		// カーソル位置が変わっていればSEを鳴らす
+		// 端では位置が変わらないので、変化した時だけSEを鳴らす
+		if (cursorIndex != static_cast<int>(pauseMenu)) soundManager.PlaySe(SoundManager::SeType::Cursor);
 	}
 
 	if (inputManager.IsPressed(KEY_INPUT_DOWN))
 	{
 		pauseMenu = PauseMenu::TitleBack;
+
+		if (cursorIndex != static_cast<int>(pauseMenu)) soundManager.PlaySe(SoundManager::SeType::Cursor);
 	}
 
 	if (inputManager.IsDecidePressed())
 	{
+		soundManager.PlaySe(SoundManager::SeType::Decide);
+
 		// タイトルへ戻るが選択されていれば遷移。それ以外はポーズを解除
 		if (pauseMenu == PauseMenu::TitleBack) return Scene::Title;
 

@@ -3,6 +3,7 @@
 #include "GameData.h"
 #include "MasterData.h"
 #include "SpriteManager.h"
+#include "SoundManager.h"
 #include "GameConfig.h"
 #include "DrawUtil.h"
 #include "Color.h"
@@ -10,7 +11,11 @@
 
 Scene ResultScene::Update(const InputManager& inputManager, GameData& gameData, const MasterData& masterData, Random& random, SoundManager& soundManager) {
 
-	if (inputManager.IsDecidePressed()) return Scene::Title;
+	if (inputManager.IsDecidePressed())
+	{
+		soundManager.PlaySe(SoundManager::SeType::Decide);
+		return Scene::Title;
+	}
 	return Scene::Result;
 }
 
