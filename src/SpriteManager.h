@@ -42,16 +42,16 @@ private:
 	std::array<int, static_cast<int>(EnemyType::Count)> enemyHandles{};
 
 	// enemyHandlesと同じ並び(EnemyTypeの宣言順)で対応させる
-	static constexpr const char* ENEMY_PATHS[] = { "assets/EnemyStraight.png", "assets/EnemyChaser.png", "assets/EnemyBouncer.png" };
+	static constexpr const char* ENEMY_PATHS[] = { "assets/image/EnemyStraight.png", "assets/image/EnemyChaser.png", "assets/image/EnemyBouncer.png" };
 
 	int playerHandle = -1;
-	static constexpr const char* PLAYER_PATH = "assets/Player.png";
+	static constexpr const char* PLAYER_PATH = "assets/image/Player.png";
 
 	int playerBulletHandle = -1;
-	static constexpr const char* PLAYER_BULLET_PATH = "assets/PlayerBullet.png";
+	static constexpr const char* PLAYER_BULLET_PATH = "assets/image/PlayerBullet.png";
 
 	int bgHandle = -1;
-	static constexpr const char* BG_PATH = "assets/bg.png";
+	static constexpr const char* BG_PATH = "assets/image/bg.png";
 
 	// ジェット噴射アニメーションのコマ数
 	static constexpr int THRUSTER_FRAME_COUNT = 6;
@@ -63,26 +63,26 @@ private:
 	std::array<int, THRUSTER_FRAME_COUNT> thrusterHandles{};
 
 	// コマ順に並べる
-	static constexpr const char* THRUSTER_PATHS[] = { "assets/Thruster_1.png", "assets/Thruster_2.png", "assets/Thruster_3.png", "assets/Thruster_4.png","assets/Thruster_5.png", "assets/Thruster_6.png" };
+	static constexpr const char* THRUSTER_PATHS[] = { "assets/image/Thruster_1.png", "assets/image/Thruster_2.png", "assets/image/Thruster_3.png", "assets/image/Thruster_4.png","assets/image/Thruster_5.png", "assets/image/Thruster_6.png" };
 
 	// 攻撃種別ごとの画像ハンドル。AttackPatternの値を添え字にする
 	std::array<int, static_cast<int>(AttackPattern::Count)> enemyBulletHandles{};
 
 	// enemyBulletHandlesと同じ並び(AttackPatternの宣言順)で対応させる
-	static constexpr const char* ENEMY_BULLET_PATHS[] = { "assets/EnemyBulletStraight.png", "assets/EnemyBulletAimed.png", "assets/EnemyBulletReflect.png" };
+	static constexpr const char* ENEMY_BULLET_PATHS[] = { "assets/image/EnemyBulletStraight.png", "assets/image/EnemyBulletAimed.png", "assets/image/EnemyBulletReflect.png" };
 
 	int bossHandle = -1;
-	static constexpr const char* BOSS_PATH = "assets/Boss.png";
+	static constexpr const char* BOSS_PATH = "assets/image/Boss.png";
 
 	// 爆発の画像ハンドル
 	std::array<int, EXPLOSION_FRAME_COUNT> explosionHandles{};
 
 	// コマ順に並べる
-	static constexpr const char* EXPLOSION_PATHS[] = { "assets/Explosion_1.png", "assets/Explosion_2.png", "assets/Explosion_3.png", "assets/Explosion_4.png", "assets/Explosion_5.png", "assets/Explosion_6.png", "assets/Explosion_7.png", "assets/Explosion_8.png", "assets/Explosion_9.png", "assets/Explosion_10.png", "assets/Explosion_11.png", "assets/Explosion_12.png" };
+	static constexpr const char* EXPLOSION_PATHS[] = { "assets/image/Explosion_1.png", "assets/image/Explosion_2.png", "assets/image/Explosion_3.png", "assets/image/Explosion_4.png", "assets/image/Explosion_5.png", "assets/image/Explosion_6.png", "assets/image/Explosion_7.png", "assets/image/Explosion_8.png", "assets/image/Explosion_9.png", "assets/image/Explosion_10.png", "assets/image/Explosion_11.png", "assets/image/Explosion_12.png" };
 	
 	// 結果ごとのロゴ画像ハンドル
 	std::array<int, static_cast<int>(GameData::GameResult::Count)> resultLogoHandles{};
 
 	// GameResultの宣言順で対応させる
-	static constexpr const char* RESULT_LOGO_PATHS[] = { "assets/GameClear.png", "assets/GameOver.png" };
+	static constexpr const char* RESULT_LOGO_PATHS[] = { "assets/image/GameClear.png", "assets/image/GameOver.png" };
 };

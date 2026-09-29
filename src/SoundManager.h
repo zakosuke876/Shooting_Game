@@ -24,7 +24,7 @@ private:
 	std::array<int, static_cast<int>(BgmType::Count)> bgmHandles{};
 
 	// BgmTypeと同じ並びで対応させる
-	static constexpr const char* BGM_PATHS[] = {"assets/TitleBgm.ogg", "assets/BattleBgm.ogg", "assets/ResultBgm.ogg", "assets/ShopBgm.ogg" };
+	static constexpr const char* BGM_PATHS[] = {"assets/bgm/TitleBgm.ogg", "assets/bgm/BattleBgm.ogg", "assets/bgm/ResultBgm.ogg", "assets/bgm/ShopBgm.ogg" };
 
 	// 現在再生しているBGMタイプ
 	BgmType currentBgm = BgmType::Silent;
@@ -33,5 +33,5 @@ private:
 	std::array<int, static_cast<int>(SeType::Count)> seHandles = {};
 
 	// SeTypeと同じ並びで対応させる
-	static constexpr const char* SE_PATHS[] = { "assets/Decide.wav","assets/Cursor.wav", "assets/Explosion.wav"};
+	static constexpr const char* SE_PATHS[] = { "assets/se/Decide.wav","assets/se/Cursor.wav", "assets/se/Explosion.wav"};
 };
