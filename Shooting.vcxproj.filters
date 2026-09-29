@@ -16,6 +16,9 @@
     <Filter Include="src">
       <UniqueIdentifier>{1c9e6881-9ff5-4056-840b-d21de4e7e6b2}</UniqueIdentifier>
     </Filter>
+    <Filter Include="Util">
+      <UniqueIdentifier>{70f4f3e4-d0e3-449a-b108-71aa2d1e2b39}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="src\main.cpp">
@@ -75,16 +78,7 @@
     <ClCompile Include="src\EnemyBulletManager.cpp">
       <Filter>src</Filter>
     </ClCompile>
-    <ClCompile Include="src\Random.cpp">
-      <Filter>src</Filter>
-    </ClCompile>
     <ClCompile Include="src\GameData.cpp">
-      <Filter>src</Filter>
-    </ClCompile>
-    <ClCompile Include="src\DrawUtil.cpp">
-      <Filter>src</Filter>
-    </ClCompile>
-    <ClCompile Include="src\Color.cpp">
       <Filter>src</Filter>
     </ClCompile>
     <ClCompile Include="src\DxLibApp.cpp">
@@ -105,12 +99,18 @@
     <ClCompile Include="src\SoundManager.cpp">
       <Filter>src</Filter>
     </ClCompile>
+    <ClCompile Include="src\Random.cpp">
+      <Filter>Util</Filter>
+    </ClCompile>
+    <ClCompile Include="src\Color.cpp">
+      <Filter>Util</Filter>
+    </ClCompile>
+    <ClCompile Include="src\DrawUtil.cpp">
+      <Filter>Util</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="src\GameConfig.h">
-      <Filter>src</Filter>
-    </ClInclude>
-    <ClInclude Include="src\Random.h">
       <Filter>src</Filter>
     </ClInclude>
     <ClInclude Include="src\Scene.h">
@@ -179,12 +179,6 @@
     <ClInclude Include="src\Logger.h">
       <Filter>src</Filter>
     </ClInclude>
-    <ClInclude Include="src\DrawUtil.h">
-      <Filter>src</Filter>
-    </ClInclude>
-    <ClInclude Include="src\Color.h">
-      <Filter>src</Filter>
-    </ClInclude>
     <ClInclude Include="src\Background.h">
       <Filter>src</Filter>
     </ClInclude>
@@ -208,6 +202,15 @@
     </ClInclude>
     <ClInclude Include="src\BgmType.h">
       <Filter>src</Filter>
+    </ClInclude>
+    <ClInclude Include="src\Random.h">
+      <Filter>Util</Filter>
+    </ClInclude>
+    <ClInclude Include="src\Color.h">
+      <Filter>Util</Filter>
+    </ClInclude>
+    <ClInclude Include="src\DrawUtil.h">
+      <Filter>Util</Filter>
     </ClInclude>
   </ItemGroup>
 </Project>
