@@ -6,7 +6,7 @@
 #include "Color.h"
 #include "DxLib.h"
 
-Scene TitleScene::Update(const InputManager& inputManager, GameData& gameData, const MasterData& masterData, Random& random) {
+Scene TitleScene::Update(const InputManager& inputManager, GameData& gameData, const MasterData& masterData, Random& random, SoundManager& soundManager) {
 
 	const int itemCount = static_cast<int>(MenuButton::Count);
 

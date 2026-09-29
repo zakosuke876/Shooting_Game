@@ -24,7 +24,7 @@ namespace {
 	}
 }
 
-Scene BattleScene::Update(const InputManager& inputManager, GameData& gameData, const MasterData& masterData, Random& random) {
+Scene BattleScene::Update(const InputManager& inputManager, GameData& gameData, const MasterData& masterData, Random& random, SoundManager& soundManager) {
 
 	// プレイ開始時に1度だけ行う初期化（Updateは毎フレーム走るためフラグで1回に限定）
 	if (!isInitialized)

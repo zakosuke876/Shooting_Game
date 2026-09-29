@@ -9,12 +9,13 @@ class GameData;
 class MasterData;
 class Random;
 class SpriteManager;
+class SoundManager;
 
 class ShopScene : public SceneBase {
 public:
 
 	~ShopScene() override = default;
-	Scene Update(const InputManager& inputManager, GameData& gameData, const MasterData& masterData, Random& random) override;
+	Scene Update(const InputManager& inputManager, GameData& gameData, const MasterData& masterData, Random& random, SoundManager& soundManager) override;
 	void Draw(const GameData& gameData, const MasterData& masterData, const SpriteManager& spriteManager) const override;
 	BgmSetting GetBgm() const override;
 

@@ -8,7 +8,7 @@
 #include "Color.h"
 #include "DxLib.h"
 
-Scene ResultScene::Update(const InputManager& inputManager, GameData& gameData, const MasterData& masterData, Random& random) {
+Scene ResultScene::Update(const InputManager& inputManager, GameData& gameData, const MasterData& masterData, Random& random, SoundManager& soundManager) {
 
 	if (inputManager.IsDecidePressed()) return Scene::Title;
 	return Scene::Result;

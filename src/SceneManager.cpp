@@ -20,7 +20,7 @@ SceneManager::~SceneManager() = default;
 
 void SceneManager::Update(const InputManager& inputManager, GameData& gameData, const MasterData& masterData, Random& random) {
 
-	Scene next = activeScene->Update(inputManager, gameData, masterData, random);
+	Scene next = activeScene->Update(inputManager, gameData, masterData, random, soundManager);
 
 	// Exitはゲーム終了
 	if (next == Scene::Exit)

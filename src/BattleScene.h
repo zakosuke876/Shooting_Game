@@ -15,13 +15,14 @@ class GameData;
 class MasterData;
 class Random;
 class SpriteManager;
+class SoundManager;
 
 // 戦闘シーン。プレイ中の各要素を統括し、進行とスコアを管理する
 class BattleScene : public SceneBase {
 public:
 
 	~BattleScene() override = default;
-	Scene Update(const InputManager& inputManager, GameData& gameData, const MasterData& masterData, Random& random) override;
+	Scene Update(const InputManager& inputManager, GameData& gameData, const MasterData& masterData, Random& random, SoundManager& soundManager) override;
 	void Draw(const GameData& gameData, const MasterData& masterData, const SpriteManager& spriteManager) const override;
 	BgmSetting GetBgm() const override;
 
@@ -77,7 +78,7 @@ private:
 
 	// ボス出現までの時間
 	// 60fps ボスまで90秒
-	static constexpr int STAGE_DURATION = 60 * 1;
+	static constexpr int STAGE_DURATION = 60 * 90;
 
 	// ボスの出現位置
 	static constexpr int BOSS_SPAWN_X = GameConfig::SCREEN_WIDTH / 2;

@@ -9,7 +9,7 @@
 #include "DxLib.h"
 
 // ショップ操作：↑↓で項目選択、Enterで購入、Escでタイトルへ戻る
-Scene ShopScene::Update(const InputManager& inputManager, GameData& gameData, const MasterData& masterData, Random& random) {
+Scene ShopScene::Update(const InputManager& inputManager, GameData& gameData, const MasterData& masterData, Random& random, SoundManager& soundManager) {
 
 	// ↑↓行移動 / ←→列移動
 	if (inputManager.IsPressed(KEY_INPUT_UP))
