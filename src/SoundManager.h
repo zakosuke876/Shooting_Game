@@ -34,4 +34,8 @@ private:
 
 	// SeTypeと同じ並びで対応させる
 	static constexpr const char* SE_PATHS[] = { "assets/se/Decide.wav","assets/se/Cursor.wav", "assets/se/Explosion.wav"};
+
+	// 音量
+	static constexpr int BGM_VOLUME = 128;
+	static constexpr int SE_VOLUME = 150;
 };

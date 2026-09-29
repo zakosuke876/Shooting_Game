@@ -6,11 +6,15 @@ SoundManager::SoundManager() {
 	for (int i = 0; i < static_cast<int>(BgmType::Count); i++)
 	{
 		bgmHandles[i] = LoadSoundMem(BGM_PATHS[i]);
+
+		// ロード直後にハンドルへ音量を設定
+		ChangeVolumeSoundMem(BGM_VOLUME, bgmHandles[i]);
 	}
 
 	for (int i = 0; i < static_cast<int>(SeType::Count); i++)
 	{
 		seHandles[i] = LoadSoundMem(SE_PATHS[i]);
+		ChangeVolumeSoundMem(SE_VOLUME, seHandles[i]);
 	}
 }
 
