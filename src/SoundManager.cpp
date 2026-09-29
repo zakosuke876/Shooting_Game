@@ -7,6 +7,11 @@ SoundManager::SoundManager() {
 	{
 		bgmHandles[i] = LoadSoundMem(BGM_PATHS[i]);
 	}
+
+	for (int i = 0; i < static_cast<int>(SeType::Count); i++)
+	{
+		//seHandles[i] = LoadSoundMem(SE_PATHS[i]);
+	}
 }
 
 SoundManager::~SoundManager() {
@@ -14,6 +19,11 @@ SoundManager::~SoundManager() {
 	for (int i = 0; i < static_cast<int>(BgmType::Count); i++)
 	{
 		if (bgmHandles[i] != -1) DeleteSoundMem(bgmHandles[i]);
+	}
+	
+	for (int i = 0; i < static_cast<int>(SeType::Count); i++)
+	{
+		if (seHandles[i] != -1) DeleteSoundMem(seHandles[i]);
 	}
 }
 
@@ -35,4 +45,9 @@ void SoundManager::StopBgm() {
 	StopSoundMem(bgmHandles[static_cast<int>(currentBgm)]);
 
 	currentBgm = BgmType::Silent;
+}
+
+void SoundManager::PlaySe(SeType type) {
+
+	PlaySoundMem(seHandles[static_cast<int>(type)], DX_PLAYTYPE_BACK);
 }

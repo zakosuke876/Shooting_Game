@@ -5,14 +5,18 @@
 class SoundManager {
 public:
 
-
+	enum class SeType {
+		Decide,
+		Cursor,
+		Explosion,
+		Count
+	};
 
 	SoundManager();
 	~SoundManager();
 	void PlayBgm(BgmType bgmType, bool loop = true);
 	void StopBgm();
-
-
+	void PlaySe(SeType seType);
 
 private:
 
@@ -24,4 +28,10 @@ private:
 
 	// 現在再生しているBGMタイプ
 	BgmType currentBgm = BgmType::Silent;
+
+	// 各SEハンドル
+	std::array<int, static_cast<int>(SeType::Count)> seHandles{};
+
+	// SeTypeと同じ並びで対応させる
+	//static constexpr const char* SE_PATHS[] = {};
 };
