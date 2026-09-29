@@ -6,6 +6,7 @@
 #include "MasterData.h"
 #include "Random.h"
 #include  "SpriteManager.h"
+#include "SoundManager.h"
 
 class Game {
 public:
@@ -15,7 +16,8 @@ public:
 private:
 
 	InputManager inputManager;
-	SceneManager sceneManager;
+	SoundManager soundManager; // SoundManager は SceneManager が参照するので、先に宣言する
+	SceneManager sceneManager{ soundManager };
 	GameData gameData;
 	SaveSystem saveSystem;
 	MasterData masterData;

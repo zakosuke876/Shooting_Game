@@ -359,3 +359,8 @@ const char* ShopScene::BulletManual(const GameData& gameData) const {
 		default:                                       return "";
 	}
 }
+
+BgmSetting ShopScene::GetBgm() const {
+
+	return { BgmType::Shop };
+}

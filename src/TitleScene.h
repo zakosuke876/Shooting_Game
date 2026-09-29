@@ -15,6 +15,7 @@ public:
 	~TitleScene() override = default;
 	Scene Update(const InputManager& inputManager, GameData& gameData, const MasterData& masterData, Random& random) override;
 	void Draw(const GameData& gameData, const MasterData& masterData, const SpriteManager& spriteManager) const override;
+	BgmSetting GetBgm() const override;
 
 private:
 

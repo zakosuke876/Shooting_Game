@@ -65,7 +65,7 @@ void Enemy::Update(EnemyBulletManager& enemyBulletManager, float playerX, float 
 	{
 		y += vY;
 
-		if (y >= targetPosY && moveState == MoveState::Descending)
+		if (y >= targetPosY)
 		{
 			y = targetPosY;
 			moveState = MoveState::Waiting;

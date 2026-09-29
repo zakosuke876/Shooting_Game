@@ -1,5 +1,6 @@
 ﻿#pragma once
 #include "Scene.h"
+#include "BgmType.h"
 
 // 前方宣言
 class InputManager;
@@ -17,4 +18,7 @@ public:
 	virtual Scene Update(const InputManager& inputManager, GameData& gameData, const MasterData& masterData, Random& random) = 0;
 	virtual void Draw(const GameData& gameData, const MasterData& masterData, const SpriteManager& spriteManager) const = 0;
 	virtual ~SceneBase() = default;
+
+	// このシーンで鳴らすBGMを申告する
+	virtual BgmSetting GetBgm() const = 0;
 };

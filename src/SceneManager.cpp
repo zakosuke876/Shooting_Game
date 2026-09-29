@@ -5,10 +5,12 @@
 #include "ResultScene.h"
 #include "ShopScene.h"
 #include "Random.h"
+#include "SoundManager.h"
 #include "DxLib.h"
 
-SceneManager::SceneManager() {
-
+SceneManager::SceneManager(SoundManager& sm)
+	: soundManager(sm)
+{
 	// 初期シーン(タイトル)を生成
 	SceneChange(Scene::Title);
 }
@@ -43,6 +45,18 @@ void SceneManager::SceneChange(Scene nextScene) {
 
 	// 次のシーンの実体を生成して差し替える(古い実体は自動で破棄される)
 	activeScene = CreateScene(nextScene);
+
+	// 新シーンが申告したBGMに切り替える(Silentは停止)
+	BgmSetting setting = activeScene->GetBgm();
+
+	if (setting.bgmType == BgmType::Silent)
+	{
+		soundManager.StopBgm();
+	}
+	else
+	{
+		soundManager.PlayBgm(setting.bgmType, setting.loop);
+	}
 }
 
 // Scene enum から対応する具体シーンの実体を生成するファクトリ

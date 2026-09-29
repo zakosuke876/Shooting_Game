@@ -92,3 +92,8 @@ void TitleScene::DrawMenuRow(int num, int y, bool selected) const {
 
 	SetFontSize(GameConfig::BASE_FONT_SIZE);
 }
+
+BgmSetting TitleScene::GetBgm() const {
+
+	return { BgmType::Title };
+}

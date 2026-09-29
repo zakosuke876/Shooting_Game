@@ -102,6 +102,9 @@
     <ClCompile Include="src\EffectManager.cpp">
       <Filter>src</Filter>
     </ClCompile>
+    <ClCompile Include="src\SoundManager.cpp">
+      <Filter>src</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="src\GameConfig.h">
@@ -198,6 +201,12 @@
       <Filter>src</Filter>
     </ClInclude>
     <ClInclude Include="src\Effect.h">
+      <Filter>src</Filter>
+    </ClInclude>
+    <ClInclude Include="src\SoundManager.h">
+      <Filter>src</Filter>
+    </ClInclude>
+    <ClInclude Include="src\BgmType.h">
       <Filter>src</Filter>
     </ClInclude>
   </ItemGroup>

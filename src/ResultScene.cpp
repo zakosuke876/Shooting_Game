@@ -32,3 +32,9 @@ void ResultScene::Draw(const GameData& gameData, const MasterData& masterData, c
 	SetFontSize(GameConfig::BASE_FONT_SIZE);
 	DrawStringCentered(MANUAL_TEXT_Y, MANUAL_TEXT, ColorWhite());
 }
+
+BgmSetting ResultScene::GetBgm() const {
+
+	// ジングルなので1回だけ鳴らす(ループしない)
+	return { BgmType::Result, false };
+}

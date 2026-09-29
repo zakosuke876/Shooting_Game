@@ -261,3 +261,8 @@ void BattleScene::DrawProgressBar() const {
 
 	DrawBox(BAR_X, markerTop, BAR_X + BAR_WIDTH, markerTop + MARKER_H, ColorGreen(), TRUE);
 }
+
+BgmSetting BattleScene::GetBgm() const {
+
+	return { BgmType::Battle };
+}

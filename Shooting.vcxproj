@@ -37,6 +37,7 @@
     <ClCompile Include="src\SaveSystem.cpp" />
     <ClCompile Include="src\SceneManager.cpp" />
     <ClCompile Include="src\ShopScene.cpp" />
+    <ClCompile Include="src\SoundManager.cpp" />
     <ClCompile Include="src\SpriteManager.cpp" />
     <ClCompile Include="src\TitleScene.cpp" />
   </ItemGroup>
@@ -44,6 +45,7 @@
     <ClInclude Include="src\AttackPattern.h" />
     <ClInclude Include="src\Background.h" />
     <ClInclude Include="src\BattleScene.h" />
+    <ClInclude Include="src\BgmType.h" />
     <ClInclude Include="src\Boss.h" />
     <ClInclude Include="src\Bullet.h" />
     <ClInclude Include="src\BulletManager.h" />
@@ -71,6 +73,7 @@
     <ClInclude Include="src\SceneBase.h" />
     <ClInclude Include="src\SceneManager.h" />
     <ClInclude Include="src\ShopScene.h" />
+    <ClInclude Include="src\SoundManager.h" />
     <ClInclude Include="src\SpriteManager.h" />
     <ClInclude Include="src\TitleScene.h" />
   </ItemGroup>
