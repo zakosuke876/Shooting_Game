@@ -30,8 +30,8 @@ private:
 	BgmType currentBgm = BgmType::Silent;
 
 	// 各SEハンドル
-	std::array<int, static_cast<int>(SeType::Count)> seHandles{ -1 };
+	std::array<int, static_cast<int>(SeType::Count)> seHandles = {};
 
 	// SeTypeと同じ並びで対応させる
-	//static constexpr const char* SE_PATHS[] = {};
+	static constexpr const char* SE_PATHS[] = { "assets/Decide.wav","assets/Cursor.wav", "assets/Explosion.wav"};
 };

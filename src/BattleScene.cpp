@@ -25,6 +25,12 @@ namespace {
 	}
 }
 
+// 受け取ったSoundManagerは自分で持たず、EffectManagerへ注入する
+BattleScene::BattleScene(SoundManager& sm)
+	: effectManager(sm)
+{
+}
+
 Scene BattleScene::Update(const InputManager& inputManager, GameData& gameData, const MasterData& masterData, Random& random, SoundManager& soundManager) {
 
 	// プレイ開始時に1度だけ行う初期化（Updateは毎フレーム走るためフラグで1回に限定）

@@ -10,7 +10,7 @@ SoundManager::SoundManager() {
 
 	for (int i = 0; i < static_cast<int>(SeType::Count); i++)
 	{
-		//seHandles[i] = LoadSoundMem(SE_PATHS[i]);
+		seHandles[i] = LoadSoundMem(SE_PATHS[i]);
 	}
 }
 

@@ -71,7 +71,8 @@ std::unique_ptr<SceneBase> SceneManager::CreateScene(Scene scene) {
 
 		case Scene::Battle:
 
-			return std::make_unique<BattleScene>();
+			// BattleSceneのみSoundManagerが必要
+			return std::make_unique<BattleScene>(soundManager);
 
 
 		case Scene::Result:
