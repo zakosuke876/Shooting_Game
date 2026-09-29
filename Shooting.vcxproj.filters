@@ -19,86 +19,29 @@
     <Filter Include="Util">
       <UniqueIdentifier>{70f4f3e4-d0e3-449a-b108-71aa2d1e2b39}</UniqueIdentifier>
     </Filter>
+    <Filter Include="Scenes">
+      <UniqueIdentifier>{3a6fe21f-bfc7-4ede-b23e-558a6a7c8cfe}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Entities">
+      <UniqueIdentifier>{637b2d52-19dc-4197-9978-97019aaa46da}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Managers">
+      <UniqueIdentifier>{f9e18f57-6ffd-4b03-91f5-887f8edc306f}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Input">
+      <UniqueIdentifier>{841a0f31-d7d4-43f7-9eb0-e3e81e81026d}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Audio">
+      <UniqueIdentifier>{9cf3811e-e586-4b8d-b72e-936f8f1d57d9}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Data">
+      <UniqueIdentifier>{71e5e48b-5029-435b-8008-60c70a616168}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Core">
+      <UniqueIdentifier>{4ebb6a35-7a3b-47bd-b3d8-90af05e06638}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
-    <ClCompile Include="src\main.cpp">
-      <Filter>src</Filter>
-    </ClCompile>
-    <ClCompile Include="src\InputManager.cpp">
-      <Filter>src</Filter>
-    </ClCompile>
-    <ClCompile Include="src\SceneManager.cpp">
-      <Filter>src</Filter>
-    </ClCompile>
-    <ClCompile Include="src\Game.cpp">
-      <Filter>src</Filter>
-    </ClCompile>
-    <ClCompile Include="src\TitleScene.cpp">
-      <Filter>src</Filter>
-    </ClCompile>
-    <ClCompile Include="src\BattleScene.cpp">
-      <Filter>src</Filter>
-    </ClCompile>
-    <ClCompile Include="src\ResultScene.cpp">
-      <Filter>src</Filter>
-    </ClCompile>
-    <ClCompile Include="src\ShopScene.cpp">
-      <Filter>src</Filter>
-    </ClCompile>
-    <ClCompile Include="src\Player.cpp">
-      <Filter>src</Filter>
-    </ClCompile>
-    <ClCompile Include="src\Bullet.cpp">
-      <Filter>src</Filter>
-    </ClCompile>
-    <ClCompile Include="src\BulletManager.cpp">
-      <Filter>src</Filter>
-    </ClCompile>
-    <ClCompile Include="src\Enemy.cpp">
-      <Filter>src</Filter>
-    </ClCompile>
-    <ClCompile Include="src\EnemyManager.cpp">
-      <Filter>src</Filter>
-    </ClCompile>
-    <ClCompile Include="src\CollisionSystem.cpp">
-      <Filter>src</Filter>
-    </ClCompile>
-    <ClCompile Include="src\SaveSystem.cpp">
-      <Filter>src</Filter>
-    </ClCompile>
-    <ClCompile Include="src\MasterData.cpp">
-      <Filter>src</Filter>
-    </ClCompile>
-    <ClCompile Include="src\Boss.cpp">
-      <Filter>src</Filter>
-    </ClCompile>
-    <ClCompile Include="src\EnemyBullet.cpp">
-      <Filter>src</Filter>
-    </ClCompile>
-    <ClCompile Include="src\EnemyBulletManager.cpp">
-      <Filter>src</Filter>
-    </ClCompile>
-    <ClCompile Include="src\GameData.cpp">
-      <Filter>src</Filter>
-    </ClCompile>
-    <ClCompile Include="src\DxLibApp.cpp">
-      <Filter>src</Filter>
-    </ClCompile>
-    <ClCompile Include="src\BackGround.cpp">
-      <Filter>src</Filter>
-    </ClCompile>
-    <ClCompile Include="src\SpriteManager.cpp">
-      <Filter>src</Filter>
-    </ClCompile>
-    <ClCompile Include="src\Effect.cpp">
-      <Filter>src</Filter>
-    </ClCompile>
-    <ClCompile Include="src\EffectManager.cpp">
-      <Filter>src</Filter>
-    </ClCompile>
-    <ClCompile Include="src\SoundManager.cpp">
-      <Filter>src</Filter>
-    </ClCompile>
     <ClCompile Include="src\Random.cpp">
       <Filter>Util</Filter>
     </ClCompile>
@@ -108,101 +51,86 @@
     <ClCompile Include="src\DrawUtil.cpp">
       <Filter>Util</Filter>
     </ClCompile>
+    <ClCompile Include="src\SceneManager.cpp">
+      <Filter>Scenes</Filter>
+    </ClCompile>
+    <ClCompile Include="src\TitleScene.cpp">
+      <Filter>Scenes</Filter>
+    </ClCompile>
+    <ClCompile Include="src\BattleScene.cpp">
+      <Filter>Scenes</Filter>
+    </ClCompile>
+    <ClCompile Include="src\ResultScene.cpp">
+      <Filter>Scenes</Filter>
+    </ClCompile>
+    <ClCompile Include="src\ShopScene.cpp">
+      <Filter>Scenes</Filter>
+    </ClCompile>
+    <ClCompile Include="src\Enemy.cpp">
+      <Filter>Entities</Filter>
+    </ClCompile>
+    <ClCompile Include="src\Player.cpp">
+      <Filter>Entities</Filter>
+    </ClCompile>
+    <ClCompile Include="src\Boss.cpp">
+      <Filter>Entities</Filter>
+    </ClCompile>
+    <ClCompile Include="src\Bullet.cpp">
+      <Filter>Entities</Filter>
+    </ClCompile>
+    <ClCompile Include="src\EnemyBullet.cpp">
+      <Filter>Entities</Filter>
+    </ClCompile>
+    <ClCompile Include="src\Effect.cpp">
+      <Filter>Entities</Filter>
+    </ClCompile>
+    <ClCompile Include="src\BackGround.cpp">
+      <Filter>Entities</Filter>
+    </ClCompile>
+    <ClCompile Include="src\EnemyManager.cpp">
+      <Filter>Managers</Filter>
+    </ClCompile>
+    <ClCompile Include="src\InputManager.cpp">
+      <Filter>Input</Filter>
+    </ClCompile>
+    <ClCompile Include="src\BulletManager.cpp">
+      <Filter>Managers</Filter>
+    </ClCompile>
+    <ClCompile Include="src\EnemyBulletManager.cpp">
+      <Filter>Managers</Filter>
+    </ClCompile>
+    <ClCompile Include="src\EffectManager.cpp">
+      <Filter>Managers</Filter>
+    </ClCompile>
+    <ClCompile Include="src\SpriteManager.cpp">
+      <Filter>Managers</Filter>
+    </ClCompile>
+    <ClCompile Include="src\CollisionSystem.cpp">
+      <Filter>Managers</Filter>
+    </ClCompile>
+    <ClCompile Include="src\SoundManager.cpp">
+      <Filter>Audio</Filter>
+    </ClCompile>
+    <ClCompile Include="src\GameData.cpp">
+      <Filter>Data</Filter>
+    </ClCompile>
+    <ClCompile Include="src\MasterData.cpp">
+      <Filter>Data</Filter>
+    </ClCompile>
+    <ClCompile Include="src\SaveSystem.cpp">
+      <Filter>Data</Filter>
+    </ClCompile>
+    <ClCompile Include="src\main.cpp">
+      <Filter>Core</Filter>
+    </ClCompile>
+    <ClCompile Include="src\Game.cpp">
+      <Filter>Core</Filter>
+    </ClCompile>
+    <ClCompile Include="src\DxLibApp.cpp">
+      <Filter>Core</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="src\GameConfig.h">
-      <Filter>src</Filter>
-    </ClInclude>
-    <ClInclude Include="src\Scene.h">
-      <Filter>src</Filter>
-    </ClInclude>
-    <ClInclude Include="src\InputManager.h">
-      <Filter>src</Filter>
-    </ClInclude>
-    <ClInclude Include="src\SceneManager.h">
-      <Filter>src</Filter>
-    </ClInclude>
-    <ClInclude Include="src\Game.h">
-      <Filter>src</Filter>
-    </ClInclude>
-    <ClInclude Include="src\SceneBase.h">
-      <Filter>src</Filter>
-    </ClInclude>
-    <ClInclude Include="src\TitleScene.h">
-      <Filter>src</Filter>
-    </ClInclude>
-    <ClInclude Include="src\BattleScene.h">
-      <Filter>src</Filter>
-    </ClInclude>
-    <ClInclude Include="src\ResultScene.h">
-      <Filter>src</Filter>
-    </ClInclude>
-    <ClInclude Include="src\ShopScene.h">
-      <Filter>src</Filter>
-    </ClInclude>
-    <ClInclude Include="src\Player.h">
-      <Filter>src</Filter>
-    </ClInclude>
-    <ClInclude Include="src\Bullet.h">
-      <Filter>src</Filter>
-    </ClInclude>
-    <ClInclude Include="src\BulletManager.h">
-      <Filter>src</Filter>
-    </ClInclude>
-    <ClInclude Include="src\Enemy.h">
-      <Filter>src</Filter>
-    </ClInclude>
-    <ClInclude Include="src\EnemyManager.h">
-      <Filter>src</Filter>
-    </ClInclude>
-    <ClInclude Include="src\CollisionSystem.h">
-      <Filter>src</Filter>
-    </ClInclude>
-    <ClInclude Include="src\GameData.h">
-      <Filter>src</Filter>
-    </ClInclude>
-    <ClInclude Include="src\SaveSystem.h">
-      <Filter>src</Filter>
-    </ClInclude>
-    <ClInclude Include="src\MasterData.h">
-      <Filter>src</Filter>
-    </ClInclude>
-    <ClInclude Include="src\Boss.h">
-      <Filter>src</Filter>
-    </ClInclude>
-    <ClInclude Include="src\EnemyBullet.h">
-      <Filter>src</Filter>
-    </ClInclude>
-    <ClInclude Include="src\EnemyBulletManager.h">
-      <Filter>src</Filter>
-    </ClInclude>
-    <ClInclude Include="src\Logger.h">
-      <Filter>src</Filter>
-    </ClInclude>
-    <ClInclude Include="src\Background.h">
-      <Filter>src</Filter>
-    </ClInclude>
-    <ClInclude Include="src\DxLibApp.h">
-      <Filter>src</Filter>
-    </ClInclude>
-    <ClInclude Include="src\SpriteManager.h">
-      <Filter>src</Filter>
-    </ClInclude>
-    <ClInclude Include="src\AttackPattern.h">
-      <Filter>src</Filter>
-    </ClInclude>
-    <ClInclude Include="src\EffectManager.h">
-      <Filter>src</Filter>
-    </ClInclude>
-    <ClInclude Include="src\Effect.h">
-      <Filter>src</Filter>
-    </ClInclude>
-    <ClInclude Include="src\SoundManager.h">
-      <Filter>src</Filter>
-    </ClInclude>
-    <ClInclude Include="src\BgmType.h">
-      <Filter>src</Filter>
-    </ClInclude>
     <ClInclude Include="src\Random.h">
       <Filter>Util</Filter>
     </ClInclude>
@@ -211,6 +139,99 @@
     </ClInclude>
     <ClInclude Include="src\DrawUtil.h">
       <Filter>Util</Filter>
+    </ClInclude>
+    <ClInclude Include="src\Scene.h">
+      <Filter>Scenes</Filter>
+    </ClInclude>
+    <ClInclude Include="src\SceneBase.h">
+      <Filter>Scenes</Filter>
+    </ClInclude>
+    <ClInclude Include="src\SceneManager.h">
+      <Filter>Scenes</Filter>
+    </ClInclude>
+    <ClInclude Include="src\TitleScene.h">
+      <Filter>Scenes</Filter>
+    </ClInclude>
+    <ClInclude Include="src\BattleScene.h">
+      <Filter>Scenes</Filter>
+    </ClInclude>
+    <ClInclude Include="src\ResultScene.h">
+      <Filter>Scenes</Filter>
+    </ClInclude>
+    <ClInclude Include="src\ShopScene.h">
+      <Filter>Scenes</Filter>
+    </ClInclude>
+    <ClInclude Include="src\Enemy.h">
+      <Filter>Entities</Filter>
+    </ClInclude>
+    <ClInclude Include="src\Player.h">
+      <Filter>Entities</Filter>
+    </ClInclude>
+    <ClInclude Include="src\Boss.h">
+      <Filter>Entities</Filter>
+    </ClInclude>
+    <ClInclude Include="src\Bullet.h">
+      <Filter>Entities</Filter>
+    </ClInclude>
+    <ClInclude Include="src\EnemyBullet.h">
+      <Filter>Entities</Filter>
+    </ClInclude>
+    <ClInclude Include="src\Effect.h">
+      <Filter>Entities</Filter>
+    </ClInclude>
+    <ClInclude Include="src\AttackPattern.h">
+      <Filter>Entities</Filter>
+    </ClInclude>
+    <ClInclude Include="src\Background.h">
+      <Filter>Entities</Filter>
+    </ClInclude>
+    <ClInclude Include="src\EnemyManager.h">
+      <Filter>Managers</Filter>
+    </ClInclude>
+    <ClInclude Include="src\InputManager.h">
+      <Filter>Input</Filter>
+    </ClInclude>
+    <ClInclude Include="src\BulletManager.h">
+      <Filter>Managers</Filter>
+    </ClInclude>
+    <ClInclude Include="src\EnemyBulletManager.h">
+      <Filter>Managers</Filter>
+    </ClInclude>
+    <ClInclude Include="src\EffectManager.h">
+      <Filter>Managers</Filter>
+    </ClInclude>
+    <ClInclude Include="src\SpriteManager.h">
+      <Filter>Managers</Filter>
+    </ClInclude>
+    <ClInclude Include="src\CollisionSystem.h">
+      <Filter>Managers</Filter>
+    </ClInclude>
+    <ClInclude Include="src\SoundManager.h">
+      <Filter>Audio</Filter>
+    </ClInclude>
+    <ClInclude Include="src\BgmType.h">
+      <Filter>Audio</Filter>
+    </ClInclude>
+    <ClInclude Include="src\GameData.h">
+      <Filter>Data</Filter>
+    </ClInclude>
+    <ClInclude Include="src\MasterData.h">
+      <Filter>Data</Filter>
+    </ClInclude>
+    <ClInclude Include="src\SaveSystem.h">
+      <Filter>Data</Filter>
+    </ClInclude>
+    <ClInclude Include="src\Game.h">
+      <Filter>Core</Filter>
+    </ClInclude>
+    <ClInclude Include="src\DxLibApp.h">
+      <Filter>Core</Filter>
+    </ClInclude>
+    <ClInclude Include="src\GameConfig.h">
+      <Filter>Core</Filter>
+    </ClInclude>
+    <ClInclude Include="src\Logger.h">
+      <Filter>Core</Filter>
     </ClInclude>
   </ItemGroup>
 </Project>
