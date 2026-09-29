@@ -60,9 +60,21 @@ private:
 
 	// 強化無しの初期HP
 	static constexpr int BASE_HP = 3;
+	int maxHp = 0;
 
-	static constexpr int HP_GAUGE_X = 300;
-	static constexpr int HP_GAUGE_Y = 700;
+	static constexpr int HP_GAUGE_X = 100;
+	static constexpr int HP_GAUGE_Y = 680;
+
+	// HPゲージの横幅
+	static constexpr int HP_GAUGE_WIDTH = 150;
+
+	// HPゲージの高さ
+	static constexpr int HP_GAUGE_HEIGHT = 20;
+
+	static constexpr int LABEL_MARGIN_X = 70;
+	static constexpr int LABEL_OFFSET_Y = 3;
+
+	static constexpr const char* HP_GAUGE_LABEL = "ENERGY";
 
 	// 1レベルごとの増加量
 	static constexpr int HP_PER_LEVEL = 2;

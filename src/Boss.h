@@ -17,7 +17,7 @@ public:
 	void Draw(const SpriteManager& spriteManager) const;
 
 	// HPゲージを描画
-	void DrawGauge() const;
+	void DrawHpGauge() const;
 
 	void TakeDamage(int damage);
 
@@ -47,14 +47,17 @@ private:
 	MoveState moveState = MoveState::Waiting;
 
 	// HPを表すゲージの定数
-	static constexpr int GAUGE_LEFT_X = 130;
+	static constexpr int HP_GAUGE_X = 130;
+	static constexpr int HP_GAUGE_Y = 30;
 
 	// ゲージの横幅
-	static constexpr int GAUGE_WIDTH = 1020;
+	static constexpr int HP_GAUGE_WIDTH = 1020;
 
 	// ゲージの縦幅
-	static constexpr int GAUGE_TOP = 30;
-	static constexpr int GAUGE_BOTTOM = 80;
+	static constexpr int HP_GAUGE_HEIGHT = 50;
+
+	// 移動できる領域の上限(HPゲージの下端より下に留める)
+	static constexpr int MOVE_AREA_TOP = HP_GAUGE_Y + HP_GAUGE_HEIGHT + 20;
 
 	float x = GameConfig::SCREEN_WIDTH / 2.0f;
 	float y = GameConfig::SCREEN_HEIGHT / 2.0f;
@@ -74,9 +77,6 @@ private:
 
 	// 到着後に停止する時間（2秒）
 	static constexpr int WAIT_DURATION = 60 * 2;
-
-	// 移動できる領域の上限(HPゲージの下端より下に留める)
-	static constexpr int MOVE_AREA_TOP = GAUGE_BOTTOM + 20;
 
 	// 移動できる領域の下限（画面上部1/3に留める）
 	static constexpr int MOVE_AREA_BOTTOM = GameConfig::SCREEN_HEIGHT / 2;

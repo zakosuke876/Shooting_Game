@@ -5,6 +5,7 @@
 #include "Random.h"
 #include "SpriteManager.h"
 #include "Color.h"
+#include "DrawUtil.h"
 #include "Dxlib.h"
 
 void Boss::Spawn(float startX, float startY) {
@@ -54,16 +55,9 @@ void Boss::DrawThruster(const SpriteManager& spriteManager) const {
 	DrawRotaGraph(static_cast<int>(x + THRUSTER_OFFSET_X), static_cast<int>(y - THRUSTER_OFFSET_Y), THRUSTER_SCALE, DX_PI, spriteManager.GetThrusterHandle(index), TRUE);
 }
 
-void Boss::DrawGauge() const {
+void Boss::DrawHpGauge() const {
 
-	// HPゲージ全体の描画
-	DrawBox(GAUGE_LEFT_X, GAUGE_TOP, GAUGE_LEFT_X + GAUGE_WIDTH, GAUGE_BOTTOM, ColorRed(), TRUE);
-
-	// 残HPの割合。整数除算を避けるためfloatにキャストしてから割る(clampで0～1に収める)
-	float progress = std::clamp(static_cast<float> (hp) / MAX_HP, 0.0f, 1.0f);
-	int gaugeWidth = static_cast<int>(GAUGE_WIDTH * progress);
-
-	DrawBox(GAUGE_LEFT_X, GAUGE_TOP, GAUGE_LEFT_X + gaugeWidth, GAUGE_BOTTOM, ColorGreen(), TRUE);
+	DrawGauge(HP_GAUGE_X, HP_GAUGE_Y, HP_GAUGE_WIDTH, HP_GAUGE_HEIGHT, hp, MAX_HP, ColorRed(), ColorGreen());
 }
 
 void Boss::TakeDamage(int damage) {

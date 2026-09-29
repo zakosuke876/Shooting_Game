@@ -1,5 +1,6 @@
 ﻿#include <cstring>
 #include <cstdarg>
+#include <algorithm>
 #include "DrawUtil.h"
 #include "GameConfig.h"
 #include "Dxlib.h"
@@ -31,4 +32,14 @@ void DrawFormatStringCentered(int y, unsigned int color, const char* format, ...
 	va_end(ap);
 
 	DrawStringCentered(y, buf, color);
+}
+
+void DrawGauge(int x, int y, int w, int h, int hp, int maxHp, unsigned int bgColor, unsigned int fgColor) {
+
+	DrawBox(x, y, x + w, y + h, bgColor, TRUE);
+
+	float hpRate = std::clamp(static_cast<float>(hp) / maxHp, 0.0f, 1.0f);
+	int gaugeWidth = static_cast<int>(w * hpRate);
+
+	DrawBox(x, y, x + gaugeWidth, y + h, fgColor, TRUE);
 }

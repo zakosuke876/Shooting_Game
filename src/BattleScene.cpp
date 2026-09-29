@@ -212,7 +212,7 @@ void BattleScene::Draw(const GameData& gameData, const MasterData& masterData, c
 	DrawFormatString(SCORE_X, SCORE_Y, ColorWhite(), "SCORE:%d", gameData.GetScore());
 
 	// ボスHPゲージはボスフェーズのみ行う
-	if (currentPhase == BattlePhase::Boss) boss.DrawGauge();
+	if (currentPhase == BattlePhase::Boss) boss.DrawHpGauge();
 
 	if (isPaused)
 	{

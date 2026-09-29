@@ -3,6 +3,7 @@
 #include "InputManager.h"
 #include "BulletManager.h"
 #include "SpriteManager.h"
+#include "DrawUtil.h"
 #include "Color.h"
 #include "Dxlib.h"
 
@@ -32,9 +33,11 @@ void Player::Update(const InputManager& inputManager, BulletManager& bulletManag
 // HPゲージ→噴射→機体の順に描画する
 void Player::Draw(const SpriteManager& spriteManager) const {
 
+	DrawString(HP_GAUGE_X - LABEL_MARGIN_X, HP_GAUGE_Y + LABEL_OFFSET_Y, HP_GAUGE_LABEL, ColorWhite());
+
 	// 画面下に残HP表示
-	DrawFormatString(HP_GAUGE_X, HP_GAUGE_Y, ColorWhite(), "残HP : %d", hp);
-	
+	DrawGauge(HP_GAUGE_X, HP_GAUGE_Y, HP_GAUGE_WIDTH, HP_GAUGE_HEIGHT, hp, maxHp, ColorRed(), ColorGreen());
+
 	// 無敵中はBLINK_TIMEごとに点滅
 	if (IsInvincible() && (invincibleTimer / BLINK_TIME) % 2 == 0) return;
 
@@ -70,6 +73,7 @@ void Player::TakeDamage(int damage) {
 void Player::ApplyHpLevel(int level) {
 
 	hp = BASE_HP + (level * HP_PER_LEVEL);
+	maxHp = hp;
 }
 
 // 強化レベルから同時発射数を決める(基準 + レベル×増分)
