@@ -182,10 +182,10 @@ EnemyStats Enemy::GetEnemyStats(EnemyType type) const {
 	switch (type)
 	{
 		// EnemyStats{ hp, damage, shotInterval, score, speed }
-		case EnemyType::Straight: return EnemyStats{ 10, 1, 60, 100, 3.0f };
-		case EnemyType::Chaser:   return EnemyStats{ 15, 1, 70, 200, 5.0f };
-		case EnemyType::Bouncer:  return EnemyStats{ 15, 1, 90, 300, 4.0f };
-		default:                  return EnemyStats{ 3, 1, 60, 100, 3.0f };
+		case EnemyType::Straight: return EnemyStats{ 10, 1, 120, 100, 3.0f };
+		case EnemyType::Chaser:   return EnemyStats{ 15, 1, 140, 200, 5.0f };
+		case EnemyType::Bouncer:  return EnemyStats{ 15, 1, 180, 300, 4.0f };
+		default:                  return EnemyStats{ 3,  1, 120, 100, 3.0f };
 	}
 }
 
