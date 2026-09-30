@@ -27,7 +27,7 @@ namespace {
 
 // 受け取ったSoundManagerは自分で持たず、EffectManagerへ注入する
 BattleScene::BattleScene(SoundManager& sm)
-	: effectManager(sm)
+	: player(sm), effectManager(sm)
 {
 }
 

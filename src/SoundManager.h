@@ -9,6 +9,7 @@ public:
 		Decide,
 		Cursor,
 		Explosion,
+		Shot,
 		Count
 	};
 
@@ -35,7 +36,7 @@ private:
 	std::array<int, static_cast<int>(SeType::Count)> seHandles = {};
 
 	// SeTypeと同じ並びで対応させる
-	static constexpr const char* SE_PATHS[] = { "assets/se/Decide.wav","assets/se/Cursor.wav", "assets/se/Explosion.wav"};
+	static constexpr const char* SE_PATHS[] = { "assets/se/Decide.wav","assets/se/Cursor.wav", "assets/se/Explosion.wav", "assets/se/Shot.mp3"};
 
 	// 音量
 	static constexpr int BGM_VOLUME = 128;

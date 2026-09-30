@@ -6,10 +6,13 @@
 class InputManager;
 class BulletManager;
 class SpriteManager;
+class SoundManager;
 
 // 自機。WASDで移動し画面内に制限される。HPを持ち0で死亡する
 class Player {
 public:
+
+	Player(SoundManager& sm);
 
 	// 毎フレーム更新：移動と発射を行う
 	void Update(const InputManager& inputManager, BulletManager& bulletManager);
@@ -37,6 +40,8 @@ public:
 	int GetAttackPower() const { return attack; }
 	
 private:
+
+	SoundManager& soundManager;
 
 	// 移動範囲を制限
 	void ClampPosition();

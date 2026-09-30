@@ -3,9 +3,15 @@
 #include "InputManager.h"
 #include "BulletManager.h"
 #include "SpriteManager.h"
+#include "SoundManager.h"
 #include "DrawUtil.h"
 #include "Color.h"
 #include "Dxlib.h"
+
+Player::Player(SoundManager& sm)
+	: soundManager(sm)
+{
+}
 
 void Player::Update(const InputManager& inputManager, BulletManager& bulletManager) {
 	
@@ -111,5 +117,6 @@ void Player::Fire(BulletManager& bulletManager) {
 	int shotWayCount = (currentPattern == PlayerBulletPattern::Homing) ? 1 : shotCount;
 
 	bulletManager.ShootRequest(x, y, shotWayCount, currentPattern, attack);
+	soundManager.PlaySe(SoundManager::SeType::Shot);
 	ResetTimer();
 }
