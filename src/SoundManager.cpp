@@ -16,6 +16,9 @@ SoundManager::SoundManager() {
 		seHandles[i] = LoadSoundMem(SE_PATHS[i]);
 		ChangeVolumeSoundMem(SE_VOLUME, seHandles[i]);
 	}
+
+	// 個別に設定
+	ChangeVolumeSoundMem(SHOT_VOLUME, seHandles[static_cast<int>(SeType::Shot)]);
 }
 
 SoundManager::~SoundManager() {
