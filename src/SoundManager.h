@@ -14,6 +14,8 @@ public:
 
 	SoundManager();
 	~SoundManager();
+	SoundManager(const SoundManager&) = delete;
+	SoundManager& operator = (const SoundManager&) = delete;
 	void PlayBgm(BgmType bgmType, bool loop = true);
 	void StopBgm();
 	void PlaySe(SeType seType);

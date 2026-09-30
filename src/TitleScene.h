@@ -33,17 +33,17 @@ private:
 	// 選択中のメニュー項目
 	int currentIndex = 0;
 
-	static constexpr const char* TITLE_LABEL = "TITLE";
+	static constexpr const char* TITLE_LABEL = "EVOLVE SHOOTING";
 
 	static constexpr int TITLE_LABEL_Y = 200;
 
-	static constexpr int TITLE_LABEL_FONT_SIZE = 32;
+	static constexpr int TITLE_LABEL_FONT_SIZE = 40;
 
 	static constexpr int MENU_BUTTON_Y = 400;
 
 	static constexpr int MENU_SPACE = 80;
 
-	static constexpr int MENU_FONT_SIZE = 20;
+	static constexpr int MENU_FONT_SIZE = 32;
 
 	static constexpr const char* MANUAL_TEXT = "↑↓ : 選択    Enter : 決定";
 

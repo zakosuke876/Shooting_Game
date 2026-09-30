@@ -10,7 +10,7 @@ namespace GameConfig{
 	constexpr int COLOR_BIT = 32;
 
 	// ウィンドウタイトル
-	constexpr const char* WINDOW_TITLE = "Shooting";
+	constexpr const char* WINDOW_TITLE = "EVOLVE SHOOTING";
 
 	// 基準フォントサイズ
 	constexpr int BASE_FONT_SIZE = 16;
