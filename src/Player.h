@@ -1,6 +1,7 @@
 ﻿#pragma once
 #include "Bullet.h"
 #include "GameConfig.h"
+#include "Entity.h"
 
 // 前方宣言
 class InputManager;
@@ -9,7 +10,7 @@ class SpriteManager;
 class SoundManager;
 
 // 自機。WASDで移動し画面内に制限される。HPを持ち0で死亡する
-class Player {
+class Player : public Entity {
 public:
 
 	Player(SoundManager& sm);
@@ -30,11 +31,7 @@ public:
 
 	void ApplyBulletPattern(PlayerBulletPattern pattern);
 
-
-	float GetX() const { return x; }
-	float GetY() const { return y; }
 	float GetRadius() const { return HALF_BODY; }
-	bool IsDead() const { return hp <= 0; }
 	int GetHp() const { return hp; }
 	int GetShotCount() const { return shotCount; }
 	int GetAttackPower() const { return attack; }
@@ -60,9 +57,6 @@ private:
 
 	void DrawThruster(const SpriteManager& spriteManager) const;
 
-	float x = GameConfig::SCREEN_WIDTH / 2.0f;
-	float y = GameConfig::SCREEN_HEIGHT / 2.0f;
-
 	// 強化無しの初期HP
 	static constexpr int BASE_HP = 3;
 	int maxHp = 0;
@@ -83,8 +77,6 @@ private:
 
 	// 1レベルごとの増加量
 	static constexpr int HP_PER_LEVEL = 2;
-
-	int hp = BASE_HP;
 
 	// 前回発射からの経過フレーム。SHOT_INTERVALに達すると撃てる
 	int shotTimer = 0;

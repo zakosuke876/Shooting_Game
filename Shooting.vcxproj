@@ -59,6 +59,7 @@
     <ClInclude Include="src\EnemyBullet.h" />
     <ClInclude Include="src\EnemyBulletManager.h" />
     <ClInclude Include="src\EnemyManager.h" />
+    <ClInclude Include="src\Entity.h" />
     <ClInclude Include="src\Game.h" />
     <ClInclude Include="src\GameConfig.h" />
     <ClInclude Include="src\GameData.h" />

@@ -10,7 +10,7 @@ void Game::Run() {
 	masterData.Load();
 
 	// 60fps固定
-	// 1フレームの目標時間(16,667μs)
+	// 1フレームの目標時間(16,667ms)
 	constexpr LONGLONG FRAME_MICRO_SEC = 1000000 / 60;
 
 	// ゲームループ

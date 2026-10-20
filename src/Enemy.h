@@ -1,6 +1,7 @@
 ﻿#pragma once
 #include "EnemyBulletManager.h"
 #include "GameConfig.h"
+#include "Entity.h"
 
 // 敵の種類。攻撃・色・ステータスは種類から導出する。
 enum class EnemyType {
@@ -29,7 +30,7 @@ EnemyType RandomEnemyType(Random& random);
 class SpriteManager;
 
 // 1体の敵。EnemyManagerのプールで管理される
-class Enemy {
+class Enemy : public Entity {
 public:
 
 	void Spawn(float targetX, float targetY, EnemyType type, int level);
@@ -37,17 +38,13 @@ public:
 	void Draw(const SpriteManager& spriteManager) const;
 	void TakeDamage(int damage);
 
-	bool IsDead() const { return hp <= 0; }
 	bool IsActive() const { return isActive; }
-	float GetX() const { return x; }
-	float GetY() const { return y; }
 	int GetAttack() const { return stats.damage; }
 	int GetScore() const { return stats.score; }
 	float GetRadius() const { return RADIUS; }
 	void Deactivate() { isActive = false; }
 
 private:
-
 
 	void UpdateMovement(Random& random);
 	void DrawThruster(const SpriteManager& spriteManager) const;
@@ -67,9 +64,6 @@ private:
 
 	EnemyStats GetEnemyStats(EnemyType type) const;
 
-	float x = 0.0f;
-	float y = 0.0f;
-
 	static constexpr float START_Y = -100.0f;
 
 	float vX = 0.0f;
@@ -87,9 +81,6 @@ private:
 
 	// 移動できる領域の下限（画面上部1/3に留める）
 	static constexpr int MOVE_AREA_BOTTOM = GameConfig::SCREEN_HEIGHT / 3;
-
-	// 現在HP(stats.hpは初期値)
-	int hp = 0;
 
 	// 1段階強化で上昇するHP量(level * HP_GROW_RATE)
 	static constexpr int HP_GROW_RATE = 3;

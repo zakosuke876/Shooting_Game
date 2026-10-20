@@ -25,7 +25,7 @@ namespace {
 	}
 }
 
-// 受け取ったSoundManagerは自分で持たず、EffectManagerへ注入する
+// 受け取ったSoundManagerは自分で持たず、Player・EffectManagerへ注入する
 BattleScene::BattleScene(SoundManager& sm)
 	: player(sm), effectManager(sm)
 {
@@ -143,7 +143,7 @@ void BattleScene::HandleCollisions(GameData& gameData) {
 	if (currentPhase == BattlePhase::Boss) collisionSystem.CheckBossCollision(bulletManager, player, boss);
 }
 
-// 全オブジェクト（自機・自機弾・敵・ボス・敵弾）を毎フレーム更新する。
+// 全オブジェクト（自機・自機弾・敵・ボス・敵弾・エフェクト）を毎フレーム更新する。
 void BattleScene::UpdateEntities(const InputManager& inputManager, Random& random) {
 
 	player.Update(inputManager, bulletManager);

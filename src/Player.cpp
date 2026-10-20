@@ -11,6 +11,10 @@
 Player::Player(SoundManager& sm)
 	: soundManager(sm)
 {
+	x = GameConfig::SCREEN_WIDTH / 2;
+	y = GameConfig::SCREEN_HEIGHT / 2;
+
+	int hp = BASE_HP;
 }
 
 void Player::Update(const InputManager& inputManager, BulletManager& bulletManager) {

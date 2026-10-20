@@ -1,5 +1,6 @@
 ﻿#pragma once
 #include "GameConfig.h"
+#include "Entity.h"
 
 // 前方宣言
 class EnemyBulletManager;
@@ -7,7 +8,7 @@ class Random;
 class SpriteManager;
 
 // ステージ終盤に出現するボス。HP制で、移動しながら攻撃パターンをランダムに撃つ
-class Boss {
+class Boss : public Entity {
 public:
 
 	void Spawn(float startX, float startY);
@@ -21,18 +22,12 @@ public:
 
 	void TakeDamage(int damage);
 
-	bool IsDead() const { return hp <= 0; }
-	float GetX() const { return x; }
-	float GetY() const { return y; }
 	float GetHalfWidth() const { return HALF_WIDTH; }
 	float GetHalfHeight() const { return HALF_HEIGHT; }
-
 	float GetHitBoxOffsetY() const { return HITBOX_OFFSET_Y; }
-
 	int GetAttack() const { return ATTACK; }
 
 private:
-
 
 	void UpdateMovement(Random& random);
 	void DrawThruster(const SpriteManager& spriteManager) const;
@@ -59,9 +54,6 @@ private:
 	// 移動できる領域の上限(HPゲージの下端より下に留める)
 	static constexpr int MOVE_AREA_TOP = HP_GAUGE_Y + HP_GAUGE_HEIGHT + 20;
 
-	float x = GameConfig::SCREEN_WIDTH / 2.0f;
-	float y = GameConfig::SCREEN_HEIGHT / 2.0f;
-
 	float vX = 5.0f;
 	float vY = 0.0f;
 
@@ -83,7 +75,6 @@ private:
 
 	// 最大HP
 	static constexpr int MAX_HP = 100;
-	int hp = MAX_HP;
 
 	// 自機接触した時に与えるダメージ
 	static constexpr int ATTACK = 3;
