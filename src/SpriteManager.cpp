@@ -29,6 +29,8 @@ SpriteManager::SpriteManager()
 	{
 		resultLogoHandles[i] = LoadGraph(RESULT_LOGO_PATHS[i]);
 	}
+
+	LoadDivGraph(HP_BAR_PATH, HP_BAR_FRAME_COUNT, HP_BAR_COL_SPLIT, HP_BAR_ROW_SPLIT, HP_BAR_WIDTH, HP_BAR_HEIGHT, hpBarHandles.data());
 }
 
 SpriteManager::~SpriteManager() {
@@ -64,5 +66,10 @@ SpriteManager::~SpriteManager() {
 	for (int i = 0; i < static_cast<int>(GameData::GameResult::Count); i++)
 	{
 		if (resultLogoHandles[i] != -1) DeleteGraph(resultLogoHandles[i]);
+	}
+
+	for (int i = 0; i < HP_BAR_FRAME_COUNT; i++)
+	{
+		if (hpBarHandles[i] != -1) DeleteGraph(hpBarHandles[i]);
 	}
 }

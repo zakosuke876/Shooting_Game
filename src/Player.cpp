@@ -1,10 +1,10 @@
 ﻿#include <algorithm>
+#include <cmath>
 #include "Player.h"
 #include "InputManager.h"
 #include "BulletManager.h"
 #include "SpriteManager.h"
 #include "SoundManager.h"
-#include "DrawUtil.h"
 #include "Color.h"
 #include "Dxlib.h"
 
@@ -14,7 +14,7 @@ Player::Player(SoundManager& sm)
 	x = GameConfig::SCREEN_WIDTH / 2;
 	y = GameConfig::SCREEN_HEIGHT / 2;
 
-	int hp = BASE_HP;
+	hp = BASE_HP;
 }
 
 void Player::Update(const InputManager& inputManager, BulletManager& bulletManager) {
@@ -27,6 +27,9 @@ void Player::Update(const InputManager& inputManager, BulletManager& bulletManag
 
 	// 噴射アニメのタイマーを進める
 	thrusterTimer++;
+
+	// HPバーアニメのタイマーを進める
+	hpBarTimer++;
 
 	// WASDキーで自機の移動
 	if (inputManager.IsDown(KEY_INPUT_W)) y -= SPEED; // 上移動。DxLibはY軸が下向き
@@ -43,10 +46,38 @@ void Player::Update(const InputManager& inputManager, BulletManager& bulletManag
 // HPゲージ→噴射→機体の順に描画する
 void Player::Draw(const SpriteManager& spriteManager) const {
 
-	DrawString(HP_GAUGE_X - LABEL_MARGIN_X, HP_GAUGE_Y + LABEL_OFFSET_Y, HP_GAUGE_LABEL, ColorWhite());
+	if (!IsDead())
+	{
+		int index = 0;
 
-	// 画面下に残HP表示
-	DrawGauge(HP_GAUGE_X, HP_GAUGE_Y, HP_GAUGE_WIDTH, HP_GAUGE_HEIGHT, hp, maxHp, ColorRed(), ColorGreen());
+		// HPが満タンの場合
+		if (hp == maxHp)
+		{
+			// タイマーからコマ番号を算出
+			index = (hpBarTimer / spriteManager.GetHpBarFrameDuration()) % spriteManager.GetHpBarGlowCycleCount();
+
+			if (index >= spriteManager.GetHpBarGlowFrameCount()) index = spriteManager.GetHpBarFullFrame();
+		}
+		else // HPが最大未満の場合
+		{
+			// 現HPが最大HPの何割か計算
+			float ratio = (maxHp > 0) ? static_cast<float>(hp) / maxHp : 0.0f;
+
+			// どれだけ減ったか(近い整数に丸める)
+			index = static_cast<int>(std::round(spriteManager.GetHpBarFullFrame() + (1 - ratio) * (spriteManager.GetHpBarEmptyFrame() - spriteManager.GetHpBarFullFrame())));
+
+			// 範囲制限
+			index = std::clamp(index, spriteManager.GetHpBarFullFrame(), spriteManager.GetHpBarEmptyFrame());
+		}
+
+		// HPバーを描画
+		DrawExtendGraph(HP_BAR_DRAW_X, HP_BAR_DRAW_Y, HP_BAR_DRAW_X + HP_BAR_DRAW_WIDTH, HP_BAR_DRAW_Y + HP_BAR_DRAW_HEIGHT, spriteManager.GetHpBarHandle(index), TRUE);
+	}
+
+
+	SetFontSize(HP_BAR_LABEL_FONT_SIZE);
+	DrawString(HP_BAR_DRAW_X - HP_BAR_LABEL_MARGIN_X, HP_BAR_DRAW_Y + HP_BAR_LABEL_OFFSET_Y, HP_BAR_LABEL, ColorWhite());
+	SetFontSize(GameConfig::BASE_FONT_SIZE);
 
 	// 無敵中はBLINK_TIMEごとに点滅
 	if (IsInvincible() && (invincibleTimer / BLINK_TIME) % 2 == 0) return;

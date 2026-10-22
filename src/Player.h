@@ -61,19 +61,21 @@ private:
 	static constexpr int BASE_HP = 3;
 	int maxHp = 0;
 
-	static constexpr int HP_GAUGE_X = 100;
-	static constexpr int HP_GAUGE_Y = 680;
+	// HPバーの描画先(左上座標)
+	static constexpr int HP_BAR_DRAW_X = 100;
+	static constexpr int HP_BAR_DRAW_Y = 660;
 
-	// HPゲージの横幅
-	static constexpr int HP_GAUGE_WIDTH = 150;
+	// HPバーの描画先の横幅
+	static constexpr int HP_BAR_DRAW_WIDTH = 150;
 
-	// HPゲージの高さ
-	static constexpr int HP_GAUGE_HEIGHT = 20;
+	// HPバーの描画先の高さ
+	static constexpr int HP_BAR_DRAW_HEIGHT = 40;
 
-	static constexpr int LABEL_MARGIN_X = 70;
-	static constexpr int LABEL_OFFSET_Y = 3;
+	static constexpr int HP_BAR_LABEL_MARGIN_X = 85;
+	static constexpr int HP_BAR_LABEL_OFFSET_Y = 8;
 
-	static constexpr const char* HP_GAUGE_LABEL = "ENERGY";
+	static constexpr const char* HP_BAR_LABEL = "ENERGY";
+	static constexpr const int HP_BAR_LABEL_FONT_SIZE = 23;
 
 	// 1レベルごとの増加量
 	static constexpr int HP_PER_LEVEL = 2;
@@ -127,4 +129,7 @@ private:
 
 	// 噴射を機体から下へずらす値
 	static constexpr float THRUSTER_OFFSET_Y = 42.0f;
+
+	// HPバーアニメの経過フレーム
+	int hpBarTimer = 0;
 };

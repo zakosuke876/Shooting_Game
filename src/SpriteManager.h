@@ -29,6 +29,17 @@ public:
 	int GetExplosionHandle(int index) const { return explosionHandles[index]; }
 
 	int GetResultLogoHandle(GameData::GameResult result) const { return resultLogoHandles[static_cast<int>(result)]; }
+
+	int GetHpBarFrameCount() const { return HP_BAR_FRAME_COUNT; }
+	int GetHpBarFrameDuration() const { return HP_BAR_FRAME_DURATION; }
+	int GetHpBarHandle(int index) const { return hpBarHandles[index]; }
+	int GetHpBarGlowCycleCount() const { return HP_BAR_GLOW_CYCLE_COUNT; }
+	int GetHpBarFullFrame() const { return HP_BAR_FULL_FRAME; }
+	int GetHpBarGlowFrameCount() const { return HP_BAR_GLOW_FRAME_COUNT; }
+	int GetHpBarEmptyFrame() const { return HP_BAR_EMPTY_FRAME; }
+
+
+
 	//Effectが寿命判定で使うためpublic
 	// 爆発エフェクトのコマ数
 	static constexpr int EXPLOSION_FRAME_COUNT = 12;
@@ -79,10 +90,39 @@ private:
 
 	// コマ順に並べる
 	static constexpr const char* EXPLOSION_PATHS[] = { "assets/image/Explosion_1.png", "assets/image/Explosion_2.png", "assets/image/Explosion_3.png", "assets/image/Explosion_4.png", "assets/image/Explosion_5.png", "assets/image/Explosion_6.png", "assets/image/Explosion_7.png", "assets/image/Explosion_8.png", "assets/image/Explosion_9.png", "assets/image/Explosion_10.png", "assets/image/Explosion_11.png", "assets/image/Explosion_12.png" };
-	
+
 	// 結果ごとのロゴ画像ハンドル
 	std::array<int, static_cast<int>(GameData::GameResult::Count)> resultLogoHandles{};
 
 	// GameResultの宣言順で対応させる
 	static constexpr const char* RESULT_LOGO_PATHS[] = { "assets/image/GameClear.png", "assets/image/GameOver.png" };
+
+	// HPバーの分割枚数
+	static constexpr int HP_BAR_FRAME_COUNT = 24;
+
+	std::array<int, HP_BAR_FRAME_COUNT> hpBarHandles{};
+
+	static constexpr const char* HP_BAR_PATH = "assets/image/HpBar.png";
+
+	// 1コマの表示時間
+	static constexpr int HP_BAR_FRAME_DURATION = 10;
+
+	// 分割(行・列)
+	static constexpr int HP_BAR_ROW_SPLIT = 4;
+	static constexpr int HP_BAR_COL_SPLIT = 6;
+
+	static constexpr int HP_BAR_WIDTH  = 800;
+	static constexpr int HP_BAR_HEIGHT = 160;
+
+	// GLOW一周のステップ数(* DURATIONでフレーム)
+	static constexpr int HP_BAR_GLOW_CYCLE_COUNT = 30;
+
+	// HP満タン時はGlowアニメーションのコマ数再生し、以降は満タンコマで停止
+	static constexpr int HP_BAR_GLOW_FRAME_COUNT = 5;
+
+	// HPゲージ満タンのコマ番号
+	static constexpr int HP_BAR_FULL_FRAME = 5;
+
+	// HPゲージ空のコマ番号
+	static constexpr int HP_BAR_EMPTY_FRAME = 20;
 };
