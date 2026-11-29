@@ -18,7 +18,7 @@ void BulletManager::ShootRequest(float startX, float startY, int bulletCount, Pl
 
 		for (auto& b : bullets)
 		{
-			// 空き弾を1つ探して発射。1発ごとにbreakして次の方向へ
+			// 使用中は飛ばし、空き枠を1つ使ったら終了
 			if (b.IsActive()) continue;
 
 			b.Shoot(startX, startY, vX, vY, pattern, attack);

@@ -43,7 +43,7 @@ void SceneManager::SceneChange(Scene nextScene) {
 	// 他のシーンへ遷移
 	currentScene = nextScene;
 
-	// 次のシーンの実体を生成して差し替える(古い実体は自動で破棄される)
+	// 次のシーンの実体を生成して差し替える。古い実体は自動で破棄される
 	activeScene = CreateScene(nextScene);
 
 	// 新シーンが申告したBGMに切り替える(Silentは停止)

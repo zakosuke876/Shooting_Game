@@ -25,6 +25,7 @@ private:
 	// プールの最大同時弾数
 	static constexpr int BULLET_MAX = 64;
 
+	// 最大数ぶんを最初に用意して使い回す
 	std::array<Bullet, BULLET_MAX> bullets;
 
 	// 隣り合う弾の角度差(度)
