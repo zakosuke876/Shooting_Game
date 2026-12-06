@@ -32,18 +32,26 @@ void EnemyManager::Update(EnemyBulletManager& enemyBulletManager, float playerX,
 // 空き枠を見つけてから種別を決めて出現させる（満杯時は乱数を引かない）
 void EnemyManager::SpawnEnemy(Random& random, int level) {
 
+	// 種類を抽選する
+	EnemyType type = RandomEnemyType(random);
+
+	// Enemyの半径を取得
+	float radius = enemies[0].GetRadius();
+
+	// X座標はランダム。端で画面外へめり込まないように半径分内側にする
+	float posX = static_cast<float>(random.GetRandomNum(static_cast<int>(radius), GameConfig::SCREEN_WIDTH - static_cast<int>(radius)));
+
+	Spawn(type, posX, ENTRY_LINE_Y, level);
+}
+
+void EnemyManager::Spawn(EnemyType type, float x, float y, int level) {
+
 	// 非アクティブな敵を1体探して出現させる。無ければ何もしない
 	for (auto& e : enemies)
 	{
 		if (e.IsActive()) continue;
 
-		// 種類を抽選する
-		EnemyType type = RandomEnemyType(random);
-
-		// X座標はランダム。端で画面外へめり込まないように半径分内側にする
-		float posX = static_cast<float>(random.GetRandomNum(static_cast<int>(e.GetRadius()), GameConfig::SCREEN_WIDTH - static_cast<int>(e.GetRadius())));
-
-		e.Spawn(posX, ENTRY_LINE_Y, type, level);
+		e.Spawn(x, y, type, level);
 
 		// 1回の呼び出しで1体だけ
 		return;

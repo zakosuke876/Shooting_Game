@@ -14,7 +14,7 @@ public:
 	void Draw(const SpriteManager& spriteManager) const;
 
 	// 指定した種類を指定した位置に湧かす
-	//void Spawn(EnemyType type, float x, float y);
+	void Spawn(EnemyType type, float x, float y, int level = 0);
 
 	// アクティブな敵がいるか
 	bool HasActiveEnemy() const;
