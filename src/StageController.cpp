@@ -19,12 +19,8 @@ void StageController::Update() {
 
 void StageController::WaveSpawn() {
 
-	float x = 30.0f;
-	float y = 300.0f;
-	float space = 50.0f;
-
-	for (int i = 0; i < 6; i++)
+	for (int i = 0; i < wave1.enemyCount; i++)
 	{
-		enemyManager.Spawn(EnemyType::Straight, x + space * i, y);
+		enemyManager.Spawn(wave1.type, wave1.baseX + wave1.space * i, wave1.baseY);
 	}
 }

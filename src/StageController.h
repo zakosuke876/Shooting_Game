@@ -1,4 +1,5 @@
 ﻿#pragma once
+#include "Enemy.h"
 
 // 前方宣言
 class EnemyManager;
@@ -17,4 +18,14 @@ private:
 	EnemyManager& enemyManager;
 
 	bool hasSpawned = false;
+
+	struct Wave {
+		EnemyType type = EnemyType::Straight;
+		int enemyCount = 0;
+		float baseX = 0.0f;
+		float baseY = 0.0f;
+		float space = 0.0f;
+	};
+
+	static constexpr Wave wave1 = { EnemyType::Straight, 6, 30.0f, 300.0f, 150.0f };
 };
