@@ -8,6 +8,7 @@
 #include "EnemyBulletManager.h"
 #include "Background.h"
 #include "EffectManager.h"
+#include "StageController.h"
 
 // 前方宣言
 class InputManager;
@@ -143,4 +144,5 @@ private:
 	EnemyBulletManager enemyBulletManager;
 	BackGround backGround;
 	EffectManager effectManager;
+	StageController stageController;
 };

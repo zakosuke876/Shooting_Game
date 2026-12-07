@@ -27,7 +27,7 @@ namespace {
 
 // 受け取ったSoundManagerは自分で持たず、Player・EffectManagerへ注入する
 BattleScene::BattleScene(SoundManager& sm)
-	: player(sm), effectManager(sm)
+	: player(sm), effectManager(sm), stageController(enemyManager)
 {
 }
 
@@ -152,6 +152,8 @@ void BattleScene::UpdateEntities(const InputManager& inputManager, Random& rando
 
 	// 経過時間からレベルを算出し、EnemyManagerへ渡す
 	int level = stageTimer / ENEMY_GROW_INTERVAL;
+
+	stageController.Update();
 
 	enemyManager.Update(enemyBulletManager, player.GetX(), player.GetY(), random, level, currentPhase == BattlePhase::Boss);
 

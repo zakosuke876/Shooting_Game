@@ -39,6 +39,7 @@
     <ClCompile Include="src\ShopScene.cpp" />
     <ClCompile Include="src\SoundManager.cpp" />
     <ClCompile Include="src\SpriteManager.cpp" />
+    <ClCompile Include="src\StageController.cpp" />
     <ClCompile Include="src\TitleScene.cpp" />
   </ItemGroup>
   <ItemGroup>
@@ -76,6 +77,7 @@
     <ClInclude Include="src\ShopScene.h" />
     <ClInclude Include="src\SoundManager.h" />
     <ClInclude Include="src\SpriteManager.h" />
+    <ClInclude Include="src\StageController.h" />
     <ClInclude Include="src\TitleScene.h" />
   </ItemGroup>
   <PropertyGroup Label="Globals">
