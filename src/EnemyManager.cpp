@@ -6,19 +6,22 @@
 
 void EnemyManager::Update(EnemyBulletManager& enemyBulletManager, float playerX, float playerY, Random& random, int level, bool bossActive) {
 
-	// ボス戦中は湧きを緩める(LV2相当の頻度)
-	int spawnLevel = bossActive ? BOSS_SPAWN_LEVEL : level;
-
-	int spawnInterval = SPAWN_INTERVAL - (SPAWN_INTERVAL_GROW_RATE * spawnLevel);
-	spawnInterval = std::clamp(spawnInterval, SPAWN_INTERVAL_MIN, SPAWN_INTERVAL);
-
-	spawnTimer++;
-
-	// 一定フレーム経過ごとに1体出現させる
-	if (spawnTimer >= spawnInterval)
+	if (autoSpawn)
 	{
-		SpawnEnemy(random, level);
-		spawnTimer = 0;
+		// ボス戦中は湧きを緩める(LV2相当の頻度)
+		int spawnLevel = bossActive ? BOSS_SPAWN_LEVEL : level;
+
+		int spawnInterval = SPAWN_INTERVAL - (SPAWN_INTERVAL_GROW_RATE * spawnLevel);
+		spawnInterval = std::clamp(spawnInterval, SPAWN_INTERVAL_MIN, SPAWN_INTERVAL);
+
+		spawnTimer++;
+
+		// 一定フレーム経過ごとに1体出現させる
+		if (spawnTimer >= spawnInterval)
+		{
+			SpawnEnemy(random, level);
+			spawnTimer = 0;
+		}
 	}
 
 	for (auto& e : enemies)

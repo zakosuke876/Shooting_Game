@@ -4,6 +4,12 @@
 class GameData {
 public:
 
+	enum class GameMode {
+		Stage,
+		Endless,
+		Count,
+	};
+
 	// 現在装備しているプレイヤー弾の種類
 	enum class CurrentAttackBullet {
 		Straight,  // 直進弾
@@ -58,6 +64,12 @@ public:
 	GameResult GetResult() const { return result; }
 	void SetResult(GameResult gameResult) { result = gameResult; }
 
+
+	void SelectStage(int number) { mode = GameMode::Stage; stageNumber = number; }
+	void SelectEndless() { mode = GameMode::Endless; }
+	GameMode GetMode() const { return mode; }
+	int GetStageNumber() const { return stageNumber; }
+
 private:
 
 	// 弾のタイプを保持する(デフォルトは直進弾)
@@ -95,4 +107,10 @@ private:
 
 	// プレイ結果。初期値はOver
 	GameResult result = GameResult::Over;
+
+
+
+
+	GameMode mode = GameMode::Endless;
+	int stageNumber = -1;
 };

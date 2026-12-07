@@ -24,6 +24,8 @@ public:
 
 	const Enemy* FindNearEnemy(float x, float y, float range) const;
 
+	void SetAutoSpawn(bool enabled) { autoSpawn = enabled; }
+
 private:
 
 	void SpawnEnemy(Random& random, int level);
@@ -48,4 +50,7 @@ private:
 
 	// 降下時の到着点
 	static constexpr float ENTRY_LINE_Y = 100.0f;
+
+	// 敵を時間経過で生成する(エンドレスモード時)
+	bool autoSpawn = true;
 };

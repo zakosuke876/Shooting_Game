@@ -25,6 +25,8 @@ private:
 	// タイトルのメニュー項目
 	enum class MenuButton {
 		Play,
+		Stage1,
+		Stage2,
 		Shop,
 		Exit,
 		Count // 末尾(項目数)

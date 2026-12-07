@@ -7,6 +7,8 @@
 #include "Color.h"
 #include "DxLib.h"
 
+#include "GameData.h"
+
 Scene TitleScene::Update(const InputManager& inputManager, GameData& gameData, const MasterData& masterData, Random& random, SoundManager& soundManager) {
 
 	const int itemCount = static_cast<int>(MenuButton::Count);
@@ -32,7 +34,24 @@ Scene TitleScene::Update(const InputManager& inputManager, GameData& gameData, c
 
 		switch (static_cast<MenuButton>(currentIndex))
 		{
-			case MenuButton::Play: return Scene::Battle;
+			case MenuButton::Play:
+
+				gameData.SelectEndless();
+
+				return Scene::Battle;
+
+			case MenuButton::Stage1:
+
+				gameData.SelectStage(1);
+
+				return Scene::Battle;
+			
+			case MenuButton::Stage2:
+
+				gameData.SelectStage(2);
+
+				return Scene::Battle;
+			
 			case MenuButton::Shop: return Scene::Shop;
 			case MenuButton::Exit: return Scene::Exit;
 		}
@@ -74,7 +93,19 @@ void TitleScene::DrawMenuRow(int num, int y, bool selected) const {
 			
 			name = "PLAY";
 
-				break;
+			break;
+
+		case MenuButton::Stage1:
+
+			name = "STAGE1";
+
+			break;
+
+		case MenuButton::Stage2:
+
+			name = "STAGE2";
+
+			break;
 
 		case MenuButton::Shop:
 

@@ -36,6 +36,11 @@ Scene BattleScene::Update(const InputManager& inputManager, GameData& gameData, 
 	// プレイ開始時に1度だけ行う初期化（Updateは毎フレーム走るためフラグで1回に限定）
 	if (!isInitialized)
 	{
+		// ゲームモードを取得
+		GameData::GameMode mode = gameData.GetMode();
+		isStageMode = (mode == GameData::GameMode::Stage);
+		enemyManager.SetAutoSpawn(!isStageMode);
+
 		gameData.ResetScore();
 
 		// セーブの強化レベルを自機に反映する(HP・ショット方向数)
@@ -153,7 +158,7 @@ void BattleScene::UpdateEntities(const InputManager& inputManager, Random& rando
 	// 経過時間からレベルを算出し、EnemyManagerへ渡す
 	int level = stageTimer / ENEMY_GROW_INTERVAL;
 
-	stageController.Update();
+	if (isStageMode) stageController.Update();
 
 	enemyManager.Update(enemyBulletManager, player.GetX(), player.GetY(), random, level, currentPhase == BattlePhase::Boss);
 

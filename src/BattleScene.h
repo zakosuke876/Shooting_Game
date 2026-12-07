@@ -136,6 +136,9 @@ private:
 	static constexpr int HEADER_FONT_SIZE = 32;
 	static constexpr const int MENU_FONT_SIZE = 20;
 
+	// 現在のモードを判別するフラグ
+	bool isStageMode = false;
+
 	Player player;
 	BulletManager bulletManager;
 	EnemyManager enemyManager;

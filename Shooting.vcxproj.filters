@@ -236,11 +236,11 @@
     <ClInclude Include="src\Logger.h">
       <Filter>Core</Filter>
     </ClInclude>
-    <ClInclude Include="src\Entity.h">
-      <Filter>ヘッダー ファイル</Filter>
-    </ClInclude>
     <ClInclude Include="src\StageController.h">
       <Filter>ヘッダー ファイル</Filter>
+    </ClInclude>
+    <ClInclude Include="src\Entity.h">
+      <Filter>Entities</Filter>
     </ClInclude>
   </ItemGroup>
 </Project>
