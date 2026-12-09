@@ -4,10 +4,10 @@
 class GameData {
 public:
 
+	// ゲームの進行方式(ステージ制/エンドレス)
 	enum class GameMode {
-		Stage,
-		Endless,
-		Count,
+		Stage,   // ウェーブ制
+		Endless, // 自動湧き
 	};
 
 	// 現在装備しているプレイヤー弾の種類
@@ -64,9 +64,11 @@ public:
 	GameResult GetResult() const { return result; }
 	void SetResult(GameResult gameResult) { result = gameResult; }
 
-
+	// ステージ制の場合はモードと何番目のステージかを同時に設定する
 	void SelectStage(int number) { mode = GameMode::Stage; stageNumber = number; }
-	void SelectEndless() { mode = GameMode::Endless; }
+	
+	// エンドレスに設定
+	void SelectEndless() { mode = GameMode::Endless; stageNumber = ENDLESSMODE_NUM; }
 	GameMode GetMode() const { return mode; }
 	int GetStageNumber() const { return stageNumber; }
 
@@ -108,9 +110,12 @@ private:
 	// プレイ結果。初期値はOver
 	GameResult result = GameResult::Over;
 
-
-
-
+	// ゲームモード。初期値はエンドレスモード
 	GameMode mode = GameMode::Endless;
-	int stageNumber = -1;
+	
+	// エンドレス/未選択を表す値(有効なステージ番号は1以上)
+	static constexpr int ENDLESSMODE_NUM = -1;
+
+	// 選択中のステージ番号
+	int stageNumber = ENDLESSMODE_NUM;
 };

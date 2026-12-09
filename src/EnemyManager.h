@@ -7,6 +7,7 @@ class Random;
 class SpriteManager;
 
 // 敵のオブジェクトプール。起動時に固定数を確保し、一定間隔で出現させる
+// 外部からの指定出現も行う
 class EnemyManager {
 public:
 
@@ -14,6 +15,7 @@ public:
 	void Draw(const SpriteManager& spriteManager) const;
 
 	// 指定した種類を指定した位置に湧かす
+	// level = 敵の強化度。エンドレス時にのみ渡す
 	void Spawn(EnemyType type, float x, float y, int level = 0);
 
 	// アクティブな敵がいるか
@@ -24,6 +26,7 @@ public:
 
 	const Enemy* FindNearEnemy(float x, float y, float range) const;
 
+	// 自動出現のON/OFF(ステージ制ではOFF)
 	void SetAutoSpawn(bool enabled) { autoSpawn = enabled; }
 
 private:

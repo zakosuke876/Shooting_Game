@@ -6,6 +6,8 @@
 
 void EnemyManager::Update(EnemyBulletManager& enemyBulletManager, float playerX, float playerY, Random& random, int level, bool bossActive) {
 
+	// エンドレスのみ時間経過で自動生成
+	// ステージ制の場合は止めてStageControllerがウェーブ生成する
 	if (autoSpawn)
 	{
 		// ボス戦中は湧きを緩める(LV2相当の頻度)
@@ -39,6 +41,7 @@ void EnemyManager::SpawnEnemy(Random& random, int level) {
 	EnemyType type = RandomEnemyType(random);
 
 	// Enemyの半径を取得
+	// 全敵で半径は同じなので[0]から取得
 	float radius = enemies[0].GetRadius();
 
 	// X座標はランダム。端で画面外へめり込まないように半径分内側にする

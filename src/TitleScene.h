@@ -10,6 +10,7 @@ class Random;
 class SpriteManager;
 class SoundManager;
 
+// メニューでモードを選び、GameDataに書き込んで遷移先を返す
 class TitleScene : public SceneBase {
 public:
 
@@ -24,7 +25,7 @@ private:
 
 	// タイトルのメニュー項目
 	enum class MenuButton {
-		Play,
+		Endless,
 		Stage1,
 		Stage2,
 		Shop,

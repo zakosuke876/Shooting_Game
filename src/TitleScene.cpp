@@ -32,9 +32,10 @@ Scene TitleScene::Update(const InputManager& inputManager, GameData& gameData, c
 	{
 		soundManager.PlaySe(SoundManager::SeType::Decide);
 
+		// 選択に応じてモードを記録してからBattleへ
 		switch (static_cast<MenuButton>(currentIndex))
 		{
-			case MenuButton::Play:
+			case MenuButton::Endless:
 
 				gameData.SelectEndless();
 
@@ -89,9 +90,9 @@ void TitleScene::DrawMenuRow(int num, int y, bool selected) const {
 
 	switch (static_cast<MenuButton>(num))
 	{
-		case MenuButton::Play:
+		case MenuButton::Endless:
 			
-			name = "PLAY";
+			name = "ENDLESS";
 
 			break;
 

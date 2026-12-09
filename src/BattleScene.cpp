@@ -37,9 +37,17 @@ Scene BattleScene::Update(const InputManager& inputManager, GameData& gameData, 
 	if (!isInitialized)
 	{
 		// ゲームモードを取得
+		// シーン遷移時にモードを反映
 		GameData::GameMode mode = gameData.GetMode();
+
+		// このバトルがステージ制か
 		isStageMode = (mode == GameData::GameMode::Stage);
+		
+		// ステージ制なら時間経過の自動湧きを止める
 		enemyManager.SetAutoSpawn(!isStageMode);
+
+		// 選択されたステージ番号をStageControllerに反映
+		stageController.SetStageNumber(gameData.GetStageNumber());
 
 		gameData.ResetScore();
 
@@ -158,6 +166,8 @@ void BattleScene::UpdateEntities(const InputManager& inputManager, Random& rando
 	// 経過時間からレベルを算出し、EnemyManagerへ渡す
 	int level = stageTimer / ENEMY_GROW_INTERVAL;
 
+	// ステージ制のみ敵をウェーブ生成
+	// エンドレスは自動湧きになるので呼ばない
 	if (isStageMode) stageController.Update();
 
 	enemyManager.Update(enemyBulletManager, player.GetX(), player.GetY(), random, level, currentPhase == BattlePhase::Boss);
