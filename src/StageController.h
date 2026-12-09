@@ -13,6 +13,9 @@ public:
 	void Update();
 	void SetStageNumber(int num);
 
+	// 全ウェーブを生成し終えたかを返す
+	bool IsWaveFinished() const { return nextWaveIndex >= currentWaveCount; }
+
 private:
 
 	// 敵を特定タイミングで生成させる。Gameが所有する実体を参照で借りる

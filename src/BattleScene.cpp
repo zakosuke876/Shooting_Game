@@ -93,14 +93,14 @@ Scene BattleScene::Update(const InputManager& inputManager, GameData& gameData, 
 	return JudgeResult(gameData);
 }
 
-// 時間経過でステージ進行を進め、規定時間でボス戦へ移行する
+// 時間経過でステージ進行を進め、ステージ制のみボス戦へ移行する
 void BattleScene::UpdatePhase() {
 
 	if (stageTimer < STAGE_DURATION) stageTimer++;
 
 	// ステージ終了で一度だけボス戦へ移行する
-	// currentPhase判定で[LowEnemy]の時だけ実行し、再実行を防ぐ
-	if (stageTimer >= STAGE_DURATION && currentPhase == BattlePhase::LowEnemy)
+	// 全ウェーブを出し切り、敵を全滅させたらボスへ
+	if (isStageMode && currentPhase == BattlePhase::LowEnemy && stageController.IsWaveFinished() && !enemyManager.HasActiveEnemy())
 	{
 		currentPhase = BattlePhase::Boss;
 		boss.Spawn(BOSS_SPAWN_X, BOSS_SPAWN_Y);
