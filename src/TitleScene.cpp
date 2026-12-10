@@ -35,12 +35,6 @@ Scene TitleScene::Update(const InputManager& inputManager, GameData& gameData, c
 		// 選択に応じてモードを記録してからBattleへ
 		switch (static_cast<MenuButton>(currentIndex))
 		{
-			case MenuButton::Endless:
-
-				gameData.SelectEndless();
-
-				return Scene::Battle;
-
 			case MenuButton::Stage1:
 
 				gameData.SelectStage(1);
@@ -50,6 +44,12 @@ Scene TitleScene::Update(const InputManager& inputManager, GameData& gameData, c
 			case MenuButton::Stage2:
 
 				gameData.SelectStage(2);
+
+				return Scene::Battle;
+
+			case MenuButton::Endless:
+
+				gameData.SelectEndless();
 
 				return Scene::Battle;
 			
@@ -90,12 +90,6 @@ void TitleScene::DrawMenuRow(int num, int y, bool selected) const {
 
 	switch (static_cast<MenuButton>(num))
 	{
-		case MenuButton::Endless:
-			
-			name = "ENDLESS";
-
-			break;
-
 		case MenuButton::Stage1:
 
 			name = "STAGE1";
@@ -105,6 +99,12 @@ void TitleScene::DrawMenuRow(int num, int y, bool selected) const {
 		case MenuButton::Stage2:
 
 			name = "STAGE2";
+
+			break;
+
+		case MenuButton::Endless:
+
+			name = "ENDLESS";
 
 			break;
 

@@ -25,9 +25,9 @@ private:
 
 	// タイトルのメニュー項目
 	enum class MenuButton {
-		Endless,
 		Stage1,
 		Stage2,
+		Endless,
 		Shop,
 		Exit,
 		Count // 末尾(項目数)
@@ -38,11 +38,11 @@ private:
 
 	static constexpr const char* TITLE_LABEL = "EVOLVE SHOOTING";
 
-	static constexpr int TITLE_LABEL_Y = 200;
+	static constexpr int TITLE_LABEL_Y = 150;
 
 	static constexpr int TITLE_LABEL_FONT_SIZE = 40;
 
-	static constexpr int MENU_BUTTON_Y = 400;
+	static constexpr int MENU_BUTTON_Y = 300;
 
 	static constexpr int MENU_SPACE = 80;
 
