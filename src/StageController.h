@@ -32,8 +32,9 @@ private:
 	};
 
 	// 各ステージごとのウェーブ情報
-	static constexpr std::array<Wave, 3> stage1 = { {
-		{EnemyType::Straight, 4, 180, 200.0f, 300.0f, 150.0f},
+	static constexpr std::array<Wave, 4> stage1 = { {
+		{EnemyType::Straight, 2, 180, 200.0f, 200.0f, 50.0f},
+		{EnemyType::Straight, 2, 200, 200.0f, 250.0f, 50.0f},
 		{EnemyType::Bouncer, 2, 360, 300.0f, 300.0f, 500.0f},
 		{EnemyType::Chaser, 3, 540, 200.0f, 300.0f, 200.0f},
 	} };

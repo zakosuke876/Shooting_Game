@@ -33,7 +33,7 @@ class SpriteManager;
 class Enemy : public Entity {
 public:
 
-	void Spawn(float targetX, float targetY, EnemyType type, int level);
+	void Spawn(float targetX, float targetY, EnemyType type, int level, bool stay);
 	void Update(EnemyBulletManager& enemyBulletManager, float playerX, float playerY, Random& random);
 	void Draw(const SpriteManager& spriteManager) const;
 	void TakeDamage(int damage);
@@ -54,6 +54,7 @@ private:
 		Descending,  // 画面外から着地点まで降下中
 		Moving,      // 抽選した目標点へ移動中
 		Waiting,     // 停止して次の目標抽選を待機中
+		Holding,     // 停止して攻撃
 	};
 
 	// 現在の移動状態
@@ -96,6 +97,9 @@ private:
 
 	// false = 死亡
 	bool isActive = false;
+
+	// 到着後に停止して攻撃するか(ステージ制の敵で true / エンドレスでは false)
+	bool stayOnArrival = false;
 
 	static constexpr float RADIUS = 16.0f;
 

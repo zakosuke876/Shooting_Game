@@ -15,8 +15,8 @@ public:
 	void Draw(const SpriteManager& spriteManager) const;
 
 	// 指定した種類を指定した位置に湧かす
-	// level = 敵の強化度。エンドレス時にのみ渡す
-	void Spawn(EnemyType type, float x, float y, int level = 0);
+	// level 省略時 = 0(強化無し)。/stay 省略時 = false(徘徊)
+	void Spawn(EnemyType type, float x, float y, int level = 0, bool stay = false);
 
 	// アクティブな敵がいるか
 	bool HasActiveEnemy() const;

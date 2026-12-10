@@ -50,14 +50,14 @@ void EnemyManager::SpawnEnemy(Random& random, int level) {
 	Spawn(type, posX, ENTRY_LINE_Y, level);
 }
 
-void EnemyManager::Spawn(EnemyType type, float x, float y, int level) {
+void EnemyManager::Spawn(EnemyType type, float x, float y, int level, bool stay) {
 
 	// 非アクティブな敵を1体探して出現させる。無ければ何もしない
 	for (auto& e : enemies)
 	{
 		if (e.IsActive()) continue;
 
-		e.Spawn(x, y, type, level);
+		e.Spawn(x, y, type, level, stay);
 
 		// 1回の呼び出しで1体だけ
 		return;

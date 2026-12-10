@@ -30,7 +30,7 @@ EnemyType RandomEnemyType(Random& random) {
 }
 
 // 出現時に種類を適用。位置は目的地を受け取り、画面外から降下で画面内に出現させる
-void Enemy::Spawn(float targetX, float targetY, EnemyType type, int level) {
+void Enemy::Spawn(float targetX, float targetY, EnemyType type, int level, bool stay) {
 
 	// プールの使用されていない敵を、出現位置にセットして起動する
 	isActive = true;
@@ -50,6 +50,8 @@ void Enemy::Spawn(float targetX, float targetY, EnemyType type, int level) {
 	// レベル分HPを強化
 	hp = stats.hp + (level * HP_GROW_RATE);
 	vY = stats.speed;
+
+	stayOnArrival = stay;
 }
 
 // 移動しつつ、一定間隔で自分の種別のパターンを発射する
@@ -68,7 +70,9 @@ void Enemy::Update(EnemyBulletManager& enemyBulletManager, float playerX, float 
 		if (y >= targetPosY)
 		{
 			y = targetPosY;
-			moveState = MoveState::Waiting;
+
+			// 到着時、trueなら停止/falseは徘徊へ
+			moveState = stayOnArrival ? MoveState::Holding : MoveState::Waiting;
 		}
 	}
 	else
@@ -128,6 +132,9 @@ void Enemy::TakeDamage(int damage) {
 
 // 領域内をランダムに移動する（目標点方式）。
 void Enemy::UpdateMovement(Random& random) {
+
+	// 停止タイプは移動しない
+	if (moveState == MoveState::Holding) return;
 
 	// 領域内をランダムに移動。Waiting(停止)→目標抽選→Moving(移動)→到着→Waiting を繰り返す
 	if (moveState == MoveState::Waiting)

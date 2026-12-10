@@ -59,6 +59,7 @@ void StageController::WaveSpawn(const Wave& wave) {
 
 	for (int i = 0; i < wave.enemyCount; i++)
 	{
-		enemyManager.Spawn(wave.type, wave.baseX + wave.space * i, wave.baseY);
+		// ステージ制の敵は強化しない(level = 0)/到着時に停止して攻撃(stay = true)
+		enemyManager.Spawn(wave.type, wave.baseX + wave.space * i, wave.baseY, 0, true);
 	}
 }
