@@ -33,8 +33,13 @@ private:
 
 	void SpawnEnemy(Random& random, int level);
 
+	int GetActiveCount() const;
+
 	// プールの最大同時出現数
-	static constexpr int ENEMY_MAX = 16;
+	static constexpr int ENEMY_MAX = 30;
+
+	// エンドレスの場合の最大同時出現数
+	static constexpr int ENEMY_ENDLESS_MAX = 16;
 
 	std::array<Enemy, ENEMY_MAX> enemies;
 

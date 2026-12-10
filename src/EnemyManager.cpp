@@ -34,8 +34,11 @@ void EnemyManager::Update(EnemyBulletManager& enemyBulletManager, float playerX,
 	}
 }
 
-// 空き枠を見つけてから種別を決めて出現させる（満杯時は乱数を引かない）
+// 敵の種類・座標を決めて共通 Spawn で生成
 void EnemyManager::SpawnEnemy(Random& random, int level) {
+
+	// エンドレスの最大出現数に達したら新たに生成しない
+	if (GetActiveCount() >= ENEMY_ENDLESS_MAX) return;
 
 	// 種類を抽選する
 	EnemyType type = RandomEnemyType(random);
@@ -72,6 +75,19 @@ bool EnemyManager::HasActiveEnemy() const {
 	}
 
 	return false;
+}
+
+// 現在存在している敵の数を返す
+int EnemyManager::GetActiveCount() const {
+
+	int count = 0;
+
+	for (const auto& e : enemies)
+	{
+		if (e.IsActive()) count++;
+	}
+
+	return count;
 }
 
 void EnemyManager::Draw(const SpriteManager& spriteManager) const {

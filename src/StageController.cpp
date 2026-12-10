@@ -1,6 +1,5 @@
 ﻿#include "StageController.h"
 #include "EnemyManager.h"
-#include "DxLib.h"
 
 StageController::StageController(EnemyManager& enemyManager) 
 	: enemyManager(enemyManager)
