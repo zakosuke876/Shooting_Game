@@ -51,9 +51,6 @@ private:
 	// 当たり判定を処理し撃破スコアを加算する
 	void HandleCollisions(GameData& gameData);
 
-	// ステージ進行度バーを描画
-	void DrawProgressBar() const;
-
 	// 敵を倒した際に加算するスコア
 	static constexpr int SCORE_PER_ENEMY = 10;
 
@@ -78,30 +75,12 @@ private:
 	// 現在の戦闘フェーズ(初期はLowEnemy)
 	BattlePhase currentPhase = BattlePhase::LowEnemy;
 
-	// ボス出現までの時間
-	// 60fps ボスまで90秒
-	static constexpr int STAGE_DURATION = 60 * 90;
-
 	// ボスの出現位置
 	static constexpr int BOSS_SPAWN_X = GameConfig::SCREEN_WIDTH / 2;
 	static constexpr int BOSS_SPAWN_Y = 150;
 
 	// 20秒ごとに敵を強くする
 	static constexpr int ENEMY_GROW_INTERVAL = 60 * 20;
-
-	// 進行度を表すバーの定数
-	// 描画X座標
-	static constexpr int BAR_X = 1200;
-
-	// バーの横幅
-	static constexpr int BAR_WIDTH = 20;
-
-	// マーカーを正方形にするため、横幅と同値
-	static constexpr int MARKER_H = BAR_WIDTH;
-
-	// バーの縦幅
-	static constexpr int BAR_TOP = 120;
-	static constexpr int BAR_BOTTOM = 600;
 
 	// ポーズ中かどうか
 	bool isPaused = false;

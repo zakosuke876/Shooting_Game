@@ -93,10 +93,10 @@ Scene BattleScene::Update(const InputManager& inputManager, GameData& gameData, 
 	return JudgeResult(gameData);
 }
 
-// 時間経過でステージ進行を進め、ステージ制のみボス戦へ移行する
 void BattleScene::UpdatePhase() {
 
-	if (stageTimer < STAGE_DURATION) stageTimer++;
+	// 経過時間を進める（敵強化用）
+	stageTimer++;
 
 	// ステージ終了で一度だけボス戦へ移行する
 	// 全ウェーブを出し切り、敵を全滅させたらボスへ
@@ -241,9 +241,6 @@ void BattleScene::Draw(const GameData& gameData, const MasterData& masterData, c
 
 	effectManager.Draw(spriteManager);
 
-	// 進行度バー描画は雑魚フェーズのみ行う
-	if (currentPhase == BattlePhase::LowEnemy) DrawProgressBar();
-
 	DrawFormatString(SCORE_X, SCORE_Y, ColorWhite(), "SCORE:%d", gameData.GetScore());
 
 	// ボスHPゲージはボスフェーズのみ行う
@@ -278,23 +275,6 @@ void BattleScene::DrawPause() const {
 	SetFontSize(GameConfig::BASE_FONT_SIZE);
 
 	DrawStringCentered(MANUAL_TEXT_Y, MANUAL_TEXT, ColorWhite());
-}
-
-void BattleScene::DrawProgressBar() const {
-
-	// ステージ進行度バー全体の描画
-	DrawBox(BAR_X, BAR_TOP, BAR_X + BAR_WIDTH, BAR_BOTTOM, ColorGray(), TRUE);
-
-	// ステージ進行度を、レール上を上昇する正方形マーカーで表示
-	float progress = static_cast<float>(stageTimer) / STAGE_DURATION;
-
-	// マーカー上端が動ける範囲
-	int moveRange = (BAR_BOTTOM - BAR_TOP) - MARKER_H;
-
-	// progressが上がるほど上端yを小さく＝下から上へ移動
-	int markerTop = (BAR_BOTTOM - MARKER_H) - static_cast<int>(moveRange * progress);
-
-	DrawBox(BAR_X, markerTop, BAR_X + BAR_WIDTH, markerTop + MARKER_H, ColorGreen(), TRUE);
 }
 
 BgmSetting BattleScene::GetBgm() const {
