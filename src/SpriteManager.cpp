@@ -31,6 +31,7 @@ SpriteManager::SpriteManager()
 	}
 
 	LoadDivGraph(HP_BAR_PATH, HP_BAR_FRAME_COUNT, HP_BAR_COL_SPLIT, HP_BAR_ROW_SPLIT, HP_BAR_WIDTH, HP_BAR_HEIGHT, hpBarHandles.data());
+	LoadDivGraph(HIT_EFFECT_PATH, HIT_EFFECT_FRAME_COUNT, HIT_EFFECT_COL_SPLIT, HIT_EFFECT_ROW_SPLIT, HIT_EFFECT_WIDTH, HIT_EFFECT_HEIGHT, hitEffectHandles.data());
 }
 
 SpriteManager::~SpriteManager() {
@@ -72,4 +73,33 @@ SpriteManager::~SpriteManager() {
 	{
 		if (hpBarHandles[i] != -1) DeleteGraph(hpBarHandles[i]);
 	}
+
+	for (int i = 0; i < HIT_EFFECT_FRAME_COUNT; i++)
+	{
+		if (hitEffectHandles[i] != -1) DeleteGraph(hitEffectHandles[i]);
+	}
+}
+
+int SpriteManager::GetEffectHandle(Effect::EffectType type, int index) const {
+
+	switch (type)
+	{
+		case Effect::EffectType::Explosion: return explosionHandles[index];
+		case Effect::EffectType::HitSpark: return hitEffectHandles[index];
+	}
+
+	// 未知の種類の場合の保険
+	return explosionHandles[index];
+}
+
+SpriteManager::EffectTiming SpriteManager::GetEffectTiming(Effect::EffectType type) {
+
+	switch (type)
+	{
+		case Effect::EffectType::Explosion: return { EXPLOSION_FRAME_COUNT, EXPLOSION_FRAME_DURATION };
+		case Effect::EffectType::HitSpark: return { HIT_EFFECT_FRAME_COUNT, HIT_EFFECT_FRAME_DURATION };
+	}
+
+	// 未知の種類の場合の保険
+	return { EXPLOSION_FRAME_COUNT, EXPLOSION_FRAME_DURATION };
 }

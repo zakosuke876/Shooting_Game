@@ -3,6 +3,7 @@
 #include "Enemy.h"
 #include "GameData.h"
 #include "AttackPattern.h"
+#include "Effect.h"
 
 class SpriteManager {
 public:
@@ -38,16 +39,22 @@ public:
 	int GetHpBarGlowFrameCount() const { return HP_BAR_GLOW_FRAME_COUNT; }
 	int GetHpBarEmptyFrame() const { return HP_BAR_EMPTY_FRAME; }
 
+	// 種類・コマ番号から該当フレームの画像ハンドルを返す
+	int GetEffectHandle(Effect::EffectType type, int index) const;
 
+	// 1種類分の再生情報
+	// 寿命判定とコマ算出に使う
+	struct EffectTiming {
+		int frameCount;    // コマ数
+		int frameDuration; // 1コマの表示時間
+	};
 
-	//Effectが寿命判定で使うためpublic
-	// 爆発エフェクトのコマ数
-	static constexpr int EXPLOSION_FRAME_COUNT = 12;
-
-	// 1コマの表示時間
-	static constexpr int EXPLOSION_FRAME_DURATION = 4;
+	// 種類ごとのコマ数・表示時間を返す
+	// Effectクラスでインスタンス不要で使う。UpdateがSpriteManagerに依存せず寿命計算できる
+	static EffectTiming GetEffectTiming(Effect::EffectType type);
 
 private:
+
 
 	// 敵種別ごとの画像ハンドル。EnemyTypeの値を添え字にする
 	std::array<int, static_cast<int>(EnemyType::Count)> enemyHandles{};
@@ -85,11 +92,35 @@ private:
 	int bossHandle = -1;
 	static constexpr const char* BOSS_PATH = "assets/image/Boss.png";
 
+	// 爆発エフェクトのコマ数
+	static constexpr int EXPLOSION_FRAME_COUNT = 12;
+
+	// 1コマの表示時間
+	static constexpr int EXPLOSION_FRAME_DURATION = 4;
+
 	// 爆発の画像ハンドル
 	std::array<int, EXPLOSION_FRAME_COUNT> explosionHandles{};
 
 	// コマ順に並べる
 	static constexpr const char* EXPLOSION_PATHS[] = { "assets/image/Explosion_1.png", "assets/image/Explosion_2.png", "assets/image/Explosion_3.png", "assets/image/Explosion_4.png", "assets/image/Explosion_5.png", "assets/image/Explosion_6.png", "assets/image/Explosion_7.png", "assets/image/Explosion_8.png", "assets/image/Explosion_9.png", "assets/image/Explosion_10.png", "assets/image/Explosion_11.png", "assets/image/Explosion_12.png" };
+
+	// ヒットエフェクトの分割枚数
+	static constexpr int HIT_EFFECT_FRAME_COUNT = 5;
+
+	// ヒットエフェクトの画像ハンドル
+	std::array<int, HIT_EFFECT_FRAME_COUNT> hitEffectHandles{};
+
+	static constexpr const char* HIT_EFFECT_PATH = "assets/image/hit_spark.png";
+
+	// 1コマの表示時間
+	static constexpr int HIT_EFFECT_FRAME_DURATION = 3;
+
+	// 分割(行・列)
+	static constexpr int HIT_EFFECT_ROW_SPLIT = 1;
+	static constexpr int HIT_EFFECT_COL_SPLIT = 5;
+
+	static constexpr int HIT_EFFECT_WIDTH = 32;
+	static constexpr int HIT_EFFECT_HEIGHT = 35;
 
 	// 結果ごとのロゴ画像ハンドル
 	std::array<int, static_cast<int>(GameData::GameResult::Count)> resultLogoHandles{};

@@ -53,15 +53,22 @@ private:
 		{EnemyType::Bouncer,  2, 1900, 800.0f,  100.0f, 50.0f},
 		{EnemyType::Chaser,   3, 2000, 100.0f,  100.0f, 50.0f},
 		{EnemyType::Chaser,   3, 2000, 1000.0f, 100.0f, 50.0f},
-		//{EnemyType::Bouncer, 2, 3600, 300.0f, 300.0f, 500.0f},
-		//{EnemyType::Chaser, 3, 5400, 200.0f, 300.0f, 200.0f},
 	} };
 
-	static constexpr std::array<Wave, 4> stage2 = { {
-		{EnemyType::Straight, 1, 180, 200.0f, 300.0f, 150.0f},
-		{EnemyType::Straight, 1, 360, 300.0f, 300.0f, 500.0f},
-		{EnemyType::Chaser, 1, 540, 200.0f, 300.0f, 200.0f},
-		{EnemyType::Chaser, 7, 900, 200.0f, 300.0f, 200.0f},
+	static constexpr std::array<Wave, 13> stage2 = { {
+		{EnemyType::Straight, 3, 120,   150.0f, 150.0f,  80.0f},
+		{EnemyType::Straight, 3, 300,   920.0f, 150.0f,  80.0f},
+		{EnemyType::Chaser,   3, 700,   140.0f, 150.0f,  50.0f},
+		{EnemyType::Bouncer,  3, 700,   900.0f, 150.0f,  50.0f},
+		{EnemyType::Straight, 2, 1200,  250.0f, 200.0f,  100.0f},
+		{EnemyType::Bouncer,  2, 1230,  180.0f, 140.0f,  250.0f},
+		{EnemyType::Chaser,   2, 1260,  250.0f, 80.0f,   100.0f},
+		{EnemyType::Straight, 2, 1200,  220.0f, 20.0f,   150.0f},
+		{EnemyType::Straight, 2, 1400,  900.0f, 200.0f,  100.0f},
+		{EnemyType::Bouncer,  2, 1430,  830.0f, 140.0f,  250.0f},
+		{EnemyType::Chaser,   2, 1460,  900.0f, 80.0f,   100.0f},
+		{EnemyType::Chaser,   2, 1600,  500.0f, 80.0f,   100.0f},
+		{EnemyType::Bouncer,  2, 1660,  700.0f, 80.0f,   100.0f},
 	} };
 
 	// 選択中ステージのウェーブ情報の先頭ポインタ

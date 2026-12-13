@@ -189,7 +189,7 @@ Scene BattleScene::JudgeResult(GameData& gameData) {
 	{
 		deathTimer = 0;
 		currentPhase = BattlePhase::Clear;
-		effectManager.Spawn(boss.GetX(), boss.GetY());
+		effectManager.Spawn(Effect::EffectType::Explosion, boss.GetX(), boss.GetY());
 		return Scene::Battle;
 	}
 
@@ -207,7 +207,7 @@ Scene BattleScene::JudgeResult(GameData& gameData) {
 	{
 		deathTimer = 0;
 		currentPhase = BattlePhase::GameOver;
-		effectManager.Spawn(player.GetX(), player.GetY());
+		effectManager.Spawn(Effect::EffectType::Explosion, player.GetX(), player.GetY());
 		return Scene::Battle;
 	}
 

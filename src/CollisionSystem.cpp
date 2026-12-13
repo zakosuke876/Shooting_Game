@@ -108,12 +108,15 @@ int CollisionSystem::CheckBulletEnemyCollision(BulletManager& bulletManager, Ene
 
 				e.TakeDamage(b.GetAttack());
 
+				// ヒットエフェクトを生成
+				effectManager.Spawn(Effect::EffectType::HitSpark, b.GetX(), b.GetY());
+
 				if (e.IsDead())
 				{
 					e.Deactivate();
 
 					// 撃破位置に爆発を生成
-					effectManager.Spawn(e.GetX(), e.GetY());
+					effectManager.Spawn(Effect::EffectType::Explosion, e.GetX(), e.GetY());
 
 					scoreEarned += e.GetScore();
 				}

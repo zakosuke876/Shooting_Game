@@ -19,6 +19,14 @@ void EffectManager::Update() {
 
 		e.Update();
 	}
+
+
+	for (auto& e : hitEffects)
+	{
+		if (!e.IsActive()) continue;
+
+		e.Update();
+	}
 }
 
 void EffectManager::Draw(const SpriteManager& spriteManager) const {
@@ -29,24 +37,47 @@ void EffectManager::Draw(const SpriteManager& spriteManager) const {
 
 		e.Draw(spriteManager);
 	}
+
+	for (const auto& e : hitEffects)
+	{
+		if (!e.IsActive()) continue;
+
+		e.Draw(spriteManager);
+	}
 }
 
-// 空いている枠を1つ探して、指定座標で爆発を再生する
-void EffectManager::Spawn(float startX, float startY) {
+// 種類に応じたプールの空き枠を探し、指定座標でエフェクトを生成する
+void EffectManager::Spawn(Effect::EffectType type, float startX, float startY) {
 
-	for (auto& e : explosionEffects)
+	// 爆発エフェクトの場合
+	if (type == Effect::EffectType::Explosion)
 	{
-		if (e.IsActive()) continue;
-
-		e.PlayExplosion(startX, startY);
-
-		// 爆発エフェクトを出したとき、かつ現フレームで未再生なら1回だけ鳴らす
-		if (!playedThisFrameExplosion)
+		for (auto& e : explosionEffects)
 		{
-			soundManager.PlaySe(SoundManager::SeType::Explosion);
-			playedThisFrameExplosion = true;
-		}
+			if (e.IsActive()) continue;
 
-		break;
+			e.PlayEffect(type, startX, startY);
+
+			// 爆発エフェクトを出したとき、かつ現フレームで未再生なら1回だけ鳴らす
+			if (!playedThisFrameExplosion)
+			{
+				soundManager.PlaySe(SoundManager::SeType::Explosion);
+				playedThisFrameExplosion = true;
+			}
+
+			break;
+		}
 	}
+	else
+	{
+		for (auto& e : hitEffects)
+		{
+			if (e.IsActive()) continue;
+
+			e.PlayEffect(type, startX, startY);
+
+			break;
+		}
+	}
+	
 }

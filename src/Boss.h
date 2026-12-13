@@ -84,7 +84,7 @@ private:
 
 	// 発射間隔
 	// 60fps × 3秒 = 発射間隔3秒
-	static constexpr int SHOT_INTERVAL = 60 * 3;
+	static constexpr int SHOT_INTERVAL = 60 * 0.5;
 
 	static constexpr float RADIUS = 30.0f;
 
